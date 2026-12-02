@@ -3,46 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>高空作業教育訓練－數位教材系統</title>
+  <title>高風險與高空作業教育訓練－數位教材系統 | 信實桃機服務處</title>
   <style>
     :root {
       --primary: #0056b3;
+      --primary-dark: #003d82;
       --primary-light: #e8f2fc;
-      --green: #28a745;
-      --orange: #e67e22;
+      --green: #1e7e34;
+      --green-bg: #eefaf1;
+      --orange: #d35400;
+      --orange-bg: #fff6ed;
+      --red: #c0392b;
+      --red-bg: #fdf2f2;
+      --purple: #6f42c1;
+      --purple-bg: #f5f0ff;
       --bg: #f0f4f8;
-      --text: #2c3e50;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
-      font-family: 'Segoe UI', '微軟正黑體', sans-serif;
+      font-family: 'Segoe UI', '微軟正黑體', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       margin: 0;
-      padding: 16px 12px 40px 12px;
+      padding: 14px 12px 50px 12px;
       color: var(--text);
+      line-height: 1.6;
     }
-    .container { max-width: 760px; margin: 0 auto; }
+    .container { max-width: 820px; margin: 0 auto; }
 
-    /* 頂部卡片 */
+    /* 頂部品牌卡片 */
     .header-card {
       background: #fff;
-      border-radius: 14px;
-      padding: 20px 18px;
+      border-radius: 16px;
+      padding: 20px 16px 16px 16px;
       text-align: center;
-      box-shadow: 0 4px 14px rgba(0, 86, 179, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 86, 179, 0.1);
       border-top: 6px solid var(--primary);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .logo-img { max-height: 54px; display: block; margin: 0 auto 10px auto; }
-    .header-card h1 { margin: 0 0 6px 0; font-size: 1.4em; color: var(--primary); }
-    .header-card p { margin: 0; font-size: 0.9em; color: #666; }
+    .logo-img { max-height: 52px; display: block; margin: 0 auto 8px auto; }
+    .header-card h1 { margin: 0 0 4px 0; font-size: 1.35em; color: var(--primary); font-weight: 800; }
+    .header-card p { margin: 0; font-size: 0.88em; color: var(--muted); }
 
-    /* 進度條與搜尋列 */
+    /* 四大主分頁導覽列 */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .nav-tab {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-tab .tab-icon { font-size: 18px; }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(0, 86, 179, 0.25);
+    }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* 搜尋與進度工具列 */
     .toolbar {
       background: #fff;
       border-radius: 12px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .search-input {
@@ -52,20 +96,20 @@
       border-radius: 8px;
       font-size: 15px;
       outline: none;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .search-input:focus { border-color: var(--primary); }
-
-    .progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #555; margin-bottom: 6px; }
+    .progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #475569; margin-bottom: 6px; }
+    .btn-reset { background: none; border: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; padding: 0; }
     .progress-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
     .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0056b3, #28a745); transition: width 0.3s ease; }
 
     /* 主題卡片列表 */
-    .topic-grid { display: flex; flex-direction: column; gap: 12px; }
+    .topic-grid { display: flex; flex-direction: column; gap: 10px; }
     .topic-card {
       background: #fff;
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       border-left: 5px solid var(--primary);
       cursor: pointer;
@@ -81,103 +125,194 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background: var(--primary-light);
       color: var(--primary);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 14px;
       flex-shrink: 0;
     }
     .topic-card.done .topic-num { background: var(--green); color: #fff; }
-    .topic-info { flex: 1; }
-    .topic-title { font-weight: 700; font-size: 16px; color: #1e293b; margin-bottom: 4px; }
-    .topic-preview { font-size: 13px; color: #64748b; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-    .topic-arrow { color: #94a3b8; font-size: 20px; font-weight: bold; }
+    .topic-info { flex: 1; min-width: 0; }
+    .topic-title { font-weight: 700; font-size: 16px; color: #0f172a; margin-bottom: 4px; }
+    .topic-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+    .tag { font-size: 11px; padding: 2px 7px; border-radius: 10px; background: #f1f5f9; color: #475569; font-weight: 600; }
+    .topic-preview { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topic-arrow { color: #94a3b8; font-size: 22px; font-weight: bold; }
+
+    /* 通用資訊卡片 */
+    .info-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 4px solid var(--primary);
+    }
+    .info-card.red { border-top-color: var(--red); }
+    .info-card.orange { border-top-color: var(--orange); }
+    .info-card.green { border-top-color: var(--green); }
+    .info-card h2 { margin: 0 0 12px 0; font-size: 1.12em; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+    .info-card.red h2 { color: var(--red); }
+    .info-card.orange h2 { color: var(--orange); }
+    .info-card.green h2 { color: var(--green); }
+
+    /* 表格與滾動容器 */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    tr:last-child td { border-bottom: none; }
+    .badge-red { background: var(--red-bg); color: var(--red); padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 12px; }
+    .badge-blue { background: var(--primary-light); color: var(--primary); padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 12px; }
+
+    /* 十大禁止與條列格線 */
+    .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .rule-item { background: var(--red-bg); border-left: 3px solid var(--red); padding: 8px 10px; border-radius: 6px; font-size: 13px; color: #7f1d1d; }
+    .rule-item strong { color: var(--red); }
+
+    /* 步驟流程格線 */
+    .step-pills { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; text-align: center; }
+    .step-pill { background: var(--primary-light); border-radius: 8px; padding: 10px 6px; }
+    .step-pill .big { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .step-pill .desc { font-size: 12px; color: #334155; margin-top: 2px; }
+
+    /* 熱危害等級與尿液卡 */
+    .heat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .heat-box { padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+    .h-lv1 { background: #ecfdf5; border-left: 4px solid #10b981; }
+    .h-lv2 { background: #fefce8; border-left: 4px solid #eab308; }
+    .h-lv3 { background: #fff7ed; border-left: 4px solid #f97316; }
+    .h-lv4 { background: #fef2f2; border-left: 4px solid #ef4444; }
+    .alert-strip { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-top: 10px; }
+
+    /* 緊急電話卡片 */
+    .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .phone-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .phone-card:hover { background: var(--primary-light); border-color: var(--primary); }
+    .phone-title { font-weight: 700; font-size: 14px; color: #0f172a; }
+    .phone-sub { font-size: 12px; color: var(--muted); }
+    .phone-num { font-weight: 800; color: var(--primary); font-size: 14px; white-space: nowrap; }
 
     /* 底部快速跳轉 */
-    .footer-action {
-      margin-top: 24px;
-      text-align: center;
-    }
+    .footer-action { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
     .btn-link {
-      display: inline-block;
+      display: block;
       width: 100%;
       padding: 14px;
       background: var(--green);
       color: #fff;
+      text-align: center;
       text-decoration: none;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
-      box-shadow: 0 4px 10px rgba(40, 167, 69, 0.25);
+      box-shadow: 0 4px 10px rgba(30, 126, 52, 0.25);
     }
+    .btn-link.blue { background: var(--primary); box-shadow: 0 4px 10px rgba(0, 86, 179, 0.2); }
 
-    /* 教材詳情彈出視窗 (Modal) */
+    /* 教材詳情 Modal */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       z-index: 9999;
       justify-content: center;
       align-items: center;
-      padding: 14px;
+      padding: 12px;
       backdrop-filter: blur(3px);
     }
     .modal-overlay.active { display: flex; }
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 620px;
-      max-height: 88vh;
-      border-radius: 14px;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
     }
     .modal-header {
       background: var(--primary);
       color: #fff;
-      padding: 16px 20px;
+      padding: 15px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .modal-header h2 { margin: 0; font-size: 1.15em; line-height: 1.4; }
+    .modal-header h2 { margin: 0; font-size: 1.12em; line-height: 1.4; }
     .close-btn {
       background: none;
       border: none;
       color: #fff;
-      font-size: 30px;
+      font-size: 32px;
       line-height: 1;
       cursor: pointer;
       padding: 4px 8px;
     }
-    .modal-body { padding: 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     .step-block {
       border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
       border-left: 4px solid #ccc;
       background: #f8fafc;
     }
-    .step-concept { border-left-color: #0056b3; background: #f0f7ff; }
-    .step-demo { border-left-color: #e67e22; background: #fff8f0; }
-    .step-check { border-left-color: #28a745; background: #f0fff4; }
-    .step-label { font-weight: 700; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
-    .step-concept .step-label { color: #0056b3; }
-    .step-demo .step-label { color: #d35400; }
-    .step-check .step-label { color: #1e7e34; }
-    .step-text { font-size: 15px; line-height: 1.7; color: #334155; }
+    .step-concept { border-left-color: var(--primary); background: var(--primary-light); }
+    .step-demo { border-left-color: var(--orange); background: var(--orange-bg); }
+    .step-check { border-left-color: var(--green); background: var(--green-bg); }
+    .step-warn { border-left-color: var(--red); background: var(--red-bg); }
+    .step-quiz { border-left-color: var(--purple); background: var(--purple-bg); }
+    .step-label { font-weight: 800; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .step-concept .step-label { color: var(--primary); }
+    .step-demo .step-label { color: var(--orange); }
+    .step-check .step-label { color: var(--green); }
+    .step-warn .step-label { color: var(--red); }
+    .step-quiz .step-label { color: var(--purple); }
+    .step-text { font-size: 14.5px; line-height: 1.7; color: #1e293b; }
+    .step-text ul { margin: 6px 0 0 0; padding-left: 20px; }
+    .step-text li { margin-bottom: 4px; }
+
+    /* 互動隨堂測驗 */
+    .quiz-q { font-weight: 700; margin-bottom: 8px; color: #1e293b; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+    .quiz-opt {
+      text-align: left;
+      padding: 9px 12px;
+      border: 1.5px solid #d8b4fe;
+      background: #fff;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      color: #1e293b;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { background: #faf5ff; }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-feedback { margin-top: 8px; font-size: 13.5px; padding: 8px 10px; border-radius: 6px; display: none; }
 
     .modal-footer {
-      padding: 14px 20px;
-      border-top: 1px solid #e2e8f0;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       gap: 10px;
@@ -204,37 +339,273 @@
       cursor: pointer;
       color: #334155;
     }
+
+    @media (max-width: 600px) {
+      .nav-tabs { gap: 6px; }
+      .nav-tab { font-size: 12px; padding: 8px 4px; }
+      .rule-grid, .heat-grid, .phone-grid { grid-template-columns: 1fr; }
+      .step-pills { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+      .step-pill { padding: 8px 2px; }
+      .step-pill .desc { font-size: 11px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- 品牌頁首 -->
     <div class="header-card">
       <img src="https://jeffreyivideo.github.io/airport-training-system/logo.png" alt="信實集團Logo" class="logo-img" onerror="this.style.display='none'">
-      <h1>📘 教育訓練數位教材系統</h1>
-      <p>點選下方主題查看「觀念說明、現場示範、操作確認」標準教材</p>
+      <h1>📘 高風險與高空作業數位教材系統</h1>
+      <p>信實集團｜桃機服務處・結合法規、SOP、設備規格與職災案例</p>
     </div>
 
-    <div class="toolbar">
-      <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋主題或關鍵字（例：安全帶、熱危害、檢點、感電）..." oninput="renderTopics()">
-      <div class="progress-row">
-        <span>本次教學進度</span>
-        <span id="progressText">0 / 9 項已完成</span>
+    <!-- 四大主分頁 -->
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchPage('topics', this)">
+        <span class="tab-icon">📚</span><span>9大主題教材</span>
+      </button>
+      <button class="nav-tab" onclick="switchPage('equip', this)">
+        <span class="tab-icon">🏗️</span><span>設備與禁令</span>
+      </button>
+      <button class="nav-tab" onclick="switchPage('heat', this)">
+        <span class="tab-icon">🌡️</span><span>熱危害與停工</span>
+      </button>
+      <button class="nav-tab" onclick="switchPage('sop', this)">
+        <span class="tab-icon">📞</span><span>通報與急救</span>
+      </button>
+    </div>
+
+    <!-- ================= 分頁 1：9 大主題教材 ================= -->
+    <div id="page-topics" class="page-section active">
+      <div class="toolbar">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋主題或關鍵字（例：安全帶、罰則、電車、熱危害、吊籠、檢點）..." oninput="renderTopics()">
+        <div class="progress-row">
+          <span>本次教學進度（自動儲存於本機）</span>
+          <div>
+            <span id="progressText" style="font-weight:700; color:var(--primary);">0 / 9 項已完成</span>
+            <button class="btn-reset" onclick="resetProgress()" style="margin-left:8px;">重置</button>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressBar"></div>
+
+      <div class="topic-grid" id="topicGrid"></div>
+    </div>
+
+    <!-- ================= 分頁 2：設備規格、安全口訣與十大禁止 ================= -->
+    <div id="page-equip" class="page-section">
+      <div class="info-card">
+        <h2>🏗️ 桃機常用高空設備規格速查</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>機型 / 設備</th>
+                <th>分類與資格</th>
+                <th>最大高度</th>
+                <th>最大載重 / 人數</th>
+                <th>關鍵限制與提醒</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Genie S-125</strong></td>
+                <td><span class="badge-blue">高空車(16hr+3年3hr)</span></td>
+                <td>平台 38.15m<br>伸距 24.38m</td>
+                <td>227 kg / 2人</td>
+                <td>爬坡上限 22°，接近建物務必低速微動</td>
+              </tr>
+              <tr>
+                <td><strong>JLG 1200SJP</strong></td>
+                <td><span class="badge-blue">高空車(16hr+3年3hr)</span></td>
+                <td>平台 36.73m<br>伸距 22.86m</td>
+                <td>受限 454 kg<br>不受限 227 kg / 2人</td>
+                <td>注意車軸伸出/收回狀態與傾斜警報燈</td>
+              </tr>
+              <tr>
+                <td><strong>JLG 860SJ</strong></td>
+                <td><span class="badge-blue">高空車(16hr+3年3hr)</span></td>
+                <td>平台 26.21m<br>伸距 22.86m</td>
+                <td>受限 340 kg<br>不受限 227 kg / 2人</td>
+                <td>人員+工具+清潔用品全計入荷重</td>
+              </tr>
+              <tr>
+                <td><strong>Genie GS-3246</strong><br>(剪刀車)</td>
+                <td><span class="badge-blue">高空車(16hr+3年3hr)</span></td>
+                <td>作業 11.6m<br>平台 9.7m</td>
+                <td>總重 318 kg (主204/延113)<br>最多 2人</td>
+                <td>坡度上限 25%(14°)、風速 12.5m/s；原則降到底再移位</td>
+              </tr>
+              <tr>
+                <td><strong>可搬式吊籠</strong><br>(丸德興業)</td>
+                <td><span class="badge-red">危險性機械吊籠資格</span></td>
+                <td>依建築物高度</td>
+                <td><strong>240 kg</strong></td>
+                <td>合格證有效期限最長 1 年；安全帶須接<strong>獨立母索</strong></td>
+              </tr>
+              <tr>
+                <td><strong>MPL-110DR</strong><br>(手推式升降平台)</td>
+                <td>非高空車，仍適用<br>2m以上防墜規定</td>
+                <td>作業 13m<br>升高 11.5m</td>
+                <td><strong>130 kg</strong></td>
+                <td><strong>4支腳架完全伸出鎖定＋水平確認(PL1~PL4)</strong>；升高嚴禁推移</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card green">
+        <h2>🛡️ 異常處置五步驟「停・降・報・修・驗」</h2>
+        <div class="step-pills">
+          <div class="step-pill"><div class="big">停</div><div class="desc">立即停止操作</div></div>
+          <div class="step-pill"><div class="big">降</div><div class="desc">確認安全降至低位</div></div>
+          <div class="step-pill"><div class="big">報</div><div class="desc">關機通報主管</div></div>
+          <div class="step-pill"><div class="big">修</div><div class="desc">掛停用牌檢修</div></div>
+          <div class="step-pill"><div class="big">驗</div><div class="desc">複檢正常始復用</div></div>
+        </div>
+        <div class="alert-strip">
+          🚩 現場「三不一停」原則：① 條件不清楚，不作業　② 設備有異常，不使用　③ 安全措施不到位，不開始　④ 有立即危險，立即停！
+        </div>
+      </div>
+
+      <div class="info-card red">
+        <h2>🚫 高風險作業「十大禁止」紅線</h2>
+        <div class="rule-grid">
+          <div class="rule-item"><strong>01.</strong> 禁止無資格或未完成必要教育訓練人員操作設備。</div>
+          <div class="rule-item"><strong>02.</strong> 禁止未完成作業前 QR Code 檢點即操作設備。</div>
+          <div class="rule-item"><strong>03.</strong> 禁止未依作業計畫或標準作業程序 (SOP) 執行。</div>
+          <div class="rule-item"><strong>04.</strong> 禁止指揮監督人員未到位、暫離未交接即繼續作業。</div>
+          <div class="rule-item"><strong>05.</strong> 禁止未正確配戴 PPE 或未扣掛於原廠指定錨點。</div>
+          <div class="rule-item"><strong>06.</strong> 禁止安全裝置異常、警報響起或故障時繼續使用。</div>
+          <div class="rule-item"><strong>07.</strong> 禁止超過額定載重、工作範圍或將高空車當吊車用。</div>
+          <div class="rule-item"><strong>08.</strong> 禁止警戒區、人員管制或交通維持未完成即開工。</div>
+          <div class="rule-item"><strong>09.</strong> 禁止任意解除、短接、繞過或改裝安全連鎖裝置。</div>
+          <div class="rule-item"><strong>10.</strong> 禁止天候惡化、條件改變或出現立即危險仍硬做。</div>
+        </div>
       </div>
     </div>
 
-    <div class="topic-grid" id="topicGrid"></div>
+    <!-- ================= 分頁 3：夏季熱危害與停工基準 ================= -->
+    <div id="page-heat" class="page-section">
+      <div class="info-card red">
+        <h2>⛈️ 惡劣氣候與高溫停工基準</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>氣候項目</th><th>停工 / 管制基準</th><th>現場處置</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>強風</strong></td><td>10 分鐘平均風速達 <strong>10 m/s 以上</strong></td><td>立即停止高空作業，將平台降至最低收妥</td></tr>
+              <tr><td><strong>大雨</strong></td><td>單次降雨量達 <strong>50 mm 以上</strong>（或雷雨）</td><td>停止戶外高空及吊籠作業，防感電與滑倒</td></tr>
+              <tr><td><strong>地震</strong></td><td>中度以上地震（震度 <strong>4 級以上</strong>）</td><td>立即停止作業，撤離後重新檢點設備</td></tr>
+              <tr><td><strong>高溫熱危害</strong></td><td>現場氣溫 <strong>34℃ 以上</strong>；或熱指數第 3 級以上</td><td>34℃ 以上停止戶外高溫作業；第 3 級以上 11:00–14:00 避免戶外作業</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
+      <div class="info-card orange">
+        <h2>🌡️ HIOSHA 熱指數四級分級與自動升級法則</h2>
+        <div class="heat-grid">
+          <div class="heat-box h-lv1"><strong>第一級：注意（&lt; 32.2）</strong><br>基本防護，每 15–20 分鐘補水 150–200 ml。</div>
+          <div class="heat-box h-lv2"><strong>第二級：格外注意（32.2–40.6）</strong><br>提升警覺，增加陰涼處休息頻率。</div>
+          <div class="heat-box h-lv3"><strong>第三級：危險（40.6–54.4）</strong><br>強化管理，11:00–14:00 避免戶外重體力作業。</div>
+          <div class="heat-box h-lv4"><strong>第四級：極度危險（&gt; 54.4）</strong><br>停止戶外作業！除非緊急救援嚴禁重勞動。</div>
+        </div>
+        <div class="alert-strip">
+          ⚠️ <strong>致命「自動升一級」法則</strong>：在停機坪／道路<strong>陽光直射下作業</strong>，或穿著<strong>反光背心／雨衣等不透氣防護衣</strong>，風險等級自動往上調升一級！
+        </div>
+        <a href="https://hiosha.osha.gov.tw" target="_blank" class="btn-link blue" style="margin-top:12px;">🌐 開啟「高氣溫作業防護資訊網 (HIOSHA)」查詢即時熱指數</a>
+      </div>
+
+      <div class="info-card green">
+        <h2>💧 補水 SOP、尿液儀表板與急救五步驟</h2>
+        <div class="step-text">
+          <ul>
+            <li><strong>防暑黃金鐵三角</strong>：涼爽（遮陽通風透氣）＋ 休息夠（每小時陰涼處休 5–15 分鐘）＋ 補水（<strong>每 15–20 分鐘喝 150–200 ml</strong>，流汗過多補充電解質，勿等口渴才大口灌水）。</li>
+            <li><strong>尿液自我診斷</strong>：透明/淺黃（安全）→ 深黃（輕度脫水，立刻補水）→ <strong>茶色/可樂色或尿量驟減（橫紋肌溶解/急性腎衰竭前兆，立即就醫！）</strong></li>
+            <li><strong>熱衰竭 vs. 致命熱中暑</strong>：
+              <ul>
+                <li><em>熱衰竭</em>：狂流汗、皮膚濕冷、頭暈想吐 → 移至陰涼處、補充電解質、持續觀察不可獨留。</li>
+                <li><em>熱中暑（核心體溫 &gt;40℃）</em>：<strong>完全無汗、皮膚乾熱發紅、意識混亂/自言自語</strong> → 致死急症！切勿強行灌水以免嗆暈。</li>
+              </ul>
+            </li>
+            <li><strong>急救五步驟</strong>：<strong>1.蔭涼</strong>（移至通風陰涼處）→ <strong>2.脫衣</strong>（鬆開外衣安全帽）→ <strong>3.散熱</strong>（冰袋/濕毛巾敷<strong>頸部兩側、腋下、鼠蹊部、後背</strong>並搧風）→ <strong>4.喝水</strong>（僅限意識清醒者）→ <strong>5.送醫</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 分頁 4：施工通報流程與緊急聯絡網 ================= -->
+    <div id="page-sop" class="page-section">
+      <div class="info-card">
+        <h2>📋 桃機高空作業施工通報 6 步驟</h2>
+        <div class="step-text">
+          <ul>
+            <li><strong>Step 1 施工申請</strong>：提報施作計畫 → 園區施工申請平台通報 → 列印施工告示單與進場預約。</li>
+            <li><strong>Step 2–3 特殊區域表單申請</strong>：
+              <ul>
+                <li><em>電車軌道周邊 20 公尺內（跨越或鄰近）</em>：提前 2～4 週申請「自動電車斷電申請單」＋「行控中心 PSM 工作登錄表」，確認停駛公告後始可作業。</li>
+                <li><em>機坪平面／勤務道</em>：作業前 1 日向航務處提出「停機位停用申請表」。</li>
+              </ul>
+            </li>
+            <li><strong>Step 4 通報對象</strong>：作業前通報機場 OCC（一航/二航）、電車行控中心或航務處。</li>
+            <li><strong>Step 5 內部群組通報</strong>：作業前／作業結束回報「日期、時間、作業項目、作業區域、通報 OCC 時間」。</li>
+            <li><strong>Step 6 執行作業</strong>：掃描設備 QR Code 檢點 → 工具箱會議與危害告知 → 施工 APP 進退場打卡。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-card red">
+        <h2>📞 桃機緊急事件與作業通報電話（手機點擊即撥）</h2>
+        <div class="phone-grid">
+          <a href="tel:033061999" class="phone-card">
+            <div><div class="phone-title">業主 OCC 專線</div><div class="phone-sub">緊急突發事件通報</div></div>
+            <div class="phone-num">03-306-1999</div>
+          </a>
+          <a href="tel:033063606" class="phone-card">
+            <div><div class="phone-title">一航 OCC（緊急）</div><div class="phone-sub">第一航廈緊急應變</div></div>
+            <div class="phone-num">03-306-3606</div>
+          </a>
+          <a href="tel:033063615" class="phone-card">
+            <div><div class="phone-title">二航 OCC（緊急）</div><div class="phone-sub">第二航廈緊急應變</div></div>
+            <div class="phone-num">03-306-3615</div>
+          </a>
+          <a href="tel:033063446" class="phone-card">
+            <div><div class="phone-title">電車行控中心</div><div class="phone-sub">軌道 20m 內斷電/通報</div></div>
+            <div class="phone-num">03-306-3446</div>
+          </a>
+          <a href="tel:033982163" class="phone-card">
+            <div><div class="phone-title">桃機服務處－一航</div><div class="phone-sub">作業前通報 / 現場管理</div></div>
+            <div class="phone-num">03-398-2163</div>
+          </a>
+          <a href="tel:033983491" class="phone-card">
+            <div><div class="phone-title">桃機服務處－二航</div><div class="phone-sub">作業前通報 / 現場管理</div></div>
+            <div class="phone-num">03-398-3491</div>
+          </a>
+          <a href="tel:035535778" class="phone-card">
+            <div><div class="phone-title">信實總公司管制室</div><div class="phone-sub">重大異常回報</div></div>
+            <div class="phone-num">03-553-5778</div>
+          </a>
+        </div>
+        <div class="alert-strip">
+          ⚖️ <strong>法定 8 小時通報義務（職安法第 37 條）</strong>：發生死亡、3 人以上罹災、或 1 人以上需住院治療之職災，須於 <strong>8 小時內</strong>通報勞檢機構；除必要急救外，未經許可不得移動或破壞現場！
+        </div>
+      </div>
+    </div>
+
+    <!-- 底部行動按鈕 -->
     <div class="footer-action">
       <a href="https://jeffreyivideo.github.io/onsite-training/" target="_blank" class="btn-link">
-        ✍️ 訓練完成？前往「現場教育訓練紀錄系統」簽到存檔
+        ✍️ 訓練完成？前往「現場教育訓練紀錄系統」簽到與上傳照片
       </a>
     </div>
   </div>
 
-  <!-- 教材詳情 Modal -->
+  <!-- ================= 教材詳情彈出視窗 (Modal) ================= -->
   <div class="modal-overlay" id="detailModal">
     <div class="modal-box">
       <div class="modal-header">
@@ -254,99 +625,359 @@
       {
         id: 1,
         title: "作業申請、危害辨識與人員分工",
-        concept: "施工申請、作業計畫、健康自主確認、危害告知，以及操作、指揮監督、警戒人員職責。",
-        demo: "以實際作業地點，示範施工資料確認、工具箱會議及指揮監督代理交接。",
-        check: "人員能說出當日主要危害、管制措施、指揮監督人員及停止作業時機。"
+        tags: ["法規與新制罰則", "開工前五問", "指揮監督代理"],
+        preview: "施工申請、作業計畫、職安法第24條新制罰則、承攬管理與指揮監督交接。",
+        concept: `
+          <ul>
+            <li><strong>開工前五問</strong>：①誰來做（資格與健康）②用什麼做（機型荷重）③在哪裡做（地盤障礙）④怎麼做（計畫/SOP/警戒）⑤出問題怎麼辦（急停/通報）。任一題答不出即不開工。</li>
+            <li><strong>操作人員資格與法定責任（職安法第 24、46 條，115/7/1 施行）</strong>：高空車須具 16 小時特殊作業訓練（每 3 年回訓 3 小時）及桃機車輛操作許可；吊籠須具危險性機械吊籠資格。<strong>操作人員違規致災可處 1～20 萬元罰鍰並接受指定講習</strong>，雇主未僱用合格人員最高處 300 萬元（重大職災最高可加重至 450 萬元）。</li>
+            <li><strong>承攬與共同作業（第 25–27 條）</strong>：危害告知完成 ≠ 公司管理責任結束；吊籠與繩索作業屬第 21-3 條高風險作業，須事前風險評估、通報勞檢機構並保存紀錄 3 年。</li>
+            <li><strong>風險評估概念</strong>：風險 ＝ 發生機率 × 嚴重度，依「發現辨識 → 分析評估 → 處理對策 → 殘餘控制」四步驟落實。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>實地演練<strong>園區施工平台申請</strong>、列印施工告示單、APP 進退場打卡及 OCC / 群組通報流程。</li>
+            <li>召開<strong>工具箱會議與危害告知</strong>：逐項說明當日墜落、翻覆、夾壓、感電、飛落及熱危害對策，不可流於形式只簽名。</li>
+            <li>示範<strong>指揮監督與代理交接</strong>：主責指揮監督人員暫離前須完成適任代理人交接；無適任代理人時必須暫停作業。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>人員能說出當日主要危害、管制措施、主責指揮監督人員及「停工時機」。</li>
+            <li>確認所有施作人員完成健康自主檢查（無酒氣、頭暈、情緒不穩或身體不適）。</li>
+          </ul>`,
+        warning: `<strong>常見違規</strong>：到場才決定作業方式、表單只填日期未評估地盤與障礙物、指揮監督人員擅離未交接。記住「有簽名 ≠ 有危害告知；有證照 ≠ 可以違規操作」。`,
+        quiz: {
+          q: "高空作業進行中，主責指揮監督人員因故需暫時離開現場，下列何種作法正確？",
+          options: [
+            "A. 請高空車上的人員自己多小心，繼續把工作做完",
+            "B. 暫離前須完成適任代理人交接；若無適任代理人，應暫停作業",
+            "C. 只要已經填完工具箱會議表單，就可以先離開 15 分鐘"
+          ],
+          ans: 1,
+          explain: "依設施規則第 128-1 條與現場管理原則，指揮監督不可有空窗，暫離前須完成交接，否則立即暫停作業。"
+        }
       },
       {
         id: 2,
-        title: "個人防護具檢查與正確穿戴",
-        concept: "安全帽、全身背負式安全帶、反光背心、防滑鞋，以及清洗作業所需護目、手部防護。",
-        demo: "示範帽帶固定、安全帶穿戴與調整、同伴互檢及破損辨識。",
-        check: "每人完成穿戴及互檢，指出應停用或更換的防護具。"
+        title: "個人防護具 (PPE) 檢查與正確穿戴",
+        tags: ["全身背負式安全帶", "兩指幅寬", "防護具分類與管理"],
+        preview: "安全帽、CNS 14253-1 安全帶、反光背心、防滑鞋、手套、護目鏡與呼吸防護檢查。",
+        concept: `
+          <ul>
+            <li><strong>防墜優先順序</strong>：①消除危害 → ②取代危害 → ③工程控制（護欄/圍籬）→ ④個人防護具（PPE 最後防線）。</li>
+            <li><strong>高空必備 PPE</strong>：安全帽（扣緊頤帶）、<strong>CNS 14253-1 全身背負式安全帶</strong>（嚴禁以腰帶式取代）、反光背心、防滑安全鞋；外牆/化學清洗加配防濺護目鏡與耐化手套（丁腈手套抗清潔劑；有捲入機械之虞嚴禁戴手套）。</li>
+            <li><strong>呼吸防護選用</strong>：日常粉塵用外科/防塵口罩、高粉塵或消毒用 N95（須密合檢點）、有機溶劑用活性碳或防毒面具濾毒罐。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li><strong>全身背負式安全帶 5 步驟</strong>：①展開檢查織帶/縫線/D環無破損腐蝕 → ②穿入雙肩 → ③扣緊胸扣（固定於胸部上方）→ ④扣緊臀腿扣（調至<strong>緊身可伸入兩指幅寬</strong>）→ ⑤同伴互檢確認。</li>
+            <li><strong>三大關鍵檢查點</strong>：安全帽殼無裂痕/撞痕且頤帶具彈性；防滑鞋底紋路未磨平；隔離衣穿脫確實依 6 步驟執行並落實手部衛生。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>每人完成穿戴與同伴互檢，能指出織帶磨損、金屬件腐蝕、安全帽裂痕或鞋底磨平時應立即停用更換。</li>
+            <li>確認防護具存放於乾燥陰涼處，避免高溫與陽光直射劣化。</li>
+          </ul>`,
+        warning: `<strong>紅線提醒</strong>：「有穿戴 ≠ 有防護」！未扣頤帶、腿帶過鬆（墜落時可能滑脫或勒傷）、或為圖方便自行解除安全帶，皆屬高風險違規。`,
+        quiz: {
+          q: "穿戴全身背負式安全帶完成調整後，腿帶與身體之間的建議鬆緊度為何？",
+          options: [
+            "A. 越鬆越好，方便蹲下與活動",
+            "B. 緊身至約兩指幅寬，貼合且不影響血液循環",
+            "C. 只要胸扣有扣上，腿帶不扣也沒關係"
+          ],
+          ans: 1,
+          explain: "安全帶過鬆在墜落瞬間容易造成滑脫或衝擊傷，應調整至約「兩指幅寬」並經同伴互檢。"
+        }
       },
       {
         id: 3,
-        title: "安全帶繫掛與墜落預防",
-        concept: "安全帶、繫繩、緩衝包及掛鉤的搭配，原廠指定錨點與作業活動範圍。",
-        demo: "依現場機型辨識指定掛點，示範掛鉤閉鎖、繫繩配置及長度調整。",
-        check: "每人完成正確繫掛，能辨識錯誤掛點、攀爬護欄及墊高作業等危險行為。"
+        title: "安全帶繫掛與墜落／滾落預防",
+        tags: ["墜落占職災75%", "原廠指定錨點", "合梯與電扶梯"],
+        preview: "原廠指定錨點辨識、吊籠獨立母索、禁止攀爬護欄/墊高，以及電扶梯與合梯安全。",
+        concept: `
+          <ul>
+            <li><strong>職災數據警示</strong>：近 5 年高空工作車重大職災中，<strong>「墜落」高達 75%（每 4 件就有 3 件）</strong>。高度 2 公尺以上有墜落之虞即須採取防墜措施（設施規則第 281 條）。</li>
+            <li><strong>正確掛點原則</strong>：高空車與升降平台必須勾掛於<strong>原廠指定專用錨點</strong>（嚴禁掛在護欄、控制箱或外部建築物）；<strong>吊籠作業必須透過防墜器連接「獨立救命母索」</strong>，不可掛在吊籠本體。</li>
+            <li><strong>日常高低差防護</strong>：禁止站在運轉中電扶梯清潔（改由相鄰樓梯或停機作業）；合梯須完全展開鎖定、保持三點接觸、禁止站最上層或跨站兩側。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>依現場機型（JLG / Genie / 剪刀車 / 吊籠）實際指認原廠錨點標示，示範雙掛鉤閉鎖與緩衝包配置。</li>
+            <li>示範手工具防墜繫繩與工具袋收納，嚴禁將工具置於護欄邊緣或由高處往下拋擲。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>每人實際完成正確繫掛，並能指出錯誤掛點、攀爬跨越護欄、在平台內架設梯子/箱子墊高、身體過度探出等致命行為。</li>
+          </ul>`,
+        warning: `<strong>真實警示</strong>：台中曾有工人於 10 米鋼架零防護作業遭直擊；松山百貨 8 樓吊籠曾鬆脫傾斜近 90 度，若無獨立母索與全身背負式安全帶，後果不堪設想！`,
+        quiz: {
+          q: "在「可搬式吊籠」工作台內從事外牆清潔時，全身背負式安全帶應如何繫掛？",
+          options: [
+            "A. 直接掛在吊籠的欄杆上最方便",
+            "B. 透過防墜器連接至獨立固定於可靠構造物的「獨立救命母索」",
+            "C. 吊籠有四面護欄，不需要掛安全帶"
+          ],
+          ans: 1,
+          explain: "吊籠事故可能發生整座工作台傾斜或墜落，因此安全帶必須連接「獨立母索」，不可掛於吊籠本體。"
+        }
       },
       {
         id: 4,
         title: "設備作業前檢點與異常通報",
-        concept: "輪胎／腳輪、護欄、入口門、油壓、電源、控制器及安全裝置檢查，區分每日檢點與定期檢查。",
-        demo: "依設備 QR 檢點逐項實查，示範異常填報、停用標示及維修後確認。",
-        check: "每人完成一次實際檢點，能找出預設異常並正確回報。"
+        tags: ["QR Code每日檢點", "法定月檢/年檢", "停降報修驗"],
+        preview: "每日作業前檢點、每月/每年定期檢查區分，以及異常發報停用與複檢程序。",
+        concept: `
+          <ul>
+            <li><strong>三級自動檢查制度（管理辦法）</strong>：
+              <ul>
+                <li><em>每日作業前檢點（第 50-1 / 56 條）</em>：確認「今天能不能用」（制動、操作、作業裝置、安全裝置、鋼索/輪胎/護欄）。</li>
+                <li><em>每月定期檢查（第 15-2 / 24 條）</em>：檢視油壓、制動、安全裝置與吊籠鋼索/吊臂/配電盤。</li>
+                <li><em>每年定期檢查（第 15-1 條）</em>：高空車九大系統深度檢查；紀錄依法保存 3 年。</li>
+              </ul>
+            </li>
+            <li><strong>吊籠特殊規定</strong>：除日檢、月檢外，須確認「檢查合格證」在 1 年有效期限內；遇強風大雨後須重新檢點安全裝置與鋼索。</li>
+            <li><strong>維修下方防夾（第 128-5 條）</strong>：進入升起之伸臂或剪刀臂下方檢修時，嚴禁僅靠液壓支撐，必須架設<strong>安全支柱或安全塊</strong>。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>現場掃描設備 <strong>QR Code 檢點表</strong>逐項實查（人員資格、健康、電量/油位、輪胎、油壓管路無漏油、護欄門插銷、緊急停止與緊急下降實測）。</li>
+            <li>示範發現異常時：系統勾選「異常 (X)」→ 自動發報 → 立即掛設「停用中」標示 → 檢修完成並<strong>複檢正常</strong>後始可恢復使用。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>每人完成一次實際檢點，能找出預設異常（如漏油、輪胎磨損、緊急停止失效）並正確回報。</li>
+            <li>能區分「每日 QR Code 檢點」不可取代「每月、每年法定定期檢查」。</li>
+          </ul>`,
+        warning: `<strong>常見違規</strong>：未檢查就全勾正常、收工才補填檢點、設備漏油異音仍以「還能動」繼續硬撐。記住「有 QR 紀錄 ≠ 有完成檢查」。`,
+        quiz: {
+          q: "作業前檢點發現高空車油壓管路有輕微滲油，但操作升降功能仍可正常運作，此時應如何處理？",
+          options: [
+            "A. 先勾選正常把今天工作做完，下班再報修",
+            "B. 立即停止使用、系統勾選異常通報並掛停用標示，待檢修複檢正常後方可使用",
+            "C. 拿抹布擦乾淨繼續使用即可"
+          ],
+          ans: 1,
+          explain: "液壓漏油可能導致高空突然失壓或下降，發現異常必須立即落實「停・降・報・修・驗」，嚴禁帶病作業。"
+        }
       },
       {
         id: 5,
         title: "機型差異、設備能力與翻覆預防",
-        concept: "伸臂式、剪刀式及手推式設備差異，額定荷重、工作範圍、地面承載、坡度及支撐條件。",
-        demo: "查讀各機型銘牌，計算人員與工具總重，示範手推式平台腳架展開、鎖定及水平確認。",
-        check: "能依工作需求選擇設備，說出該機型荷重、支撐及移位限制。"
+        tags: ["伸臂/剪刀/手推差異", "荷重與坡度", "腳架鎖定水平"],
+        preview: "各機型荷重與高度上限、地盤承載、坡度限制、手推式平台腳架展開與翻覆預防。",
+        concept: `
+          <ul>
+            <li><strong>設備定位差異</strong>：JLG 860SJ / 1200SJP、Genie S-125 / GS-3246 屬「高空工作車」；MPL-110DR 屬「手推式升降平台」（最高 13m、限重 <strong>130 kg</strong>），雖非車輛機械，但翻覆與高處墜落風險極高。</li>
+            <li><strong>總荷重計算</strong>：人員體重 ＋ 工具 ＋ 清潔劑 ＋ 水桶物料，全部計入平台額定載重（如 GS-3246 總重 318kg / 吊籠 240kg / 伸臂車不受限 227kg）。</li>
+            <li><strong>地盤與環境禁忌</strong>：避開鬆軟地層、人孔蓋、排水溝、坑洞、斜坡超限；強風（≥10m/s）或大雨（≥50mm）立即停工。嚴禁將高空車當作吊車或拖拉機具使用。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>現場查讀各機型原廠銘牌與作業範圍圖（朝向投影），實際加總操作人員與裝備重量確認不超載。</li>
+            <li><strong>手推式平台 MPL-110DR 黃金口訣</strong>：升高前「地盤確認 → 4支腳架完全伸出鎖定 → 水平儀確認(PL1~PL4燈號) → 測試安全裝置」；移動前「<strong>工作台降至最低 → 收妥支撐腳 → 確認動線再緩慢推移</strong>」，升高狀態嚴禁推移！</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>能依現場高度與場地選擇合適機型，並正確說出該機型最大載重、人數、坡度與移位限制。</li>
+          </ul>`,
+        warning: `<strong>職災案例</strong>：曾發生「開剪刀車爬坡突倒退，油漆工遭輾不治」以及「上下貨車道板滑移翻覆」事故；未正式升空前，坡道與裝卸同樣致命！`,
+        quiz: {
+          q: "使用 MPL-110DR 手推式升降工作平台於大廳清潔時，若需移動至下一個作業點，應如何操作？",
+          options: [
+            "A. 平台維持在半空中，請地面人員慢慢推過去省時間",
+            "B. 先將工作台降至最低、人員離開平台並收妥四支支撐腳，確認人車動線後再人工推移",
+            "C. 只要降到 2 公尺以下就可以邊站人邊推移"
+          ],
+          ans: 1,
+          explain: "手推式升降平台重心高，升高狀態嚴禁推移設備，移動前務必「降到底、收腳架、看動線」。"
+        }
       },
       {
         id: 6,
         title: "夏季熱危害預防與健康確認",
-        concept: "熱危害資訊查詢、身體不適辨識、補水休息、同伴觀察及公司停工規定。",
-        demo: "示範班前查詢、休息與補水安排，以及平台人員不適時的聯絡與撤離分工。",
-        check: "能依情境判斷是否繼續作業，並說明不適時的通報及協助方式。"
+        tags: ["HIOSHA四級", "自動升一級", "急救五步驟"],
+        preview: "高氣溫防護網查詢、15-20分鐘補水、尿液顏色判讀、夥同作業與熱中暑急救。",
+        concept: `
+          <ul>
+            <li><strong>致命併發症</strong>：熱傷害不只頭暈，大量脫水會引發低血容性休克與<strong>「急性腎衰竭」</strong>；核心體溫突破 40℃ 會導致腦部受損、橫紋肌溶解與器官衰竭。</li>
+            <li><strong>HIOSHA 四級分級與停工規定</strong>：每日班前查詢 <code>hiosha.osha.gov.tw</code>。陽光直射（機坪/道路）或穿反光背心/雨衣時，<strong>風險自動升一級</strong>。熱指數達第 3 級以上於 11:00–14:00 避免戶外作業；<strong>現場氣溫 34℃ 以上停止戶外高溫作業</strong>。</li>
+            <li><strong>防暑黃金鐵三角</strong>：涼爽（遮陽透氣）＋ 休息夠（每小時陰涼處休 5–15 分鐘）＋ 補水（<strong>每 15–20 分鐘喝 150–200 ml</strong>，適時補充電解質）。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>手機實作查詢 HIOSHA 熱指數，並練習判讀「尿液儀表板」（深黃立即補水、茶色/可樂色或無尿立即就醫）。</li>
+            <li><strong>高空熱中暑情境演練</strong>：若夥伴在 10 樓吊籃／高空車出現「無汗、皮膚乾熱發紅、自言自語」，立即通報並安全下降；下降過程中即刻<strong>解開外衣、用備用水澆濕身體並搧風散熱</strong>，<strong>切勿強行灌水</strong>以免嗆暈。</li>
+            <li>示範<strong>急救五步驟（蔭涼、脫衣、散熱、喝水、送醫）</strong>與四大動脈降溫點（頸部兩側、腋下、鼠蹊部、後背）。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>能分辨「熱衰竭（狂流汗、濕冷）」與「熱中暑（無汗、乾熱、意識混亂）」的差異與對應處置。</li>
+            <li>落實「夥同作業（2人以上互看）」，發現夥伴步態不穩或胡言亂語時立即停工通報，絕不可只讓患者獨自休息。</li>
+          </ul>`,
+        warning: `<strong>生死案例</strong>：台中 47 歲工人疑似中暑僅被「安排獨自休息」，傍晚口吐白沫不治；另一鐵皮屋作業員體溫 40℃，因同事及時物理降溫並送醫而康復返家！`,
+        quiz: {
+          q: "在停機坪戶外陽光直射下作業，若手機查得 HIOSHA 熱指數為「第二級（格外注意）」，實際現場應以哪一級防護標準執行？",
+          options: [
+            "A. 維持第二級即可",
+            "B. 因陽光直射且穿反光背心，風險自動調升一級，應比照「第三級（危險）」強化管理",
+            "C. 只要有喝水就可以降回第一級"
+          ],
+          ans: 1,
+          explain: "陽光直射或穿著不透氣防護衣物（如反光背心、雨衣）時，熱風險等級必須「自動往上調升一級」。"
+        }
       },
       {
         id: 7,
         title: "道路交通維持與機坪移動安全",
-        concept: "進場路線、人車分流、交通管制區、引導站位、車輛死角及夜間辨識。",
-        demo: "依核定交維配置布設交通錐、連桿及警示設施，練習車輛引導與無線電聯絡。",
-        check: "人員能正確布設、站位及傳達信號，確認安全後才引導移動。"
+        tags: ["航站南/北路交維", "立體安全作業區", "交通引導站位"],
+        preview: "五區段交維佈設、封閉一車道五大設施、電動旗手與警示車距離、引導人員安全站位。",
+        concept: `
+          <ul>
+            <li><strong>桃機道路交維規範（航站南/北路限速 50 km/h）</strong>：交通管制區分五區段——前置警示區（一般公路 100m）→ <strong>前漸變區（50m）</strong>→ <strong>緩衝區（15m）</strong>→ <strong>工作區（每 10m 設 1 個交通錐）</strong>→ 後漸變區（封閉一車道 20m）。</li>
+            <li><strong>封閉一車道五大標配</strong>：①電動旗手 ②工程警示車（停於工作區後方 <strong>30～100 公尺</strong>警戒並拉緊手煞車）③監督人員 ④交通引導人員 ⑤每 10 公尺交通錐與連桿警示燈。</li>
+            <li><strong>立體安全作業區</strong>：區分「高空防護區（防墜）」、「地面結界（隔離人車）」與「預警防線（導引車流）」，行駛與停車升臂兩階段皆須落實交管。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li><strong>佈設與撤除順序</strong>：佈設時從起點<strong>「順行車方向」</strong>往施工點推進；撤除時則<strong>「逆順序」</strong>收回，確保人員全程在保護範圍內。</li>
+            <li><strong>交通引導人員正確站位</strong>：穿著高辨識反光背心、手持指揮棒，站在安全路肩且駕駛可見位置，<strong>絕不背對來車</strong>，也不站在車輛倒車或高空車迴轉半徑內；與操作員保持無線電及統一信號聯絡。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>人員能正確說出交維五區段與警示車距離，並能示範安全站位與明確引導手勢，確認淨空後才引導機具移動。</li>
+          </ul>`,
+        warning: `<strong>職災案例</strong>：台積電嘉義廠曾發生高空工作車遭堆高機碰撞翻覆，工人自 5 米高處墜落骨折！人車未分流、警戒未設妥，絕不可開始作業。`,
+        quiz: {
+          q: "在機場周邊道路（限速 50 km/h）進行高空車外牆清洗，佈設交通安全設施與撤除設施的正確順序為何？",
+          options: [
+            "A. 佈設與撤除都由施工點往來車方向進行",
+            "B. 佈設時由起點「順行車方向」向施工點推進；撤除時則「逆順序」收回",
+            "C. 沒有規定，動作快就好"
+          ],
+          ans: 1,
+          explain: "順行車方向佈設可讓後方來車第一時間看到警示設施，保護作業人員安全；撤除時反向收回同樣是為了最後才移除最前端的預警防線。"
+        }
       },
       {
         id: 8,
         title: "控制裝置、安全警報與指認呼喚",
-        concept: "平台／地面控制、方向辨識、緊急停止、傾斜及超載警報與安全連鎖功能。",
-        demo: "依原廠程序進行低位試運轉及功能測試，示範操作前指認呼喚。",
-        check: "每人能辨識主要控制與警示，遇警報時完成停止、確認及通報。"
+        tags: ["A10指差呼喚", "警示燈判讀", "地面緊急下降"],
+        preview: "平台/地面控制切換、低位試運轉、A10指差呼喚步驟、傾斜/超載警報與緊急下降。",
+        concept: `
+          <ul>
+            <li><strong>熟悉控制面板與警示燈</strong>：作業前須確認「電源／紅色急停鈕」、「平台／地面鑰匙切換」、「升降／伸縮／旋轉／行駛方向」及「輔助／緊急動力」位置。</li>
+            <li><strong>警報＝立即停止</strong>：無論是傾斜警報、平台過載燈、引擎低油壓/高溫或系統故障燈亮起，絕不可當作「提醒一下」而繼續操作，須立即執行「停・降・報・修・驗」。</li>
+            <li><strong>A10 標準指差呼喚</strong>：開電源 → 掛妥安全帶 → 控制桿回中立與測急停 → 走行確認方位 → 升起前確認上方無礙 → 下降前確認下方淨空 → 收工停妥熄火拔鑰匙，全程落實指認呼喚。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>依原廠程序實施<strong>低位試運轉</strong>（低高度、低速測試行走、轉向、升降、伸縮、旋轉與急停功能）。</li>
+            <li><strong>地面緊急下降實作</strong>：指導地面監視人員實際辨識底座「緊急下降拉環／手動洩壓閥／輔助動力開關」，演練高空斷電或人員受困時的地面救援程序。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>每位操作與地面人員皆能正確指認急停鈕、緊急下降裝置與主要警示燈號。</li>
+            <li>遇警報響起或通訊中斷時，能正確執行停止、確認環境、安全下降與通報。</li>
+          </ul>`,
+        warning: `<strong>紅線禁止</strong>：嚴禁為了趕工而「解除、短接或繞過」傾斜警報、坑洞保護或安全連鎖裝置；離開駕駛座時原則將平台降至最低、熄火並確實制動（第 128-2 條）。`,
+        quiz: {
+          q: "高空工作車在作業中突然發生主動力故障或平台人員身體不適無法操作時，地面監視人員應如何協助？",
+          options: [
+            "A. 爬上伸臂去把人背下來",
+            "B. 立即通報主管，並依原廠程序使用地面控制台或「緊急下降裝置／輔助動力」將平台緩慢安全降下",
+            "C. 直接把車開去維修廠"
+          ],
+          ans: 1,
+          explain: "地面人員作業前即須熟悉底座緊急下降裝置與切換開關，受困時由地面安全降下平台是最迅速且安全的救援方式。"
+        }
       },
       {
         id: 9,
-        title: "夾壓、碰撞與感電危害",
-        concept: "外牆、空橋、樑柱、天花板、電車軌道及帶電設施周邊的作業危害與安全距離。",
-        demo: "以現場位置辨識上方、側方及迴轉危險範圍，演練接近障礙物之減速與指揮。",
-        check: "能指出夾壓點、退避空間及須申請協調的作業區域。"
+        title: "夾壓、碰撞與感電危害預防",
+        tags: ["上方空間夾壓", "電車軌道20m斷電", "漏電斷路器"],
+        preview: "外牆/空橋/樑柱/風管夾壓點辨識、電車軌道斷電申請、電氣防水與絕緣迷思破除。",
+        concept: `
+          <ul>
+            <li><strong>夾壓／擠壓致死風險</strong>：高空車上升或旋轉接近天花板、鋼樑、空橋、風管時，護欄與固定構造物間極易形成致命夾壓區。</li>
+            <li><strong>破除「橡膠輪胎可絕緣」迷思</strong>：高空車與升降平台<strong>絕非絕緣設備</strong>！金屬平台、伸臂或長柄工具接近電線、燈具或高壓設施，尤其在潮濕雨天，極易發生感電事故。</li>
+            <li><strong>桃機電車軌道特別管制</strong>：跨越或鄰近<strong>電車軌道周邊 20 公尺內</strong>（二航南/北電車月台區），必須提前申請「自動電車斷電申請單」與「行控中心 PSM 工作登錄表」，確認斷電停駛公告後始可作業。</li>
+            <li><strong>外牆清洗用電安全（B32 SOP）</strong>：使用吊籠或高壓清洗機延長線，必須為「屋外防水型」並確實連接<strong>漏電斷路器</strong>；身體潮濕嚴禁接觸電源，拔插頭應握插頭本體不可拉扯電線。</li>
+          </ul>`,
+        demo: `
+          <ul>
+            <li>實地指認作業點上方（天花板、燈具、消防灑水頭、風管）、側方及迴轉半徑之障礙物與夾壓點，演練接近構造物時切換「低速／微動模式」。</li>
+            <li>示範檢查身體與手腳全程保持在護欄內，預留足夠退避空間；空間不足時應重新調整車位，嚴禁硬升硬靠。</li>
+          </ul>`,
+        check: `
+          <ul>
+            <li>人員能指出現場所有夾壓點、安全退避空間、帶電設施位置，以及需事前申請斷電／停駛的作業區域。</li>
+          </ul>`,
+        warning: `<strong>重大職災警示</strong>：2026 年 9 月台船高雄廠發生高空車抬升時員工頭部遭船舶構造物夾擠不治；國道三號曾發生 23 歲工人遭風管與籃架夾傷；桃機亦曾發生升降機故障致工人夾傷昏迷！上方淨空與低速微動是保命關鍵。`,
+        quiz: {
+          q: "關於高空工作車在鄰近帶電設施與桃園機場電車軌道周邊作業的安全觀念，何者正確？",
+          options: [
+            "A. 高空工作車裝有厚橡膠輪胎，因此具有完全絕緣效果，靠近電線沒關係",
+            "B. 橡膠輪胎不能視為絕緣；鄰近電車軌道 20 公尺內須事前申請斷電與 PSM 登錄，確認核可停駛後方可作業",
+            "C. 只要沒碰到電線，下雨天也可以靠近高壓設備作業"
+          ],
+          ans: 1,
+          explain: "不可誤認橡膠輪胎可絕緣！接近帶電體須保持安全距離或優先斷電上鎖；桃機電車軌道 20m 內務必依規定完成斷電與行控中心申請。"
+        }
       }
     ];
 
-    let completedIds = new Set();
+    const STORAGE_KEY = 'sincere_highrisk_training_done_v2';
+    let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     let activeTopicId = null;
 
     const modal = document.getElementById('detailModal');
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
+    function switchPage(pageId, btn) {
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('page-' + pageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedIds]));
+    }
+
+    function resetProgress() {
+      if (!confirm('確定要重置目前的教學完成進度嗎？')) return;
+      completedIds.clear();
+      saveProgress();
+      renderTopics();
+    }
+
     function renderTopics() {
       const kw = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = TOPICS.filter(t =>
-        !kw ||
-        t.title.toLowerCase().includes(kw) ||
-        t.concept.toLowerCase().includes(kw) ||
-        t.demo.toLowerCase().includes(kw) ||
-        t.check.toLowerCase().includes(kw)
-      );
+      const filtered = TOPICS.filter(t => {
+        if (!kw) return true;
+        const blob = `${t.title} ${t.tags.join(' ')} ${t.preview} ${t.concept} ${t.demo} ${t.check} ${t.warning}`.toLowerCase();
+        return blob.includes(kw);
+      });
 
       const grid = document.getElementById('topicGrid');
       if (filtered.length === 0) {
-        grid.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">找不到符合關鍵字的教材主題</div>';
+        grid.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b; background:#fff; border-radius:12px;">找不到符合關鍵字的教材主題</div>';
         return;
       }
 
       grid.innerHTML = filtered.map(t => {
         const isDone = completedIds.has(t.id);
+        const tagsHtml = t.tags.map(tag => `<span class="tag">#${tag}</span>`).join('');
         return `
           <div class="topic-card ${isDone ? 'done' : ''}" onclick="openTopic(${t.id})">
             <div class="topic-num">${isDone ? '✓' : t.id}</div>
             <div class="topic-info">
               <div class="topic-title">${t.title}</div>
-              <div class="topic-preview">${t.concept}</div>
+              <div class="topic-tags">${tagsHtml}</div>
+              <div class="topic-preview">${t.preview}</div>
             </div>
             <div class="topic-arrow">›</div>
           </div>
@@ -371,21 +1002,56 @@
       document.getElementById('modalTitle').textContent = `${t.id}. ${t.title}`;
       document.getElementById('modalBody').innerHTML = `
         <div class="step-block step-concept">
-          <div class="step-label">💡 一、觀念說明</div>
+          <div class="step-label">💡 一、觀念說明與法規重點</div>
           <div class="step-text">${t.concept}</div>
         </div>
         <div class="step-block step-demo">
-          <div class="step-label">👷 二、現場示範</div>
+          <div class="step-label">👷 二、現場示範與 SOP 要領</div>
           <div class="step-text">${t.demo}</div>
         </div>
         <div class="step-block step-check">
-          <div class="step-label">✅ 三、操作確認</div>
+          <div class="step-label">✅ 三、操作確認與檢核標準</div>
           <div class="step-text">${t.check}</div>
+        </div>
+        <div class="step-block step-warn">
+          <div class="step-label">🚨 四、常見違規與職災警示</div>
+          <div class="step-text">${t.warning}</div>
+        </div>
+        <div class="step-block step-quiz">
+          <div class="step-label">🎯 五、隨堂自我測驗</div>
+          <div class="quiz-q">${t.quiz.q}</div>
+          <div class="quiz-opts" id="quizOpts">
+            ${t.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuiz(${idx}, ${t.quiz.ans})">${opt}</button>`).join('')}
+          </div>
+          <div class="quiz-feedback" id="quizFeedback"></div>
         </div>
       `;
 
       updateDoneButton();
       modal.classList.add('active');
+      document.getElementById('modalBody').scrollTop = 0;
+    }
+
+    function checkQuiz(selectedIdx, correctIdx) {
+      const t = TOPICS.find(item => item.id === activeTopicId);
+      const btns = document.querySelectorAll('#quizOpts .quiz-opt');
+      btns.forEach((b, idx) => {
+        b.classList.remove('correct', 'wrong');
+        if (idx === correctIdx) b.classList.add('correct');
+        else if (idx === selectedIdx) b.classList.add('wrong');
+      });
+
+      const fb = document.getElementById('quizFeedback');
+      fb.style.display = 'block';
+      if (selectedIdx === correctIdx) {
+        fb.style.background = '#dcfce7';
+        fb.style.color = '#14532d';
+        fb.innerHTML = `<strong>✅ 答對了！</strong>${t.quiz.explain}`;
+      } else {
+        fb.style.background = '#fee2e2';
+        fb.style.color = '#7f1d1d';
+        fb.innerHTML = `<strong>❌ 再想想喔！</strong>${t.quiz.explain}`;
+      }
     }
 
     function updateDoneButton() {
@@ -401,6 +1067,7 @@
       } else {
         completedIds.add(activeTopicId);
       }
+      saveProgress();
       updateDoneButton();
       renderTopics();
     }
