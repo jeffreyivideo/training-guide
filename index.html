@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>高空作業教育訓練－數位教材系統</title>
+  <style>
+    :root {
+      --primary: #0056b3;
+      --primary-light: #e8f2fc;
+      --green: #28a745;
+      --orange: #e67e22;
+      --bg: #f0f4f8;
+      --text: #2c3e50;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', '微軟正黑體', sans-serif;
+      background-color: var(--bg);
+      margin: 0;
+      padding: 16px 12px 40px 12px;
+      color: var(--text);
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+
+    /* 頂部卡片 */
+    .header-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 86, 179, 0.1);
+      border-top: 6px solid var(--primary);
+      margin-bottom: 16px;
+    }
+    .logo-img { max-height: 54px; display: block; margin: 0 auto 10px auto; }
+    .header-card h1 { margin: 0 0 6px 0; font-size: 1.4em; color: var(--primary); }
+    .header-card p { margin: 0; font-size: 0.9em; color: #666; }
+
+    /* 進度條與搜尋列 */
+    .toolbar {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .progress-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #555; margin-bottom: 6px; }
+    .progress-bar-bg { width: 100%; height: 10px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0056b3, #28a745); transition: width 0.3s ease; }
+
+    /* 主題卡片列表 */
+    .topic-grid { display: flex; flex-direction: column; gap: 12px; }
+    .topic-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 5px solid var(--primary);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .topic-card:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(0,0,0,0.1); }
+    .topic-card.done { border-left-color: var(--green); background: #f8fff9; }
+    .topic-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .topic-card.done .topic-num { background: var(--green); color: #fff; }
+    .topic-info { flex: 1; }
+    .topic-title { font-weight: 700; font-size: 16px; color: #1e293b; margin-bottom: 4px; }
+    .topic-preview { font-size: 13px; color: #64748b; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .topic-arrow { color: #94a3b8; font-size: 20px; font-weight: bold; }
+
+    /* 底部快速跳轉 */
+    .footer-action {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .btn-link {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(40, 167, 69, 0.25);
+    }
+
+    /* 教材詳情彈出視窗 (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+      backdrop-filter: blur(3px);
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.15em; line-height: 1.4; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 30px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+    .step-block {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      border-left: 4px solid #ccc;
+      background: #f8fafc;
+    }
+    .step-concept { border-left-color: #0056b3; background: #f0f7ff; }
+    .step-demo { border-left-color: #e67e22; background: #fff8f0; }
+    .step-check { border-left-color: #28a745; background: #f0fff4; }
+    .step-label { font-weight: 700; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .step-concept .step-label { color: #0056b3; }
+    .step-demo .step-label { color: #d35400; }
+    .step-check .step-label { color: #1e7e34; }
+    .step-text { font-size: 15px; line-height: 1.7; color: #334155; }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+    }
+    .btn-done {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      background: var(--green);
+      color: #fff;
+    }
+    .btn-done.is-done { background: #64748b; }
+    .btn-close-footer {
+      padding: 12px 18px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <img src="https://jeffreyivideo.github.io/airport-training-system/logo.png" alt="信實集團Logo" class="logo-img" onerror="this.style.display='none'">
+      <h1>📘 教育訓練數位教材系統</h1>
+      <p>點選下方主題查看「觀念說明、現場示範、操作確認」標準教材</p>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋主題或關鍵字（例：安全帶、熱危害、檢點、感電）..." oninput="renderTopics()">
+      <div class="progress-row">
+        <span>本次教學進度</span>
+        <span id="progressText">0 / 9 項已完成</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="topic-grid" id="topicGrid"></div>
+
+    <div class="footer-action">
+      <a href="https://jeffreyivideo.github.io/onsite-training/" target="_blank" class="btn-link">
+        ✍️ 訓練完成？前往「現場教育訓練紀錄系統」簽到存檔
+      </a>
+    </div>
+  </div>
+
+  <!-- 教材詳情 Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">主題名稱</h2>
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-done" id="toggleDoneBtn" onclick="toggleCurrentDone()">✅ 標記此主題已完成教學</button>
+        <button class="btn-close-footer" onclick="closeModal()">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+      {
+        id: 1,
+        title: "作業申請、危害辨識與人員分工",
+        concept: "施工申請、作業計畫、健康自主確認、危害告知，以及操作、指揮監督、警戒人員職責。",
+        demo: "以實際作業地點，示範施工資料確認、工具箱會議及指揮監督代理交接。",
+        check: "人員能說出當日主要危害、管制措施、指揮監督人員及停止作業時機。"
+      },
+      {
+        id: 2,
+        title: "個人防護具檢查與正確穿戴",
+        concept: "安全帽、全身背負式安全帶、反光背心、防滑鞋，以及清洗作業所需護目、手部防護。",
+        demo: "示範帽帶固定、安全帶穿戴與調整、同伴互檢及破損辨識。",
+        check: "每人完成穿戴及互檢，指出應停用或更換的防護具。"
+      },
+      {
+        id: 3,
+        title: "安全帶繫掛與墜落預防",
+        concept: "安全帶、繫繩、緩衝包及掛鉤的搭配，原廠指定錨點與作業活動範圍。",
+        demo: "依現場機型辨識指定掛點，示範掛鉤閉鎖、繫繩配置及長度調整。",
+        check: "每人完成正確繫掛，能辨識錯誤掛點、攀爬護欄及墊高作業等危險行為。"
+      },
+      {
+        id: 4,
+        title: "設備作業前檢點與異常通報",
+        concept: "輪胎／腳輪、護欄、入口門、油壓、電源、控制器及安全裝置檢查，區分每日檢點與定期檢查。",
+        demo: "依設備 QR 檢點逐項實查，示範異常填報、停用標示及維修後確認。",
+        check: "每人完成一次實際檢點，能找出預設異常並正確回報。"
+      },
+      {
+        id: 5,
+        title: "機型差異、設備能力與翻覆預防",
+        concept: "伸臂式、剪刀式及手推式設備差異，額定荷重、工作範圍、地面承載、坡度及支撐條件。",
+        demo: "查讀各機型銘牌，計算人員與工具總重，示範手推式平台腳架展開、鎖定及水平確認。",
+        check: "能依工作需求選擇設備，說出該機型荷重、支撐及移位限制。"
+      },
+      {
+        id: 6,
+        title: "夏季熱危害預防與健康確認",
+        concept: "熱危害資訊查詢、身體不適辨識、補水休息、同伴觀察及公司停工規定。",
+        demo: "示範班前查詢、休息與補水安排，以及平台人員不適時的聯絡與撤離分工。",
+        check: "能依情境判斷是否繼續作業，並說明不適時的通報及協助方式。"
+      },
+      {
+        id: 7,
+        title: "道路交通維持與機坪移動安全",
+        concept: "進場路線、人車分流、交通管制區、引導站位、車輛死角及夜間辨識。",
+        demo: "依核定交維配置布設交通錐、連桿及警示設施，練習車輛引導與無線電聯絡。",
+        check: "人員能正確布設、站位及傳達信號，確認安全後才引導移動。"
+      },
+      {
+        id: 8,
+        title: "控制裝置、安全警報與指認呼喚",
+        concept: "平台／地面控制、方向辨識、緊急停止、傾斜及超載警報與安全連鎖功能。",
+        demo: "依原廠程序進行低位試運轉及功能測試，示範操作前指認呼喚。",
+        check: "每人能辨識主要控制與警示，遇警報時完成停止、確認及通報。"
+      },
+      {
+        id: 9,
+        title: "夾壓、碰撞與感電危害",
+        concept: "外牆、空橋、樑柱、天花板、電車軌道及帶電設施周邊的作業危害與安全距離。",
+        demo: "以現場位置辨識上方、側方及迴轉危險範圍，演練接近障礙物之減速與指揮。",
+        check: "能指出夾壓點、退避空間及須申請協調的作業區域。"
+      }
+    ];
+
+    let completedIds = new Set();
+    let activeTopicId = null;
+
+    const modal = document.getElementById('detailModal');
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    function renderTopics() {
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = TOPICS.filter(t =>
+        !kw ||
+        t.title.toLowerCase().includes(kw) ||
+        t.concept.toLowerCase().includes(kw) ||
+        t.demo.toLowerCase().includes(kw) ||
+        t.check.toLowerCase().includes(kw)
+      );
+
+      const grid = document.getElementById('topicGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">找不到符合關鍵字的教材主題</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(t => {
+        const isDone = completedIds.has(t.id);
+        return `
+          <div class="topic-card ${isDone ? 'done' : ''}" onclick="openTopic(${t.id})">
+            <div class="topic-num">${isDone ? '✓' : t.id}</div>
+            <div class="topic-info">
+              <div class="topic-title">${t.title}</div>
+              <div class="topic-preview">${t.concept}</div>
+            </div>
+            <div class="topic-arrow">›</div>
+          </div>
+        `;
+      }).join('');
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = completedIds.size;
+      const total = TOPICS.length;
+      document.getElementById('progressText').textContent = `${count} / ${total} 項已完成`;
+      document.getElementById('progressBar').style.width = `${(count / total) * 100}%`;
+    }
+
+    function openTopic(id) {
+      const t = TOPICS.find(item => item.id === id);
+      if (!t) return;
+      activeTopicId = id;
+
+      document.getElementById('modalTitle').textContent = `${t.id}. ${t.title}`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="step-block step-concept">
+          <div class="step-label">💡 一、觀念說明</div>
+          <div class="step-text">${t.concept}</div>
+        </div>
+        <div class="step-block step-demo">
+          <div class="step-label">👷 二、現場示範</div>
+          <div class="step-text">${t.demo}</div>
+        </div>
+        <div class="step-block step-check">
+          <div class="step-label">✅ 三、操作確認</div>
+          <div class="step-text">${t.check}</div>
+        </div>
+      `;
+
+      updateDoneButton();
+      modal.classList.add('active');
+    }
+
+    function updateDoneButton() {
+      const btn = document.getElementById('toggleDoneBtn');
+      const isDone = completedIds.has(activeTopicId);
+      btn.textContent = isDone ? '↩️ 取消已完成標記' : '✅ 標記此主題已完成教學';
+      btn.className = isDone ? 'btn-done is-done' : 'btn-done';
+    }
+
+    function toggleCurrentDone() {
+      if (completedIds.has(activeTopicId)) {
+        completedIds.delete(activeTopicId);
+      } else {
+        completedIds.add(activeTopicId);
+      }
+      updateDoneButton();
+      renderTopics();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+    }
+
+    renderTopics();
+  </script>
+</body>
+</html>
