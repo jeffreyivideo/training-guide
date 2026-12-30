@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>桃機職安大冒險－高風險與高空作業教育訓練 | 信實桃機服務處</title>
+  <title>桃機職安大冒險－高風險與高空作業互動教材 | 信實桃機服務處</title>
   <style>
     :root {
       --primary: #0056b3;
@@ -75,7 +75,7 @@
       color: #92400e;
     }
 
-    /* ================= 互動地圖卡片（仿龜山島冒險風格） ================= */
+    /* ================= 互動地圖卡片 ================= */
     .map-card {
       position: relative;
       border-radius: 18px;
@@ -85,12 +85,7 @@
       box-shadow: inset 0 0 24px rgba(0, 60, 110, 0.12);
       margin-bottom: 12px;
     }
-    .map-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      user-select: none;
-    }
+    .map-svg { display: block; width: 100%; height: auto; user-select: none; }
     .map-info-btn {
       position: absolute;
       top: 10px;
@@ -112,7 +107,6 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
 
-    /* 地圖上的可點擊關卡節點 */
     .map-node { cursor: pointer; transition: transform 0.2s ease; }
     .map-node:hover { filter: brightness(1.08); }
     .map-node.locked { opacity: 0.72; }
@@ -127,7 +121,7 @@
       100% { transform: scale(1.45); opacity: 0; }
     }
 
-    /* 快捷工具列（保留原本 3 大實用工具） */
+    /* 快捷工具列 */
     .quick-tools {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -152,7 +146,7 @@
     }
     .tool-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
 
-    /* 完訓榮譽橫幅（集滿 9 枚印章顯示） */
+    /* 完訓榮譽橫幅 */
     .complete-banner {
       display: none;
       background: linear-gradient(135deg, #166534, #15803d);
@@ -177,12 +171,8 @@
       cursor: pointer;
     }
 
-    /* ================= 雙欄冒險關卡卡片（仿第一張圖） ================= */
-    .stage-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    /* 雙欄冒險關卡卡片 */
+    .stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .stage-card {
       background: #fff;
       border-radius: 14px;
@@ -195,24 +185,12 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
       min-height: 112px;
     }
     .stage-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1); }
-    .stage-card.locked {
-      background: #f8fafc;
-      opacity: 0.72;
-      border-top-color: #94a3b8;
-    }
-    .stage-card.done {
-      background: #f6fef9;
-      border-color: #bbf7d0;
-      border-top-color: #16a34a;
-    }
-    .stage-card.full-span {
-      grid-column: 1 / -1;
-      min-height: 92px;
-    }
+    .stage-card.locked { background: #f8fafc; opacity: 0.72; border-top-color: #94a3b8; }
+    .stage-card.done { background: #f6fef9; border-color: #bbf7d0; border-top-color: #16a34a; }
+    .stage-card.full-span { grid-column: 1 / -1; min-height: 92px; }
     .stage-kicker {
       font-size: 11.5px;
       font-weight: 700;
@@ -222,38 +200,15 @@
       align-items: center;
       margin-bottom: 3px;
     }
-    .stage-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 3px;
-      line-height: 1.3;
-    }
-    .stage-sub {
-      font-size: 12px;
-      color: #64748b;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-    .stage-status {
-      font-size: 12px;
-      font-weight: 800;
-      color: #334155;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .stage-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 3px; line-height: 1.3; }
+    .stage-sub { font-size: 12px; color: #64748b; margin-bottom: 8px; line-height: 1.35; }
+    .stage-status { font-size: 12px; font-weight: 800; color: #334155; display: flex; align-items: center; gap: 4px; }
     .stage-card.done .stage-status { color: #15803d; }
     .stage-card.current .stage-status { color: #0056b3; }
     .stage-card.locked .stage-status { color: #94a3b8; font-weight: 600; }
 
     /* 底部操作區 */
-    .footer-links {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .footer-links { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
     .btn-bottom {
       display: block;
       width: 100%;
@@ -282,7 +237,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.75);
       z-index: 9999;
       justify-content: center;
       align-items: center;
@@ -293,24 +248,24 @@
     .modal-box {
       background: #fff;
       width: 100%;
-      max-width: 660px;
-      max-height: 90vh;
-      border-radius: 16px;
+      max-width: 560px;
+      max-height: 92vh;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.35);
     }
     .modal-header {
       background: var(--primary);
       color: #fff;
-      padding: 14px 18px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-    .modal-header h2 { margin: 0; font-size: 1.08em; line-height: 1.4; }
+    .modal-header h2 { margin: 0; font-size: 1.05em; line-height: 1.35; }
     .close-btn {
       background: none;
       border: none;
@@ -318,81 +273,265 @@
       font-size: 30px;
       line-height: 1;
       cursor: pointer;
-      padding: 2px 8px;
+      padding: 2px 6px;
     }
-    .modal-body { padding: 16px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
-    /* 教材五段式區塊 */
-    .step-block {
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      border-left: 4px solid #ccc;
-      background: #f8fafc;
+    /* ================= 3 步驟微卡片導覽列 ================= */
+    .stepper-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #f1f5f9;
+      padding: 8px 12px;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
     }
-    .step-concept { border-left-color: var(--primary); background: var(--primary-light); }
-    .step-demo { border-left-color: var(--orange); background: var(--orange-bg); }
-    .step-check { border-left-color: var(--green); background: var(--green-bg); }
-    .step-warn { border-left-color: var(--red); background: var(--red-bg); }
-    .step-quiz { border-left-color: var(--purple); background: var(--purple-bg); }
-    .step-label { font-weight: 800; font-size: 14.5px; margin-bottom: 6px; }
-    .step-concept .step-label { color: var(--primary); }
-    .step-demo .step-label { color: var(--orange); }
-    .step-check .step-label { color: var(--green); }
-    .step-warn .step-label { color: var(--red); }
-    .step-quiz .step-label { color: var(--purple); }
-    .step-text { font-size: 14px; line-height: 1.65; color: #1e293b; }
-    .step-text ul { margin: 5px 0 0 0; padding-left: 18px; }
-    .step-text li { margin-bottom: 4px; }
-
-    /* 隨堂測驗 */
-    .quiz-q { font-weight: 700; margin-bottom: 8px; font-size: 14px; }
-    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
-    .quiz-opt {
-      text-align: left;
-      padding: 9px 12px;
-      border: 1.5px solid #d8b4fe;
+    .step-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .step-tab.active {
       background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    /* 語音朗讀按鈕 */
+    .tts-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .step-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .btn-tts {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #93c5fd;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-tts.speaking {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+      animation: pulseTts 1.2s infinite;
+    }
+    @keyframes pulseTts {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* ================= Step 1：3D 迷思翻翻卡 ================= */
+    .flip-scene {
+      perspective: 1000px;
+      margin-bottom: 14px;
+    }
+    .flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .flip-card.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+    }
+    .flip-front {
+      background: linear-gradient(145deg, #fff7ed, #ffedd5);
+      border: 2px solid #fdba74;
+    }
+    .flip-back {
+      background: linear-gradient(145deg, #fef2f2, #fee2e2);
+      border: 2px solid #f87171;
+      transform: rotateY(180deg);
+    }
+    .myth-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .flip-front .myth-tag { background: #ea580c; color: #fff; }
+    .flip-back .myth-tag { background: #dc2626; color: #fff; }
+    .myth-q { font-size: 17px; font-weight: 800; color: #431407; line-height: 1.5; margin-bottom: 14px; }
+    .myth-a { font-size: 15.5px; font-weight: 700; color: #7f1d1d; line-height: 1.55; margin-bottom: 10px; }
+    .flip-hint {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9a3412;
+      background: rgba(255,255,255,0.75);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .case-callout {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 11px 13px;
       border-radius: 8px;
       font-size: 13.5px;
+      color: #78350f;
+      line-height: 1.6;
+    }
+
+    /* ================= Step 2：核心口訣微卡片 ================= */
+    .key-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .key-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #0f172a;
+    }
+    .key-card strong { color: var(--primary); }
+
+    details.sop-accordion {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+    details.sop-accordion summary {
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.sop-accordion summary::after { content: '▼'; font-size: 11px; color: var(--muted); }
+    details.sop-accordion[open] summary::after { content: '▲'; }
+    .sop-detail-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
+    .sop-detail-body ul { margin: 4px 0 8px 0; padding-left: 18px; }
+    .sop-detail-body li { margin-bottom: 4px; }
+
+    /* ================= Step 3：隨堂測驗 ================= */
+    .quiz-box {
+      background: var(--purple-bg);
+      border: 1.5px solid #d8b4fe;
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 12px; font-size: 15.5px; color: #1e293b; line-height: 1.5; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt {
+      text-align: left;
+      padding: 11px 13px;
+      border: 1.5px solid #c084fc;
+      background: #fff;
+      border-radius: 10px;
+      font-size: 14.5px;
       cursor: pointer;
       color: #1e293b;
+      transition: all 0.15s;
     }
+    .quiz-opt:hover { background: #faf5ff; }
     .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
     .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-    .quiz-feedback { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 6px; display: none; }
+    .quiz-feedback { margin-top: 10px; font-size: 13.5px; padding: 10px 12px; border-radius: 8px; display: none; line-height: 1.55; }
 
+    /* Modal 底部導覽鈕 */
     .modal-footer {
       padding: 12px 16px;
       border-top: 1px solid var(--border);
       display: flex;
+      justify-content: space-between;
       gap: 10px;
       background: #f8fafc;
     }
-    .btn-stamp {
-      flex: 1;
-      padding: 11px;
-      border: none;
+    .btn-nav {
+      padding: 11px 16px;
       border-radius: 10px;
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      background: #16a34a;
-      color: #fff;
-    }
-    .btn-stamp:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-stamp.is-done { background: #475569; }
-    .btn-close-footer {
-      padding: 11px 16px;
-      border: 1px solid #cbd5e1;
+      border: 1.5px solid #cbd5e1;
       background: #fff;
-      border-radius: 10px;
-      font-size: 14px;
-      cursor: pointer;
       color: #334155;
     }
+    .btn-nav.primary {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-nav.stamp {
+      flex: 1;
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+    .btn-nav:disabled { background: #94a3b8; border-color: #94a3b8; color: #fff; cursor: not-allowed; }
 
-    /* 工具 Modal 專用表格與元件 */
+    /* 蓋章慶祝彈出特效 */
+    .stamp-toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      background: rgba(22, 101, 52, 0.96);
+      color: #fff;
+      padding: 20px 28px;
+      border-radius: 18px;
+      text-align: center;
+      z-index: 10001;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .stamp-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .stamp-toast .big-icon { font-size: 42px; display: block; margin-bottom: 6px; }
+
+    /* 速查工具表格 */
     .table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
     th, td { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; }
@@ -416,6 +555,7 @@
       .stage-card { padding: 10px; }
       .stage-title { font-size: 14px; }
       .phone-grid, .heat-grid { grid-template-columns: 1fr; }
+      .myth-q { font-size: 15.5px; }
     }
   </style>
 </head>
@@ -434,7 +574,7 @@
 
     <!-- 互動桃機職安冒險地圖 (SVG) -->
     <div class="map-card">
-      <button type="button" class="map-info-btn" title="系統說明與進度重置" onclick="openToolModal('info')">i</button>
+      <button type="button" class="map-info-btn" title="系統說明" onclick="openToolModal('info')">i</button>
       <svg class="map-svg" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -451,7 +591,6 @@
           </filter>
         </defs>
 
-        <!-- 天空與雲朵背景 -->
         <rect width="520" height="340" fill="url(#skyGrad)"/>
         <g fill="#ffffff" opacity="0.7">
           <ellipse cx="75" cy="42" rx="28" ry="11"/>
@@ -460,20 +599,17 @@
           <ellipse cx="452" cy="44" rx="20" ry="9"/>
         </g>
 
-        <!-- 遠方飛機剪影 -->
         <g transform="translate(395, 22) scale(0.75)" fill="#1e3a8a" opacity="0.35">
           <path d="M0,12 L24,8 L34,0 L38,1 L32,9 L48,9 L53,5 L56,6 L53,12 L56,18 L53,19 L48,15 L32,15 L38,23 L34,24 L24,16 Z"/>
         </g>
 
-        <!-- 桃機綠地島嶼造型（航廈＋機坪意象） -->
         <path d="M48,195 C40,120 95,58 195,46 C290,34 395,55 445,112 C472,143 496,158 492,190 C488,225 452,245 430,268 C385,312 295,318 205,312 C110,305 56,262 48,195 Z" fill="#fef3c7" stroke="#fde68a" stroke-width="5"/>
         <path d="M58,192 C52,124 102,68 198,56 C288,45 388,65 434,116 C458,144 480,160 476,188 C472,218 440,238 420,258 C378,300 292,306 208,300 C118,294 65,252 58,192 Z" fill="url(#islandGrad)"/>
 
-        <!-- 機場跑道與巡檢環狀道路 -->
         <ellipse cx="260" cy="178" rx="176" ry="104" fill="none" stroke="#e2e8f0" stroke-width="20"/>
         <ellipse cx="260" cy="178" rx="176" ry="104" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="10 8"/>
 
-        <!-- 航廈塔台裝飾（左上） -->
+        <!-- 航廈塔台裝飾 -->
         <g transform="translate(105, 86)">
           <rect x="10" y="18" width="12" height="26" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
           <polygon points="4,18 28,18 24,8 8,8" fill="#1d4ed8"/>
@@ -481,7 +617,7 @@
           <line x1="16" y1="8" x2="16" y2="2" stroke="#475569" stroke-width="1.5"/>
         </g>
 
-        <!-- 高空車小圖示（右下） -->
+        <!-- 高空車小圖示 -->
         <g transform="translate(388, 226)">
           <rect x="0" y="14" width="22" height="9" rx="2" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
           <circle cx="5" cy="24" r="3.5" fill="#1e293b"/>
@@ -490,7 +626,7 @@
           <rect x="25" y="-4" width="10" height="7" rx="1" fill="#fbbf24" stroke="#78350f" stroke-width="1"/>
         </g>
 
-        <!-- 中央標題與進度牌（仿龜山島職安冒險中央卡片） -->
+        <!-- 中央標題與進度牌 -->
         <g filter="url(#cardShadow)">
           <rect x="176" y="112" width="168" height="128" rx="18" fill="#ffffff" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="260" y="138" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">高風險與高空作業</text>
@@ -500,10 +636,8 @@
           <text id="mapStampText" x="260" y="221" text-anchor="middle" font-size="12" font-weight="800" fill="#0056b3">0 / 9 枚安全印章</text>
         </g>
 
-        <!-- 9 個互動關卡節點容器（由 JS 動態渲染狀態） -->
         <g id="mapNodesLayer"></g>
 
-        <!-- 左下角起點標記與右下角意象標籤 -->
         <g transform="translate(14, 298)">
           <rect x="0" y="0" width="96" height="28" rx="14" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1"/>
           <text x="48" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">✈️ 航廈起點</text>
@@ -515,21 +649,21 @@
       </svg>
     </div>
 
-    <!-- 完訓榮譽橫幅（集滿 9/9 印章顯示） -->
+    <!-- 完訓榮譽橫幅 -->
     <div class="complete-banner" id="completeBanner">
       <h3>🏆 恭喜完成「桃機職安大冒險」全部 9 關！</h3>
       <p>您已取得 9 / 9 枚高風險與高空作業安全印章</p>
       <button type="button" class="btn-sync" onclick="syncToLearningPlatform()">🎓 回傳完訓紀錄至數位學習平台</button>
     </div>
 
-    <!-- 現場速查快捷按鈕（保留原本 3 大實用工具） -->
+    <!-- 現場速查快捷按鈕 -->
     <div class="quick-tools">
       <button type="button" class="tool-pill" onclick="openToolModal('equip')">🏗️ 設備與禁令</button>
       <button type="button" class="tool-pill" onclick="openToolModal('heat')">🌡️ 熱危害停工</button>
       <button type="button" class="tool-pill" onclick="openToolModal('sop')">📞 通報與急救</button>
     </div>
 
-    <!-- 9 大冒險關卡卡片（雙欄排列） -->
+    <!-- 9 大冒險關卡卡片 -->
     <div class="stage-grid" id="stageGrid"></div>
 
     <!-- 底部連結 -->
@@ -541,22 +675,25 @@
     </div>
   </div>
 
-  <!-- ================= 關卡教材與測驗 Modal ================= -->
+  <!-- ================= 3 步驟微卡片互動 Modal ================= -->
   <div class="modal-overlay" id="detailModal">
     <div class="modal-box">
       <div class="modal-header" id="modalHeader">
         <h2 id="modalTitle">第 1 關</h2>
         <button class="close-btn" onclick="closeDetailModal()">&times;</button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
-      <div class="modal-footer">
-        <button class="btn-stamp" id="stampBtn" onclick="claimStageStamp()">🏅 答對測驗後領取安全印章</button>
-        <button class="btn-close-footer" onclick="closeDetailModal()">關閉</button>
+      <!-- 3 步驟切換列 -->
+      <div class="stepper-bar">
+        <button type="button" class="step-tab active" id="stepTab1" onclick="goStep(1)">1. 迷思翻牌</button>
+        <button type="button" class="step-tab" id="stepTab2" onclick="goStep(2)">2. 核心口訣</button>
+        <button type="button" class="step-tab" id="stepTab3" onclick="goStep(3)">3. 闖關蓋章</button>
       </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
     </div>
   </div>
 
-  <!-- ================= 速查工具 Modal（設備 / 熱危害 / 通報 / 說明） ================= -->
+  <!-- ================= 速查工具 Modal ================= -->
   <div class="modal-overlay" id="toolModal">
     <div class="modal-box">
       <div class="modal-header" style="background:#1e293b;">
@@ -565,15 +702,21 @@
       </div>
       <div class="modal-body" id="toolModalBody"></div>
       <div class="modal-footer">
-        <button class="btn-close-footer" style="width:100%; font-weight:700;" onclick="closeToolModal()">關閉視窗</button>
+        <button class="btn-nav" style="width:100%;" onclick="closeToolModal()">關閉視窗</button>
       </div>
     </div>
   </div>
 
+  <!-- 蓋章成功慶祝浮窗 -->
+  <div class="stamp-toast" id="stampToast">
+    <span class="big-icon">🏅</span>
+    <div style="font-size:17px; font-weight:800;" id="stampToastTitle">獲得安全印章！</div>
+    <div style="font-size:13px; opacity:0.9; margin-top:4px;" id="stampToastSub">已解鎖下一關冒險</div>
+  </div>
+
   <script>
     // ========================================================
-    // 1. 數位學習平台串接設定（預留 URL 參數與回傳介面）
-    //    未來數位學習平台可用：?empId=A001&name=王小明&returnUrl=...&mode=free
+    // 1. 數位學習平台串接設定
     // ========================================================
     const urlParams = new URLSearchParams(window.location.search);
     const LEARNER_INFO = {
@@ -588,11 +731,10 @@
         `👷 ${LEARNER_INFO.name}${LEARNER_INFO.empId ? ' (' + LEARNER_INFO.empId + ')' : ''}`;
     }
 
-    // 未來若要直接寫入學習護照 GAS，可在此填入網址
     const LEARNING_PLATFORM_GAS_URL = '';
 
     // ========================================================
-    // 2. 9 大冒險關卡資料（整合 8 份教材、SOP、法規與職災案例）
+    // 2. 9 大冒險關卡資料（含迷思翻翻卡、3大精簡口訣、完整SOP與測驗）
     // ========================================================
     const TOPICS = [
       {
@@ -602,24 +744,24 @@
         title: "作業申請、危害辨識與人員分工",
         color: "#0056b3",
         x: 112, y: 238,
-        concept: `
+        mythQ: "只要有高空車結業證書，而且工具箱會議都簽完名了，就能直接開工？",
+        mythA: "❌ 大錯特錯！有證照不代表可以違規操作，有簽名也不代表完成危害告知。開工前「五問」有一題答不出，就必須先停下來確認！",
+        warning: "🚨 新制罰則（115/7/1施行）：操作人員違規致災可處 1～20 萬元罰鍰並接受指定講習；指揮監督人員暫離未交接也屬重大違規！",
+        keyPoints: [
+          "<strong>開工前五問：</strong>①誰來做（資格健康）②用什麼做（機型荷重）③在哪做（地盤障礙）④怎麼做（SOP警戒）⑤出事怎麼辦（急停通報）。",
+          "<strong>法定資格與回訓：</strong>高空車須具 16 小時訓練（每 3 年回訓 3 小時）及桃機許可；吊籠須具危險性機械吊籠操作資格。",
+          "<strong>指揮監督不中斷：</strong>主責指揮監督人員暫離前須完成適任代理人交接，無代理人時必須立即暫停作業。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>開工前五問</strong>：①誰來做（資格與健康）②用什麼做（機型荷重）③在哪裡做（地盤障礙）④怎麼做（計畫/SOP/警戒）⑤出問題怎麼辦（急停/通報）。任一題答不出即不開工。</li>
-            <li><strong>操作人員資格與法定責任（職安法第 24、46 條，115/7/1 施行）</strong>：高空車須具 16 小時特殊作業訓練（每 3 年回訓 3 小時）及桃機車輛操作許可；吊籠須具危險性機械吊籠資格。<strong>操作人員違規致災可處 1～20 萬元罰鍰並接受指定講習</strong>，雇主未僱用合格人員最高處 300 萬元（重大職災最高可加重至 450 萬元）。</li>
-            <li><strong>承攬與共同作業（第 25–27 條）</strong>：危害告知完成 ≠ 公司管理責任結束；吊籠與繩索作業屬第 21-3 條高風險作業，須事前風險評估、通報勞檢機構並保存紀錄 3 年。</li>
-          </ul>`,
-        demo: `
+            <li>實地演練園區施工平台申請、列印告示單、APP 進退場打卡及 OCC 群組通報。</li>
+            <li>召開工具箱會議逐項說明當日墜落、翻覆、夾壓、感電、飛落及熱危害對策。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>實地演練<strong>園區施工平台申請</strong>、列印施工告示單、APP 進退場打卡及 OCC / 群組通報流程。</li>
-            <li>召開<strong>工具箱會議與危害告知</strong>：逐項說明當日墜落、翻覆、夾壓、感電、飛落及熱危害對策。</li>
-            <li>示範<strong>指揮監督與代理交接</strong>：主責指揮監督人員暫離前須完成適任代理人交接；無適任代理人時必須暫停作業。</li>
+            <li>人員能說出當日主要危害、管制措施、指揮監督人員及停工時機，並完成健康自主確認。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>人員能說出當日主要危害、管制措施、主責指揮監督人員及「停工時機」。</li>
-            <li>確認所有施作人員完成健康自主檢查（無酒氣、頭暈、情緒不穩或身體不適）。</li>
-          </ul>`,
-        warning: `<strong>常見違規</strong>：到場才決定作業方式、表單只填日期未評估地盤與障礙物、指揮監督人員擅離未交接。記住「有簽名 ≠ 有危害告知；有證照 ≠ 可以違規操作」。`,
         quiz: {
           q: "高空作業進行中，主責指揮監督人員因故需暫時離開現場，下列何種作法正確？",
           options: [
@@ -638,22 +780,23 @@
         title: "個人防護具 (PPE) 檢查與正確穿戴",
         color: "#0d9488",
         x: 84, y: 170,
-        concept: `
+        mythQ: "安全帶腿帶調鬆一點比較好蹲下工作，反正胸扣有扣好就不會掉出去？",
+        mythA: "❌ 非常危險！腿帶過鬆在墜落瞬間會導致人員滑脫或鼠蹊部嚴重勒傷，正確鬆緊度應調整至「緊身可伸入兩指幅寬」。",
+        warning: "🚨 紅線提醒：「有穿戴 ≠ 有防護」！嚴禁以腰帶式安全帶取代全身背負式安全帶，安全帽也必須確實扣緊下顎頤帶。",
+        keyPoints: [
+          "<strong>高空必備四寶：</strong>安全帽（扣頤帶）、CNS 14253-1 全身背負式安全帶、反光背心、防滑安全鞋。",
+          "<strong>安全帶穿戴 5 步：</strong>①展開檢查無破損 → ②穿入雙肩 → ③扣胸扣 → ④調緊臀腿扣（兩指幅寬）→ ⑤同伴互檢。",
+          "<strong>清洗與呼吸防護：</strong>接觸藥劑配護目鏡與丁腈手套（有捲入機械之虞嚴禁戴手套）；高粉塵消毒戴 N95 並做密合檢點。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>防墜優先順序</strong>：①消除危害 → ②取代危害 → ③工程控制（護欄/圍籬）→ ④個人防護具（PPE 最後防線）。</li>
-            <li><strong>高空必備 PPE</strong>：安全帽（扣緊頤帶）、<strong>CNS 14253-1 全身背負式安全帶</strong>（嚴禁以腰帶式取代）、反光背心、防滑安全鞋；外牆/化學清洗加配防濺護目鏡與耐化手套（有捲入機械之虞嚴禁戴手套）。</li>
-            <li><strong>呼吸防護選用</strong>：日常粉塵用外科/防塵口罩、高粉塵或消毒用 N95（須密合檢點）、有機溶劑用活性碳或防毒面具濾毒罐。</li>
-          </ul>`,
-        demo: `
+            <li>示範檢查安全帶織帶、縫線、D環無磨損腐蝕；安全帽殼無裂痕；鞋底防滑紋未磨平。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li><strong>全身背負式安全帶 5 步驟</strong>：①展開檢查織帶/縫線/D環無破損腐蝕 → ②穿入雙肩 → ③扣緊胸扣（固定於胸部上方）→ ④扣緊臀腿扣（調至<strong>緊身可伸入兩指幅寬</strong>）→ ⑤同伴互檢確認。</li>
-            <li><strong>三大關鍵檢查點</strong>：安全帽殼無裂痕/撞痕且頤帶具彈性；防滑鞋底紋路未磨平；防護具存放於乾燥陰涼處。</li>
+            <li>每人完成穿戴與同伴互檢，能指出破損或失能的防護具並立即停用更換。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>每人完成穿戴與同伴互檢，能指出織帶磨損、金屬件腐蝕、安全帽裂痕或鞋底磨平時應立即停用更換。</li>
-          </ul>`,
-        warning: `<strong>紅線提醒</strong>：「有穿戴 ≠ 有防護」！未扣頤帶、腿帶過鬆（墜落時可能滑脫或勒傷）、或為圖方便自行解除安全帶，皆屬高風險違規。`,
         quiz: {
           q: "穿戴全身背負式安全帶完成調整後，腿帶與身體之間的建議鬆緊度為何？",
           options: [
@@ -672,22 +815,24 @@
         title: "安全帶繫掛與墜落／滾落預防",
         color: "#2563eb",
         x: 132, y: 100,
-        concept: `
+        mythQ: "高空車和吊籠四周都有護欄，安全帶直接掛在護欄上最順手又安全？",
+        mythA: "❌ 絕對禁止！護欄受力可能變形斷裂，且吊籠若發生傾斜墜落會連人一起往下掉。高空車須掛「原廠指定錨點」，吊籠須掛「獨立救命母索」！",
+        warning: "🚨 職災數據：高空車重大職災中「墜落」高達 75%！松山百貨 8 樓吊籠曾鬆脫傾斜近 90 度，全靠獨立母索保命。",
+        keyPoints: [
+          "<strong>正確掛點鐵律：</strong>高空車／升降平台勾掛「原廠指定專用錨點」；吊籠透過防墜器連接「獨立救命母索」。",
+          "<strong>三大致命行為：</strong>嚴禁攀爬跨越護欄、嚴禁在平台內架設梯子／箱子墊高、嚴禁身體過度探出護欄。",
+          "<strong>電扶梯與合梯：</strong>禁止站運轉中電扶梯清潔；合梯須完全展開鎖定、三點接觸、不站最上層。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>職災數據警示</strong>：近 5 年高空工作車重大職災中，<strong>「墜落」高達 75%（每 4 件就有 3 件）</strong>。高度 2 公尺以上有墜落之虞即須採取防墜措施（設施規則第 281 條）。</li>
-            <li><strong>正確掛點原則</strong>：高空車與升降平台必須勾掛於<strong>原廠指定專用錨點</strong>（嚴禁掛在護欄、控制箱或外部建築物）；<strong>吊籠作業必須透過防墜器連接「獨立救命母索」</strong>。</li>
-            <li><strong>日常高低差防護</strong>：禁止站在運轉中電扶梯清潔；合梯須完全展開鎖定、保持三點接觸、禁止站最上層或跨站兩側。</li>
-          </ul>`,
-        demo: `
+            <li>依現場機型指認原廠錨點標示，示範雙掛鉤閉鎖與緩衝包配置。</li>
+            <li>示範手工具繫上防墜繩或收進工具袋，嚴禁放置於護欄邊緣。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>依現場機型（JLG / Genie / 剪刀車 / 吊籠）實際指認原廠錨點標示，示範雙掛鉤閉鎖與緩衝包配置。</li>
-            <li>示範手工具防墜繫繩與工具袋收納，嚴禁將工具置於護欄邊緣或由高處往下拋擲。</li>
+            <li>每人實際完成正確繫掛，並能指出錯誤掛點與危險墊高行為。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>每人實際完成正確繫掛，並能指出錯誤掛點、攀爬跨越護欄、在平台內架設梯子/箱子墊高、身體過度探出等致命行為。</li>
-          </ul>`,
-        warning: `<strong>真實警示</strong>：台中曾有工人於 10 米鋼架零防護作業遭直擊；松山百貨 8 樓吊籠曾鬆脫傾斜近 90 度，若無獨立母索與全身背負式安全帶，後果不堪設想！`,
         quiz: {
           q: "在「可搬式吊籠」工作台內從事外牆清潔時，全身背負式安全帶應如何繫掛？",
           options: [
@@ -706,22 +851,24 @@
         title: "設備作業前檢點與異常通報",
         color: "#7c3aed",
         x: 225, y: 74,
-        concept: `
+        mythQ: "每天都有掃 QR Code 做作業前檢點，就不用再做每個月和每年的定期檢查了？",
+        mythA: "❌ 觀念錯誤！每日 QR 檢點是確認「今天能不能用」，無法取代法定的每月定期檢查與每年九大系統深度檢查（紀錄保存 3 年）。",
+        warning: "🚨 常見違規：設備輕微漏油或有異音，卻覺得「還能動」就全勾正常繼續硬做，極易引發高空失壓墜落！",
+        keyPoints: [
+          "<strong>異常處置五步驟：</strong>「停（立即停止）→ 降（安全降下）→ 報（通報主管）→ 修（掛牌檢修）→ 驗（複檢正常始復用）」。",
+          "<strong>吊籠三道關卡：</strong>每日檢點 ＋ 每月定期檢查 ＋ 1 年有效期限內的「檢查合格證」缺一不可。",
+          "<strong>檢修防夾（第 128-5 條）：</strong>進入升起之伸臂或剪刀臂下方檢修，嚴禁僅靠液壓支撐，必須架設安全支柱或安全塊。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>三級自動檢查制度</strong>：每日作業前檢點（確認今天能不能用）≠ 每月定期檢查 ≠ 每年九大系統深度檢查（紀錄保存 3 年）。</li>
-            <li><strong>吊籠特殊規定</strong>：除日檢、月檢外，須確認「檢查合格證」在 1 年有效期限內；遇強風大雨後須重新檢點。</li>
-            <li><strong>維修下方防夾（第 128-5 條）</strong>：進入升起之伸臂或剪刀臂下方檢修時，嚴禁僅靠液壓支撐，必須架設<strong>安全支柱或安全塊</strong>。</li>
-          </ul>`,
-        demo: `
+            <li>實掃設備 QR Code 逐項實查（電量油位、輪胎、油壓無漏油、護欄門、急停與急降功能實測）。</li>
+            <li>示範勾選異常後系統自動發報與掛設「停用中」標示。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>現場掃描設備 <strong>QR Code 檢點表</strong>逐項實查（電量/油位、輪胎、油壓管路無漏油、護欄門插銷、緊急停止與緊急下降實測）。</li>
-            <li>示範發現異常時：系統勾選「異常 (X)」→ 自動發報 → 掛設「停用中」標示 → 檢修完成並<strong>複檢正常</strong>後始可恢復使用。</li>
+            <li>每人完成一次實際檢點，能找出預設異常並正確回報。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>每人完成一次實際檢點，能找出預設異常（如漏油、輪胎磨損、緊急停止失效）並正確回報。</li>
-          </ul>`,
-        warning: `<strong>常見違規</strong>：未檢查就全勾正常、收工才補填檢點、設備漏油異音仍以「還能動」繼續硬撐。記住「有 QR 紀錄 ≠ 有完成檢查」。`,
         quiz: {
           q: "作業前檢點發現高空車油壓管路有輕微滲油，但操作升降功能仍可正常運作，此時應如何處理？",
           options: [
@@ -740,22 +887,24 @@
         title: "機型差異、設備能力與翻覆預防",
         color: "#db2777",
         x: 332, y: 80,
-        concept: `
+        mythQ: "手推式升降平台（MPL-110DR）在大廳清潔時，平台降到一半慢慢推過去換位置應該沒關係？",
+        mythA: "❌ 絕對禁止！手推式升降平台重心極高，升高狀態嚴禁推移設備！移動前必須「工作台降至最低 → 收妥支撐腳 → 確認動線再推移」。",
+        warning: "🚨 職災警示：曾發生「開剪刀車爬坡突倒退，油漆工遭輾不治」以及上下貨車道板滑移翻覆事故，坡道與移位同樣致命！",
+        keyPoints: [
+          "<strong>總荷重全計算：</strong>人員體重 ＋ 工具 ＋ 清潔劑全計入（MPL-110DR 限 130kg、吊籠 240kg、GS-3246 318kg、伸臂車不受限 227kg）。",
+          "<strong>手推式平台口訣：</strong>升高前「地盤確認 → 4支腳架展開鎖定 → 水平儀確認(PL1~PL4)」；移動前「降到底、收腳架、看動線」。",
+          "<strong>防翻三大禁忌：</strong>避開鬆軟地、人孔蓋、排水溝與超限斜坡；強風（≥10m/s）或大雨（≥50mm）停工；嚴禁當吊車使用。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>設備定位差異</strong>：JLG 860SJ / 1200SJP、Genie S-125 / GS-3246 屬「高空工作車」；MPL-110DR 屬「手推式升降平台」（最高 13m、限重 <strong>130 kg</strong>）。</li>
-            <li><strong>總荷重計算</strong>：人員體重 ＋ 工具 ＋ 清潔劑 ＋ 水桶物料，全部計入平台額定載重（GS-3246 總重 318kg / 吊籠 240kg / 伸臂車不受限 227kg）。</li>
-            <li><strong>地盤與環境禁忌</strong>：避開鬆軟地層、人孔蓋、排水溝、坑洞、斜坡超限；強風（≥10m/s）或大雨（≥50mm）立即停工。</li>
-          </ul>`,
-        demo: `
+            <li>查讀各機型銘牌與作業範圍圖，實際加總人員與工具重量確認不超載。</li>
+            <li>示範 MPL-110DR 四支腳架展開鎖定與水平儀確認。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>現場查讀各機型原廠銘牌與作業範圍圖，實際加總操作人員與裝備重量確認不超載。</li>
-            <li><strong>手推式平台 MPL-110DR 黃金口訣</strong>：升高前「地盤確認 → 4支腳架完全伸出鎖定 → 水平儀確認(PL1~PL4) → 測試安全裝置」；移動前「<strong>降至最低 → 收妥支撐腳 → 確認動線再推移</strong>」，升高狀態嚴禁推移！</li>
+            <li>能依現場高度與場地選用合適機型，說出該機型荷重、坡度與移位限制。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>能依現場高度與場地選擇合適機型，並正確說出該機型最大載重、人數、坡度與移位限制。</li>
-          </ul>`,
-        warning: `<strong>職災案例</strong>：曾發生「開剪刀車爬坡突倒退，油漆工遭輾不治」以及「上下貨車道板滑移翻覆」事故；未正式升空前，坡道與裝卸同樣致命！`,
         quiz: {
           q: "使用 MPL-110DR 手推式升降工作平台於大廳清潔時，若需移動至下一個作業點，應如何操作？",
           options: [
@@ -774,24 +923,24 @@
         title: "夏季熱危害預防與健康確認",
         color: "#ea580c",
         x: 424, y: 132,
-        concept: `
+        mythQ: "同事在機坪中暑頭暈、意識模糊，趕快把他扶去陰涼處「獨自休息」並灌一大口冰水？",
+        mythA: "❌ 兩大急救地雷！意識不清時強行灌水會嗆暈，且絕不可讓患者「獨自休息」。必須立即通報、脫衣物理降溫（敷頸/腋下/鼠蹊/後背）並送醫！",
+        warning: "🚨 生死案例：台中 47 歲工人中暑僅被安排獨自休息，傍晚口吐白沫不治；另一作業員體溫 40℃ 因及時物理降溫送醫而康復！",
+        keyPoints: [
+          "<strong>風險自動升一級：</strong>在機坪／道路陽光直射下作業，或穿反光背心／雨衣，HIOSHA 熱指數風險<strong>自動往上調升一級</strong>；氣溫 34℃ 以上停戶外高溫作業。",
+          "<strong>防暑黃金鐵三角：</strong>涼爽遮陽 ＋ 每小時休 5–15 分鐘 ＋ <strong>每 15–20 分鐘補水 150–200 ml</strong>（尿液呈茶色／可樂色立即就醫）。",
+          "<strong>急救五步驟：</strong>「1.蔭涼 → 2.脫衣 → 3.散熱（冰敷大動脈）→ 4.喝水（僅限意識清醒者）→ 5.送醫」。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>致命併發症</strong>：大量脫水會引發低血容性休克與<strong>「急性腎衰竭」</strong>；核心體溫突破 40℃ 會導致腦部受損、橫紋肌溶解與器官衰竭。</li>
-            <li><strong>HIOSHA 四級分級與停工規定</strong>：陽光直射（機坪/道路）或穿反光背心/雨衣時，<strong>風險自動升一級</strong>。熱指數達第 3 級以上於 11:00–14:00 避免戶外作業；<strong>現場氣溫 34℃ 以上停止戶外高溫作業</strong>。</li>
-            <li><strong>防暑黃金鐵三角</strong>：涼爽（遮陽透氣）＋ 休息夠（每小時陰涼處休 5–15 分鐘）＋ 補水（<strong>每 15–20 分鐘喝 150–200 ml</strong>）。</li>
-          </ul>`,
-        demo: `
+            <li>手機查詢 HIOSHA (hiosha.osha.gov.tw) 並分辨熱衰竭（狂流汗、濕冷）與致命熱中暑（無汗、乾熱、意識混亂）。</li>
+            <li>演練高空吊籃人員中暑時：先通報下降，下降途中解開外衣潑水搧風散熱。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>手機實作查詢 HIOSHA 熱指數，並判讀「尿液儀表板」（茶色/可樂色或無尿立即就醫）。</li>
-            <li><strong>高空熱中暑情境演練</strong>：若夥伴出現「無汗、皮膚乾熱發紅、自言自語」，立即通報並安全下降；下降時即刻<strong>解開外衣、澆濕身體並搧風散熱</strong>，<strong>切勿強行灌水</strong>。</li>
-            <li>示範<strong>急救五步驟（蔭涼、脫衣、散熱、喝水、送醫）</strong>與四大動脈降溫點（頸部、腋下、鼠蹊部、後背）。</li>
+            <li>落實「夥同作業（2人以上互看）」，能正確說出停工條件與急救五步驟。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>能分辨「熱衰竭（狂流汗、濕冷）」與「熱中暑（無汗、乾熱、意識混亂）」的差異與對應處置。</li>
-            <li>落實「夥同作業（2人以上互看）」，絕不可只讓不適夥伴獨自休息。</li>
-          </ul>`,
-        warning: `<strong>生死案例</strong>：台中 47 歲工人疑似中暑僅被「安排獨自休息」，傍晚口吐白沫不治；另一鐵皮屋作業員體溫 40℃，因同事及時物理降溫並送醫而康復返家！`,
         quiz: {
           q: "在停機坪戶外陽光直射下作業，若手機查得 HIOSHA 熱指數為「第二級（格外注意）」，實際現場應以哪一級防護標準執行？",
           options: [
@@ -810,21 +959,23 @@
         title: "道路交通維持與機坪移動安全",
         color: "#ca8a04",
         x: 422, y: 208,
-        concept: `
+        mythQ: "道路封閉一車道施工時，交通錐只要從施工點往外隨便擺一擺就好，誰站旁邊指揮都一樣？",
+        mythA: "❌ 非常危險！佈設必須從起點「順行車方向」往施工點推進（撤除時逆順序收回），且交通引導人員絕不可背對來車或站在車輛死角內！",
+        warning: "🚨 職災警示：台積電嘉義廠曾發生高空車遭堆高機碰撞翻覆，工人自 5 米高處墜落骨折！人車未分流絕不可開工。",
+        keyPoints: [
+          "<strong>航站南／北路交維五區段（限速 50）：</strong>前置警示(100m) → 前漸變(50m) → 緩衝(15m) → 工作區(每10m一錐) → 後漸變(20m)。",
+          "<strong>封閉一車道五大標配：</strong>①電動旗手 ②工程警示車（後方 30–100m 警戒並拉手煞）③監督人員 ④交通引導員 ⑤每 10m 交通錐連桿。",
+          "<strong>引導人員安全站位：</strong>穿反光背心持指揮棒、面對來車、站於安全路肩，嚴禁站在倒車或高空車迴轉半徑內。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>桃機道路交維規範（限速 50 km/h）</strong>：五區段——前置警示區（100m）→ <strong>前漸變區（50m）</strong>→ <strong>緩衝區（15m）</strong>→ <strong>工作區（每 10m 設 1 個交通錐）</strong>→ 後漸變區（20m）。</li>
-            <li><strong>封閉一車道五大標配</strong>：①電動旗手 ②工程警示車（工作區後方 <strong>30～100 公尺</strong>警戒並拉緊手煞車）③監督人員 ④交通引導人員 ⑤每 10 公尺交通錐與連桿警示燈。</li>
-          </ul>`,
-        demo: `
+            <li>實作「順行車方向佈設、逆順序撤除」流程，練習無線電與統一指揮手勢。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li><strong>佈設與撤除順序</strong>：佈設時從起點<strong>「順行車方向」</strong>往施工點推進；撤除時則<strong>「逆順序」</strong>收回。</li>
-            <li><strong>交通引導人員正確站位</strong>：穿反光背心、手持指揮棒，站在安全路肩且駕駛可見位置，<strong>絕不背對來車</strong>，也不站在倒車或迴轉半徑內。</li>
+            <li>人員能正確說出五區段距離與警示車位置，確認淨空後才引導機具移動。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>人員能正確說出交維五區段與警示車距離，並能示範安全站位與明確引導手勢，確認淨空後才引導機具移動。</li>
-          </ul>`,
-        warning: `<strong>職災案例</strong>：台積電嘉義廠曾發生高空工作車遭堆高機碰撞翻覆，工人自 5 米高處墜落骨折！人車未分流、警戒未設妥，絕不可開始作業。`,
         quiz: {
           q: "在機場周邊道路（限速 50 km/h）進行高空車外牆清洗，佈設交通安全設施與撤除設施的正確順序為何？",
           options: [
@@ -843,22 +994,23 @@
         title: "控制裝置、安全警報與指認呼喚",
         color: "#059669",
         x: 330, y: 274,
-        concept: `
+        mythQ: "高空車傾斜警報響起來只是「提醒你注意一下」，稍微慢一點還是可以繼續升高？",
+        mythA: "❌ 絕對不行！警報響起代表已達危險臨界點，必須「立即停止操作」，確認安全後直接將平台降回地面，嚴禁短接或繞過安全裝置！",
+        warning: "🚨 地面救援關鍵：高空發生斷電或人員暈厥時，地面監視人員必須能立刻操作底座的「緊急下降拉環／輔助動力」安全降下平台。",
+        keyPoints: [
+          "<strong>警報＝立即停止：</strong>傾斜警報、過載燈、引擎低油壓或故障燈亮起，立即執行「停・降・報・修・驗」。",
+          "<strong>A10 標準指差呼喚：</strong>開電源 → 掛安全帶 → 桿回中立測急停 → 確認上方無礙 → 確認下方淨空 → 停妥熄火拔鑰匙。",
+          "<strong>低位試運轉與急降：</strong>作業前先低高度、低速測試動作與急停；地面人員須熟記底座緊急下降裝置位置。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>熟悉控制面板與警示燈</strong>：作業前須確認「電源／紅色急停鈕」、「平台／地面鑰匙切換」、「升降／伸縮／旋轉／行駛方向」及「輔助／緊急動力」位置。</li>
-            <li><strong>警報＝立即停止</strong>：無論是傾斜警報、平台過載燈、引擎低油壓或系統故障燈亮起，須立即執行「停・降・報・修・驗」。</li>
-            <li><strong>A10 標準指差呼喚</strong>：開電源 → 掛妥安全帶 → 控制桿回中立與測急停 → 確認上方無礙 → 下降確認下方淨空 → 收工停妥熄火拔鑰匙。</li>
-          </ul>`,
-        demo: `
+            <li>示範平台／地面鑰匙切換、低位試運轉及地面緊急下降操作程序。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>依原廠程序實施<strong>低位試運轉</strong>（低高度、低速測試行走、轉向、升降、伸縮、旋轉與急停功能）。</li>
-            <li><strong>地面緊急下降實作</strong>：指導地面監視人員辨識底座「緊急下降拉環／手動洩壓閥／輔助動力開關」，演練高空斷電或受困時的地面救援。</li>
+            <li>每位操作與地面人員皆能正確指認急停鈕、緊急下降裝置與主要警示燈號。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>每位操作與地面人員皆能正確指認急停鈕、緊急下降裝置與主要警示燈號，遇警報時完成停止與通報。</li>
-          </ul>`,
-        warning: `<strong>紅線禁止</strong>：嚴禁為了趕工而「解除、短接或繞過」傾斜警報、坑洞保護或安全連鎖裝置；離開駕駛座時原則將平台降至最低、熄火並確實制動（第 128-2 條）。`,
         quiz: {
           q: "高空工作車在作業中突然發生主動力故障或平台人員身體不適無法操作時，地面監視人員應如何協助？",
           options: [
@@ -877,23 +1029,23 @@
         title: "夾壓、碰撞與感電危害預防",
         color: "#dc2626",
         x: 208, y: 276,
-        concept: `
+        mythQ: "高空工作車裝有四顆厚重的橡膠輪胎，具有絕緣效果，靠近電線或電車軌道不會感電？",
+        mythA: "❌ 致命迷思！高空車與升降平台「絕非絕緣設備」！金屬平台與長柄工具接近帶電體（尤其潮濕雨天）極易感電，電車軌道 20 公尺內必須事前申請斷電！",
+        warning: "🚨 重大職災警示：2026 年 9 月台船高雄廠發生高空車抬升時頭部遭夾擠不治；國道風管與桃機升降機皆曾發生夾傷事故！",
+        keyPoints: [
+          "<strong>防範上方夾壓：</strong>接近天花板、鋼樑、空橋、風管時切換「低速微動」，手腳不伸出護欄，空間不足即重新移車。",
+          "<strong>電車軌道 20m 管制：</strong>跨越或鄰近電車軌道 20 公尺內，提前 2～4 週申請「斷電申請單＋PSM 工作登錄表」，確認停駛公告始可作業。",
+          "<strong>外牆用電安全（B32）：</strong>延長線須為屋外防水型並接「漏電斷路器」，身體潮濕嚴禁碰電源，拔插頭手握插頭本體。"
+        ],
+        demoAndCheck: `
+          <strong>👷 現場示範要領：</strong>
           <ul>
-            <li><strong>夾壓／擠壓致死風險</strong>：高空車上升或旋轉接近天花板、鋼樑、空橋、風管時，護欄與固定構造物間極易形成致命夾壓區。</li>
-            <li><strong>破除「橡膠輪胎可絕緣」迷思</strong>：高空車與升降平台<strong>絕非絕緣設備</strong>！潮濕雨天接近電線或高壓設施極易感電。</li>
-            <li><strong>桃機電車軌道特別管制</strong>：跨越或鄰近<strong>電車軌道周邊 20 公尺內</strong>，須提前申請「自動電車斷電申請單」與「行控中心 PSM 工作登錄表」，確認停駛公告後始可作業。</li>
-            <li><strong>外牆清洗用電安全（B32 SOP）</strong>：延長線須為屋外防水型並連接<strong>漏電斷路器</strong>；身體潮濕嚴禁接觸電源。</li>
-          </ul>`,
-        demo: `
+            <li>實地指認作業點上方、側方及迴轉半徑之夾壓點，演練接近構造物之減速與地面指揮。</li>
+          </ul>
+          <strong>✅ 操作確認標準：</strong>
           <ul>
-            <li>實地指認作業點上方（天花板、燈具、消防灑水頭、風管）、側方及迴轉半徑之夾壓點，演練接近構造物時切換「低速／微動模式」。</li>
-            <li>示範身體與手腳全程保持在護欄內，空間不足時應重新調整車位，嚴禁硬升硬靠。</li>
+            <li>人員能指出現場夾壓點、退避空間、帶電設施位置及須申請斷電協調的區域。</li>
           </ul>`,
-        check: `
-          <ul>
-            <li>人員能指出現場所有夾壓點、退避空間、帶電設施位置，以及需事前申請斷電／停駛的作業區域。</li>
-          </ul>`,
-        warning: `<strong>重大職災警示</strong>：2026 年 9 月台船高雄廠發生高空車抬升時員工頭部遭夾擠不治；國道三號曾發生工人遭風管與籃架夾傷；桃機亦曾發生升降機故障致工人夾傷昏迷！`,
         quiz: {
           q: "關於高空工作車在鄰近帶電設施與桃園機場電車軌道周邊作業的安全觀念，何者正確？",
           options: [
@@ -907,13 +1059,56 @@
       }
     ];
 
-    const STORAGE_KEY = 'sincere_airport_adventure_stamps_v1';
+    const STORAGE_KEY = 'sincere_airport_adventure_stamps_v2';
     let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     let freeMode = urlParams.get('mode') === 'free';
     let activeTopicId = null;
+    let currentStep = 1;
     let currentQuizPassed = false;
+    let isFlipped = false;
 
-    // 判斷某關是否已解鎖（第 1 關永遠解鎖，或上一關已完成，或開啟講師自由模式）
+    // ========================================================
+    // 3. 語音朗讀引擎 (Web Speech API)
+    // ========================================================
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const btn = document.getElementById('ttsBtn');
+      if (btn) {
+        btn.classList.remove('speaking');
+        btn.innerHTML = '🔊 念給我聽';
+      }
+    }
+
+    function toggleSpeech(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('您的瀏覽器暫不支援語音朗讀功能。');
+        return;
+      }
+      const btn = document.getElementById('ttsBtn');
+      if (window.speechSynthesis.speaking) {
+        stopSpeech();
+        return;
+      }
+      const cleanText = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = 'zh-TW';
+      utter.rate = 0.96; // 略微放慢語速，方便現場聆聽
+      utter.onstart = () => {
+        if (btn) {
+          btn.classList.add('speaking');
+          btn.innerHTML = '⏹️ 停止朗讀';
+        }
+      };
+      utter.onend = stopSpeech;
+      utter.onerror = stopSpeech;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ========================================================
+    // 4. 關卡狀態與地圖渲染
+    // ========================================================
     function isStageUnlocked(id) {
       if (freeMode || id === 1) return true;
       return completedIds.has(id) || completedIds.has(id - 1);
@@ -954,7 +1149,6 @@
       renderAll();
     }
 
-    // 渲染地圖節點 + 雙欄關卡卡片 + 完訓橫幅
     function renderAll() {
       const count = completedIds.size;
       const total = TOPICS.length;
@@ -963,9 +1157,8 @@
       document.getElementById('mapStampText').textContent = `${count} / ${total} 枚安全印章`;
       document.getElementById('completeBanner').classList.toggle('show', count === total);
 
-      // 1. 渲染 SVG 地圖上的 9 個關卡點
-      const nodesLayer = document.getElementById('mapNodesLayer');
-      nodesLayer.innerHTML = TOPICS.map(t => {
+      // 渲染地圖 9 個互動節點
+      document.getElementById('mapNodesLayer').innerHTML = TOPICS.map(t => {
         const done = completedIds.has(t.id);
         const unlocked = isStageUnlocked(t.id);
         const isCurrent = (t.id === nextId);
@@ -981,9 +1174,8 @@
         `;
       }).join('');
 
-      // 2. 渲染下方雙欄關卡卡片
-      const grid = document.getElementById('stageGrid');
-      grid.innerHTML = TOPICS.map(t => {
+      // 渲染下方雙欄關卡卡片
+      document.getElementById('stageGrid').innerHTML = TOPICS.map(t => {
         const done = completedIds.has(t.id);
         const unlocked = isStageUnlocked(t.id);
         const isCurrent = (t.id === nextId);
@@ -993,7 +1185,6 @@
         else if (unlocked) statusText = '📖 點擊閱讀教材';
 
         const cardCls = `stage-card ${done ? 'done' : ''} ${!unlocked ? 'locked' : ''} ${isCurrent ? 'current' : ''} ${t.id === 9 ? 'full-span' : ''}`;
-
         return `
           <div class="${cardCls}" style="--stage-color:${t.color};" onclick="handleStageClick(${t.id})">
             <div>
@@ -1018,45 +1209,120 @@
       openTopic(id);
     }
 
-    // 開啟關卡教材與測驗
+    // ========================================================
+    // 5. 3 步驟微卡片互動流程
+    // ========================================================
     function openTopic(id) {
       const t = TOPICS.find(item => item.id === id);
       if (!t) return;
       activeTopicId = id;
+      currentStep = 1;
+      isFlipped = false;
       currentQuizPassed = completedIds.has(id);
 
       document.getElementById('modalHeader').style.background = t.color;
-      document.getElementById('modalTitle').textContent = `第 ${t.id} 關｜${t.title}`;
-      document.getElementById('modalBody').innerHTML = `
-        <div class="step-block step-concept">
-          <div class="step-label">💡 一、觀念說明與法規重點</div>
-          <div class="step-text">${t.concept}</div>
-        </div>
-        <div class="step-block step-demo">
-          <div class="step-label">👷 二、現場示範與 SOP 要領</div>
-          <div class="step-text">${t.demo}</div>
-        </div>
-        <div class="step-block step-check">
-          <div class="step-label">✅ 三、操作確認與檢核標準</div>
-          <div class="step-text">${t.check}</div>
-        </div>
-        <div class="step-block step-warn">
-          <div class="step-label">🚨 四、常見違規與職災警示</div>
-          <div class="step-text">${t.warning}</div>
-        </div>
-        <div class="step-block step-quiz">
-          <div class="step-label">🎯 五、闖關隨堂測驗（答對即可蓋章解鎖下一關）</div>
-          <div class="quiz-q">${t.quiz.q}</div>
-          <div class="quiz-opts" id="quizOpts">
-            ${t.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuiz(${idx}, ${t.quiz.ans})">${opt}</button>`).join('')}
-          </div>
-          <div class="quiz-feedback" id="quizFeedback"></div>
-        </div>
-      `;
-
-      updateStampBtn();
+      document.getElementById('modalTitle').textContent = `第 ${t.id} 關｜${t.shortTitle}`;
       document.getElementById('detailModal').classList.add('active');
-      document.getElementById('modalBody').scrollTop = 0;
+      renderStep();
+    }
+
+    function goStep(stepNum) {
+      stopSpeech();
+      currentStep = stepNum;
+      renderStep();
+    }
+
+    function flipMythCard() {
+      isFlipped = !isFlipped;
+      const card = document.getElementById('mythFlipCard');
+      if (card) card.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function renderStep() {
+      const t = TOPICS.find(item => item.id === activeTopicId);
+      if (!t) return;
+
+      // 更新頂部 3 步驟頁籤狀態
+      [1, 2, 3].forEach(n => {
+        document.getElementById('stepTab' + n).classList.toggle('active', n === currentStep);
+      });
+
+      const body = document.getElementById('modalBody');
+      const footer = document.getElementById('modalFooter');
+
+      if (currentStep === 1) {
+        const speechText = `第${t.id}關，${t.shortTitle}。先來破解常見迷思：${t.mythQ}。正確解答：${t.mythA}。${t.warning}`;
+        body.innerHTML = `
+          <div class="tts-bar">
+            <span class="step-badge">STEP 1 / 3・迷思翻翻卡</span>
+            <button type="button" class="btn-tts" id="ttsBtn" onclick='toggleSpeech(${JSON.stringify(speechText)})'>🔊 念給我聽</button>
+          </div>
+          <div class="flip-scene">
+            <div class="flip-card ${isFlipped ? 'is-flipped' : ''}" id="mythFlipCard" onclick="flipMythCard()">
+              <div class="flip-face flip-front">
+                <span class="myth-tag">🤔 現場迷思大考驗</span>
+                <div class="myth-q">「${t.mythQ}」</div>
+                <span class="flip-hint">👆 點擊卡片翻面看真相</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span class="myth-tag">💡 真相大公開</span>
+                <div class="myth-a">${t.mythA}</div>
+                <span class="flip-hint" style="color:#991b1b;">👆 再點一次可翻回題目</span>
+              </div>
+            </div>
+          </div>
+          <div class="case-callout">${t.warning}</div>
+        `;
+        footer.innerHTML = `
+          <button type="button" class="btn-nav" onclick="closeDetailModal()">關閉</button>
+          <button type="button" class="btn-nav primary" onclick="goStep(2)">下一步：看核心口訣 →</button>
+        `;
+      } else if (currentStep === 2) {
+        const speechText = `第${t.id}關，${t.shortTitle}三大核心口訣。` + t.keyPoints.join('。');
+        body.innerHTML = `
+          <div class="tts-bar">
+            <span class="step-badge">STEP 2 / 3・3 句核心口訣</span>
+            <button type="button" class="btn-tts" id="ttsBtn" onclick='toggleSpeech(${JSON.stringify(speechText)})'>🔊 念給我聽</button>
+          </div>
+          <div class="key-cards">
+            ${t.keyPoints.map(pt => `<div class="key-card" style="border-left-color:${t.color};">${pt}</div>`).join('')}
+          </div>
+          <details class="sop-accordion">
+            <summary>👷 展開完整「現場示範與操作確認」明細（幹部帶訓用）</summary>
+            <div class="sop-detail-body">${t.demoAndCheck}</div>
+          </details>
+        `;
+        footer.innerHTML = `
+          <button type="button" class="btn-nav" onclick="goStep(1)">← 上一步</button>
+          <button type="button" class="btn-nav primary" onclick="goStep(3)">下一步：闖關測驗 →</button>
+        `;
+      } else {
+        const speechText = `第${t.id}關隨堂測驗：${t.quiz.q}。選項：` + t.quiz.options.join('。');
+        const isDone = completedIds.has(activeTopicId);
+        const canClaim = isDone || currentQuizPassed || freeMode;
+
+        body.innerHTML = `
+          <div class="tts-bar">
+            <span class="step-badge">STEP 3 / 3・隨堂測驗蓋章</span>
+            <button type="button" class="btn-tts" id="ttsBtn" onclick='toggleSpeech(${JSON.stringify(speechText)})'>🔊 朗讀題目</button>
+          </div>
+          <div class="quiz-box">
+            <div class="quiz-q">${t.quiz.q}</div>
+            <div class="quiz-opts" id="quizOpts">
+              ${t.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuiz(${idx}, ${t.quiz.ans})">${opt}</button>`).join('')}
+            </div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+          </div>
+        `;
+        footer.innerHTML = `
+          <button type="button" class="btn-nav" onclick="goStep(2)">← 上一步</button>
+          <button type="button" class="btn-nav stamp" id="stampBtn" ${canClaim ? '' : 'disabled'} onclick="claimStageStamp()">
+            ${isDone ? '🏅 本關已蓋章（關閉）' : (canClaim ? '🏅 領取安全印章並解鎖下一關' : '🎯 請先答對題目領取印章')}
+          </button>
+        `;
+      }
+
+      body.scrollTop = 0;
     }
 
     function checkQuiz(selectedIdx, correctIdx) {
@@ -1080,42 +1346,44 @@
         fb.style.color = '#7f1d1d';
         fb.innerHTML = `<strong>❌ 再試一次喔！</strong>${t.quiz.explain}`;
       }
-      updateStampBtn();
-    }
 
-    function updateStampBtn() {
       const btn = document.getElementById('stampBtn');
-      const isDone = completedIds.has(activeTopicId);
-      if (isDone) {
+      if (btn && (currentQuizPassed || freeMode)) {
         btn.disabled = false;
-        btn.className = 'btn-stamp is-done';
-        btn.textContent = '🏅 本關已蓋章（點擊關閉）';
-      } else if (currentQuizPassed || freeMode) {
-        btn.disabled = false;
-        btn.className = 'btn-stamp';
-        btn.textContent = '🏅 領取本關安全印章並解鎖下一關';
-      } else {
-        btn.disabled = true;
-        btn.className = 'btn-stamp';
-        btn.textContent = '🎯 請先答對下方隨堂測驗以領取印章';
+        btn.textContent = completedIds.has(activeTopicId)
+          ? '🏅 本關已蓋章（關閉）'
+          : '🏅 領取安全印章並解鎖下一關';
       }
     }
 
+    function showStampToast(stageId) {
+      const toast = document.getElementById('stampToast');
+      document.getElementById('stampToastTitle').textContent = `🏅 獲得第 ${stageId} 關安全印章！`;
+      document.getElementById('stampToastSub').textContent =
+        completedIds.size === TOPICS.length ? '🎉 恭喜集滿全部 9 枚印章！' : `已解鎖第 ${Math.min(stageId + 1, TOPICS.length)} 關冒險`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
     function claimStageStamp() {
-      if (!completedIds.has(activeTopicId)) {
+      stopSpeech();
+      const isNew = !completedIds.has(activeTopicId);
+      if (isNew) {
         completedIds.add(activeTopicId);
         saveProgress();
         renderAll();
+        showStampToast(activeTopicId);
       }
       closeDetailModal();
     }
 
     function closeDetailModal() {
+      stopSpeech();
       document.getElementById('detailModal').classList.remove('active');
     }
 
     // ========================================================
-    // 3. 未來與「個人數位學習護照」串接回傳介面
+    // 6. 數位學習平台串接回傳介面
     // ========================================================
     function syncToLearningPlatform() {
       const payload = {
@@ -1128,12 +1396,9 @@
         completedAt: new Date().toISOString()
       };
 
-      // 1) 若嵌入於數位學習平台 iframe，發送 postMessage 通知父頁面
       if (window.parent && window.parent !== window) {
         window.parent.postMessage(payload, '*');
       }
-
-      // 2) 若設定了回傳 GAS 網址，自動寫入試算表
       if (LEARNING_PLATFORM_GAS_URL) {
         fetch(LEARNING_PLATFORM_GAS_URL, {
           method: 'POST',
@@ -1141,8 +1406,6 @@
           body: JSON.stringify(payload)
         }).catch(() => {});
       }
-
-      // 3) 若網址帶有 returnUrl，自動導回數位學習平台並帶上完訓參數
       if (LEARNER_INFO.returnUrl) {
         const sep = LEARNER_INFO.returnUrl.includes('?') ? '&' : '?';
         window.location.href = `${LEARNER_INFO.returnUrl}${sep}completed=1&course=${LEARNER_INFO.courseCode}&empId=${encodeURIComponent(LEARNER_INFO.empId)}`;
@@ -1153,7 +1416,7 @@
     }
 
     // ========================================================
-    // 4. 現場速查工具 Modal（設備 / 熱危害 / 通報 / 系統說明）
+    // 7. 現場速查工具 Modal
     // ========================================================
     function openToolModal(type) {
       const titleEl = document.getElementById('toolModalTitle');
@@ -1234,11 +1497,11 @@
       } else {
         titleEl.textContent = 'ℹ️ 桃機職安大冒險－使用與串接說明';
         bodyEl.innerHTML = `
-          <div class="step-text">
-            <ul>
-              <li><strong>闖關集章玩法</strong>：從「第 1 關」開始，閱讀觀念、現場示範、職災警示並答對<strong>隨堂測驗</strong>，即可領取安全印章並自動解鎖下一關，集滿 9 枚即完成訓練。</li>
-              <li><strong>講師自由閱覽</strong>：現場帶訓時，可點擊右上角「🔒 闖關模式」切換為「🔓 自由閱覽」，直接點選任意關卡教學。</li>
-              <li><strong>數位學習平台串接</strong>：本系統已預留網址參數介面（<code>?empId=工號&amp;name=姓名&amp;returnUrl=回傳網址</code>）與 <code>postMessage</code> 完訓回傳機制，未來可直接嵌入「個人數位學習護照」自動記錄完訓狀態。</li>
+          <div style="font-size:14px; line-height:1.7;">
+            <ul style="padding-left:18px; margin:0;">
+              <li><strong>3 步驟微卡片學習</strong>：每關分為「1. 迷思翻牌 → 2. 核心口訣 → 3. 闖關蓋章」，消除文字牆，並內建<strong>「🔊 念給我聽」語音朗讀</strong>，對現場與中高齡同仁更友善。</li>
+              <li><strong>講師自由閱覽</strong>：現場帶訓時，可點右上角「🔒 闖關模式」切換為「🔓 自由閱覽」，直接跳選任意關卡。</li>
+              <li><strong>數位學習平台串接</strong>：支援網址參數 <code>?empId=工號&amp;name=姓名&amp;returnUrl=回傳網址</code> 與 <code>postMessage</code> 完訓自動回傳。</li>
             </ul>
           </div>`;
       }
@@ -1258,5 +1521,3 @@
   </script>
 </body>
 </html>
-Rephrase
-你的聊天庫
