@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>桃機職安大冒險－高風險與高空作業互動教材 | 信實桃機服務處</title>
+  <title>桃機職安大冒險－3D互動與現場指揮官 | 信實桃機服務處</title>
   <style>
     :root {
       --primary: #0056b3;
@@ -41,30 +41,27 @@
     }
 
     /* 頂部微型品牌列 */
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 10px 4px; gap: 8px; }
-    .brand-left { display: flex; align-items: center; gap: 8px; }
-    .logo-img { height: 28px; width: auto; display: block; }
-    .learner-pill { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 4px 10px; border-radius: 20px; }
-    .mode-btn { font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 16px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 10px 4px; gap: 6px; }
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo-img { height: 28px; width: auto; display: block; flex-shrink: 0; }
+    .learner-pill { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 4px 10px; border-radius: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .mode-btn { font-size: 11.5px; font-weight: 700; padding: 5px 8px; border-radius: 16px; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
     .mode-btn.free-on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .mode-btn.sound-on { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
 
     /* 互動地圖卡片 */
     .map-card {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
+      position: relative; border-radius: 18px; overflow: hidden;
       background: linear-gradient(180deg, #5ba4cf 0%, #8ecae6 52%, #a8dadc 100%);
-      border: 2px solid #cbd5e1;
-      box-shadow: inset 0 0 24px rgba(0, 60, 110, 0.12);
-      margin-bottom: 12px;
+      border: 2px solid #cbd5e1; box-shadow: inset 0 0 24px rgba(0, 60, 110, 0.12); margin-bottom: 12px;
     }
     .map-svg { display: block; width: 100%; height: auto; user-select: none; }
     .map-info-btn {
       position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%;
       background: rgba(255, 255, 255, 0.92); border: 1.5px solid #cbd5e1; color: #1e293b;
       font-weight: 800; font-style: italic; font-family: Georgia, serif; font-size: 15px;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
     .map-node { cursor: pointer; transition: transform 0.2s ease; }
     .map-node:hover { filter: brightness(1.08); }
@@ -128,8 +125,8 @@
 
     /* ================= 共用彈出視窗 (Modal) ================= */
     .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75);
-      z-index: 9999; justify-content: center; align-items: center; padding: 10px; backdrop-filter: blur(3px);
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78);
+      z-index: 9999; justify-content: center; align-items: center; padding: 10px; backdrop-filter: blur(4px);
     }
     .modal-overlay.active { display: flex; }
     .modal-box {
@@ -158,32 +155,57 @@
     .btn-tts.speaking { background: #fee2e2; color: #b91c1c; border-color: #fca5a5; animation: pulseTts 1.2s infinite; }
     @keyframes pulseTts { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 
-    /* Step 1：3D 迷思翻翻卡 */
+    /* Step 1：3D 迷思翻翻卡 + 核心口訣 */
     .flip-scene { perspective: 1000px; margin-bottom: 12px; }
-    .flip-card { position: relative; width: 100%; min-height: 215px; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+    .flip-card { position: relative; width: 100%; min-height: 190px; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
     .flip-card.is-flipped { transform: rotateY(180deg); }
     .flip-face {
       position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 16px; padding: 18px 16px; display: flex; flex-direction: column;
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column;
       justify-content: center; align-items: center; text-align: center; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
     }
     .flip-front { background: linear-gradient(145deg, #fff7ed, #ffedd5); border: 2px solid #fdba74; }
     .flip-back { background: linear-gradient(145deg, #fef2f2, #fee2e2); border: 2px solid #f87171; transform: rotateY(180deg); }
-    .myth-tag { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+    .myth-tag { font-size: 11.5px; font-weight: 800; padding: 3px 11px; border-radius: 20px; margin-bottom: 8px; }
     .flip-front .myth-tag { background: #ea580c; color: #fff; }
     .flip-back .myth-tag { background: #dc2626; color: #fff; }
-    .myth-q { font-size: 16.5px; font-weight: 800; color: #431407; line-height: 1.5; margin-bottom: 12px; }
-    .myth-a { font-size: 15px; font-weight: 700; color: #7f1d1d; line-height: 1.55; margin-bottom: 10px; }
-    .flip-hint { font-size: 12px; font-weight: 700; color: #9a3412; background: rgba(255,255,255,0.75); padding: 4px 12px; border-radius: 20px; }
-    .case-callout { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 12px; border-radius: 8px; font-size: 13px; color: #78350f; line-height: 1.55; }
+    .myth-q { font-size: 15.5px; font-weight: 800; color: #431407; line-height: 1.45; margin-bottom: 10px; }
+    .myth-a { font-size: 14.5px; font-weight: 700; color: #7f1d1d; line-height: 1.5; margin-bottom: 8px; }
+    .flip-hint { font-size: 11.5px; font-weight: 700; color: #9a3412; background: rgba(255,255,255,0.75); padding: 4px 10px; border-radius: 20px; }
 
-    /* ================= Step 2：互動小遊戲共用樣式 ================= */
-    .game-wrap { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; }
-    .game-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
-    .game-desc { font-size: 13px; color: #475569; margin-bottom: 10px; }
-    .game-svg-box { background: #fff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 10px; position: relative; }
-    .game-svg-box svg { display: block; width: 100%; height: auto; user-select: none; }
-    .game-feedback { padding: 9px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; margin-top: 8px; line-height: 1.5; display: none; }
+    .key-cards { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
+    .key-card { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 9px; padding: 9px 11px; font-size: 13.5px; line-height: 1.55; color: #0f172a; }
+    .key-card strong { color: var(--primary); }
+    details.sop-accordion { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; font-size: 13px; }
+    details.sop-accordion summary { font-weight: 800; color: #334155; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.sop-accordion summary::after { content: '▼'; font-size: 11px; color: var(--muted); }
+    details.sop-accordion[open] summary::after { content: '▲'; }
+    .sop-detail-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+    .sop-detail-body ul { margin: 4px 0 6px 0; padding-left: 18px; }
+
+    /* ================= Step 2：3D 立體互動小遊戲 ================= */
+    .game-wrap { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 12px; }
+    .game-title { font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .game-desc { font-size: 12.5px; color: #475569; margin-bottom: 10px; }
+
+    /* 3D 舞台容器 */
+    .stage-3d-wrap {
+      perspective: 900px;
+      margin-bottom: 10px;
+    }
+    .stage-3d-inner {
+      background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 60%, #e2e8f0 100%);
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      overflow: hidden;
+      transform: rotateX(4deg);
+      box-shadow: 0 12px 20px -8px rgba(15, 23, 42, 0.25), inset 0 2px 0 rgba(255,255,255,0.8);
+      transition: transform 0.35s ease;
+    }
+    .stage-3d-inner:hover { transform: rotateX(0deg); }
+    .stage-3d-inner svg { display: block; width: 100%; height: auto; user-select: none; }
+
+    .game-feedback { padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; margin-top: 8px; line-height: 1.5; display: none; }
     .game-feedback.ok { display: block; background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
     .game-feedback.err { display: block; background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
     .game-feedback.info { display: block; background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
@@ -191,15 +213,16 @@
     .game-btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .g-btn {
       padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #fff;
-      font-size: 13.5px; font-weight: 700; color: #1e293b; cursor: pointer; transition: all 0.15s;
+      font-size: 13px; font-weight: 800; color: #1e293b; cursor: pointer; transition: all 0.12s;
       display: flex; align-items: center; justify-content: center; gap: 5px;
+      box-shadow: 0 3px 0 #cbd5e1;
     }
-    .g-btn:active { transform: scale(0.97); }
-    .g-btn.picked { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .g-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .g-btn.picked { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #86efac; }
     .g-btn.wrong-btn { background: #fee2e2; border-color: #dc2626; color: #991b1b; animation: shake 0.35s; }
     .g-btn.full { grid-column: 1 / -1; }
-    .g-btn.danger { background: #dc2626; color: #fff; border-color: #b91c1c; }
-    .g-btn.danger:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    .g-btn.danger { background: #dc2626; color: #fff; border-color: #b91c1c; box-shadow: 0 3px 0 #7f1d1d; }
+    .g-btn.danger:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #64748b; box-shadow: none; cursor: not-allowed; }
 
     .hotspot { cursor: pointer; }
     .hotspot-ring { animation: pulseRing 1.4s infinite; transform-box: fill-box; transform-origin: center; }
@@ -212,36 +235,46 @@
       80% { transform: translateX(4px); }
     }
 
-    /* 載重模擬器控制列 */
-    .load-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+    .load-row { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 7px 10px; margin-bottom: 6px; font-size: 13.5px; }
     .load-ctrl { display: flex; align-items: center; gap: 8px; }
     .load-btn { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .load-cnt { min-width: 22px; text-align: center; font-weight: 800; font-size: 15px; }
-
-    /* 熱危害勾選列 */
-    .heat-check-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font-weight: 700; font-size: 14px; }
+    .heat-check-item { display: flex; align-items: center; gap: 10px; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 9px 12px; margin-bottom: 7px; cursor: pointer; font-weight: 700; font-size: 13.5px; }
     .heat-check-item input { width: 20px; height: 20px; accent-color: #ea580c; }
-
-    /* 緊急救援計時器 */
-    .timer-pill { background: #dc2626; color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: 800; }
+    .timer-pill { background: #dc2626; color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 12.5px; font-weight: 800; }
     .timer-pill.safe { background: #16a34a; }
 
-    /* Step 3：核心口訣微卡片 */
-    .key-cards { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
-    .key-card { background: #f8fafc; border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 10px; padding: 11px 13px; font-size: 14.5px; line-height: 1.6; color: #0f172a; }
-    .key-card strong { color: var(--primary); }
-    details.sop-accordion { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; }
-    details.sop-accordion summary { font-weight: 800; color: #334155; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    details.sop-accordion summary::after { content: '▼'; font-size: 11px; color: var(--muted); }
-    details.sop-accordion[open] summary::after { content: '▲'; }
-    .sop-detail-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; }
-    .sop-detail-body ul { margin: 4px 0 8px 0; padding-left: 18px; }
+    /* ================= Step 3：現場突發劇情（我是現場指揮官） ================= */
+    .cmd-header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(135deg, #1e293b, #334155); color: #fff;
+      padding: 10px 14px; border-radius: 12px 12px 0 0;
+    }
+    .cmd-title { font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .hp-bar { font-size: 17px; letter-spacing: 2px; background: rgba(255,255,255,0.12); padding: 3px 10px; border-radius: 20px; }
+    .cmd-body {
+      background: #fff; border: 1.5px solid #cbd5e1; border-top: none; border-radius: 0 0 12px 12px; padding: 14px;
+    }
+    .cmd-phase { font-size: 11.5px; font-weight: 800; color: #ea580c; background: #fff7ed; display: inline-block; padding: 2px 9px; border-radius: 12px; margin-bottom: 6px; border: 1px solid #fdba74; }
+    .cmd-story { font-size: 15px; font-weight: 700; color: #0f172a; line-height: 1.6; margin-bottom: 12px; background: #f8fafc; padding: 12px; border-radius: 10px; border-left: 4px solid #dc2626; }
+    .cmd-choices { display: flex; flex-direction: column; gap: 8px; }
+    .cmd-btn {
+      text-align: left; padding: 11px 13px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+      background: #fff; font-size: 14px; font-weight: 700; color: #1e293b; cursor: pointer;
+      transition: all 0.15s; box-shadow: 0 2px 0 #cbd5e1;
+    }
+    .cmd-btn:hover { background: #f8fafc; border-color: var(--primary); }
+    .cmd-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .cmd-btn.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; animation: shake 0.35s; }
+    .cmd-fb { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; line-height: 1.55; }
+    .cmd-fb.err { background: #fee2e2; color: #7f1d1d; border: 1.5px solid #f87171; }
+    .cmd-fb.ok { background: #dcfce7; color: #14532d; border: 1.5px solid #86efac; }
 
-    /* Step 4：隨堂測驗 */
+    /* ================= Step 4：隨堂測驗 ================= */
     .quiz-box { background: var(--purple-bg); border: 1.5px solid #d8b4fe; border-radius: 14px; padding: 14px; }
     .quiz-q { font-weight: 800; margin-bottom: 10px; font-size: 15px; color: #1e293b; line-height: 1.5; }
     .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
-    .quiz-opt { text-align: left; padding: 10px 12px; border: 1.5px solid #c084fc; background: #fff; border-radius: 10px; font-size: 14px; cursor: pointer; color: #1e293b; }
+    .quiz-opt { text-align: left; padding: 10px 12px; border: 1.5px solid #c084fc; background: #fff; border-radius: 10px; font-size: 14px; cursor: pointer; color: #1e293b; font-weight: 600; }
     .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
     .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .quiz-feedback { margin-top: 10px; font-size: 13.5px; padding: 9px 11px; border-radius: 8px; display: none; line-height: 1.5; }
@@ -253,15 +286,43 @@
     .btn-nav.stamp { flex: 1; background: #16a34a; color: #fff; border-color: #16a34a; }
     .btn-nav:disabled { background: #94a3b8; border-color: #94a3b8; color: #fff; cursor: not-allowed; }
 
-    /* 蓋章慶祝浮窗 */
-    .stamp-toast {
-      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.6);
-      background: rgba(22, 101, 52, 0.96); color: #fff; padding: 20px 28px; border-radius: 18px;
-      text-align: center; z-index: 10001; opacity: 0; pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    /* ================= 實體蓋章動畫 + 撒花特效 ================= */
+    .stamp-overlay {
+      position: fixed; inset: 0; z-index: 10002; pointer-events: none;
+      display: flex; justify-content: center; align-items: center;
+      opacity: 0; transition: opacity 0.25s;
     }
-    .stamp-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    .stamp-toast .big-icon { font-size: 42px; display: block; margin-bottom: 6px; }
+    .stamp-overlay.show { opacity: 1; }
+    .stamp-seal {
+      width: 210px; height: 210px; border-radius: 50%;
+      border: 8px double #dc2626; background: rgba(255, 255, 255, 0.96);
+      color: #dc2626; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      box-shadow: 0 14px 36px rgba(220, 38, 38, 0.35);
+      transform: scale(2.8) rotate(-25deg);
+      opacity: 0;
+    }
+    .stamp-overlay.show .stamp-seal {
+      animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes stampSlam {
+      0% { transform: scale(2.8) rotate(-28deg); opacity: 0; }
+      65% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+      82% { transform: scale(1.05) rotate(-12deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+    }
+    .stamp-seal .s-top { font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+    .stamp-seal .s-mid { font-size: 26px; font-weight: 900; border-top: 2px solid #dc2626; border-bottom: 2px solid #dc2626; padding: 4px 14px; margin: 6px 0; }
+    .stamp-seal .s-bot { font-size: 13px; font-weight: 800; }
+
+    .confetti-piece {
+      position: fixed; z-index: 10003; pointer-events: none;
+      width: 10px; height: 14px; border-radius: 2px;
+      animation: confettiFall 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.6); opacity: 0; }
+    }
 
     /* 速查工具表格 */
     .table-wrap { width: 100%; overflow-x: auto; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 12px; }
@@ -300,7 +361,8 @@
         <span class="learner-pill" id="learnerBadge">👷 桃機職安冒險家</span>
       </div>
       <div class="top-actions">
-        <button type="button" class="mode-btn" id="freeModeBtn" onclick="toggleFreeMode()">🔒 闖關模式</button>
+        <button type="button" class="mode-btn sound-on" id="soundBtn" onclick="toggleSound()">🔊 音效開</button>
+        <button type="button" class="mode-btn" id="freeModeBtn" onclick="toggleFreeMode()">🔒 闖關</button>
       </div>
     </div>
 
@@ -310,13 +372,10 @@
       <svg class="map-svg" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#60a5fa"/>
-            <stop offset="55%" stop-color="#bae6fd"/>
-            <stop offset="100%" stop-color="#e0f2fe"/>
+            <stop offset="0%" stop-color="#60a5fa"/><stop offset="55%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#e0f2fe"/>
           </linearGradient>
           <linearGradient id="islandGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#86efac"/>
-            <stop offset="100%" stop-color="#4ade80"/>
+            <stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#4ade80"/>
           </linearGradient>
           <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
             <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.16"/>
@@ -361,7 +420,7 @@
         </g>
         <g transform="translate(362, 298)">
           <rect x="0" y="0" width="144" height="28" rx="14" fill="#0f172a" fill-opacity="0.58"/>
-          <text x="72" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">桃機意象・互動教學</text>
+          <text x="72" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">桃機意象・3D互動</text>
         </g>
       </svg>
     </div>
@@ -400,10 +459,10 @@
         <button class="close-btn" onclick="closeDetailModal()">&times;</button>
       </div>
       <div class="stepper-bar">
-        <button type="button" class="step-tab active" id="stepTab1" onclick="goStep(1)">1.迷思翻牌</button>
-        <button type="button" class="step-tab" id="stepTab2" onclick="goStep(2)">2.互動實作</button>
-        <button type="button" class="step-tab" id="stepTab3" onclick="goStep(3)">3.核心口訣</button>
-        <button type="button" class="step-tab" id="stepTab4" onclick="goStep(4)">4.闖關蓋章</button>
+        <button type="button" class="step-tab active" id="stepTab1" onclick="goStep(1)">1.迷思口訣</button>
+        <button type="button" class="step-tab" id="stepTab2" onclick="goStep(2)">2.3D實作</button>
+        <button type="button" class="step-tab" id="stepTab3" onclick="goStep(3)">3.突發劇情</button>
+        <button type="button" class="step-tab" id="stepTab4" onclick="goStep(4)">4.測驗蓋章</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer" id="modalFooter"></div>
@@ -424,16 +483,18 @@
     </div>
   </div>
 
-  <!-- 蓋章成功慶祝浮窗 -->
-  <div class="stamp-toast" id="stampToast">
-    <span class="big-icon">🏅</span>
-    <div style="font-size:17px; font-weight:800;" id="stampToastTitle">獲得安全印章！</div>
-    <div style="font-size:13px; opacity:0.9; margin-top:4px;" id="stampToastSub">已解鎖下一關冒險</div>
+  <!-- 實體蓋章動畫浮層 -->
+  <div class="stamp-overlay" id="stampOverlay">
+    <div class="stamp-seal">
+      <div class="s-top">信實桃機・職安認證</div>
+      <div class="s-mid" id="stampSealStage">第 1 關 PASS</div>
+      <div class="s-bot" id="stampSealSub">安全印章 GET!</div>
+    </div>
   </div>
 
   <script>
     // ========================================================
-    // 1. 數位學習平台串接設定
+    // 1. 數位學習平台串接設定 & 輕量 Web Audio 音效引擎
     // ========================================================
     const urlParams = new URLSearchParams(window.location.search);
     const LEARNER_INFO = {
@@ -448,40 +509,160 @@
     }
     const LEARNING_PLATFORM_GAS_URL = '';
 
+    let soundEnabled = true;
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      if (type === 'ok') {
+        // 清脆提示音 (兩音上揚)
+        [523.25, 659.25].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          g.gain.setValueAtTime(0.16, now + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.19);
+        });
+      } else if (type === 'err') {
+        // 錯誤警示音 (低沉雙聲)
+        [220, 175].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now + i * 0.1);
+          g.gain.setValueAtTime(0.11, now + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.16);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.17);
+        });
+      } else if (type === 'stamp') {
+        // 實體蓋章重擊 + 勝利和弦
+        const thud = ctx.createOscillator(), tg = ctx.createGain();
+        thud.type = 'triangle'; thud.frequency.setValueAtTime(140, now);
+        thud.frequency.exponentialRampToValueAtTime(45, now + 0.12);
+        tg.gain.setValueAtTime(0.35, now); tg.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        thud.connect(tg); tg.connect(ctx.destination); thud.start(now); thud.stop(now + 0.15);
+
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now + 0.1 + i * 0.07);
+          g.gain.setValueAtTime(0.14, now + 0.1 + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1 + i * 0.07 + 0.35);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now + 0.1 + i * 0.07); osc.stop(now + 0.1 + i * 0.07 + 0.36);
+        });
+      } else if (type === 'flip') {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(380, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.07);
+        g.gain.setValueAtTime(0.09, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now + 0.09);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      btn.textContent = soundEnabled ? '🔊 音效開' : '🔇 靜音';
+      btn.classList.toggle('sound-on', soundEnabled);
+      if (soundEnabled) playSound('ok');
+    }
+
+    // 撒花特效
+    function fireConfetti() {
+      const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899'];
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = cx + 'px';
+        el.style.top = cy + 'px';
+        el.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.4;
+        const dist = 110 + Math.random() * 190;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist + 80}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1550);
+      }
+    }
+
     // ========================================================
-    // 2. 9 大冒險關卡資料
+    // 2. 9 大冒險關卡資料（含 2 步驟「我是現場指揮官」突發劇情）
     // ========================================================
     const TOPICS = [
       {
-        id: 1, shortTitle: "安全基礎與分工", shortSub: "🎮 開工前五問通行證",
+        id: 1, shortTitle: "安全基礎與分工", shortSub: "🎮 3D通行證 ＋ 指揮官劇情",
         title: "作業申請、危害辨識與人員分工", color: "#0056b3", x: 112, y: 238,
         mythQ: "只要有高空車結業證書，而且工具箱會議都簽完名了，就能直接開工？",
         mythA: "❌ 大錯特錯！有證照不代表可以違規操作，有簽名也不代表完成危害告知。開工前「五問」有一題答不出，就必須先停下來確認！",
-        warning: "🚨 新制罰則（115/7/1施行）：操作人員違規致災可處 1～20 萬元罰鍰並接受指定講習；指揮監督人員暫離未交接也屬重大違規！",
         keyPoints: [
           "<strong>開工前五問：</strong>①誰來做（資格健康）②用什麼做（機型荷重）③在哪做（地盤障礙）④怎麼做（SOP警戒）⑤出事怎麼辦（急停通報）。",
-          "<strong>法定資格與回訓：</strong>高空車須具 16 小時訓練（每 3 年回訓 3 小時）及桃機許可；吊籠須具危險性機械吊籠操作資格。",
+          "<strong>新制罰則（115/7/1）：</strong>高空車須具 16 小時訓練（3年回訓3hr），操作人員違規致災可處 1～20 萬元並接受指定講習。",
           "<strong>指揮監督不中斷：</strong>主責指揮監督人員暫離前須完成適任代理人交接，無代理人時必須立即暫停作業。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>實地演練園區施工平台申請、列印告示單、APP 進退場打卡及 OCC 群組通報。</li><li>召開工具箱會議逐項說明當日各項危害對策。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>人員能說出當日主要危害、管制措施、指揮監督人員及停工時機。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>園區施工平台申請、告示單列印、APP 進退場打卡及工具箱會議危害告知。<br><strong>✅ 確認標準：</strong>人員能說出當日危害、指揮監督人員與停工時機。`,
+        scenario: [
+          {
+            story: "上午 9 點二航外牆高空清洗中，主責指揮監督主管突然接到緊急電話須離開現場 15 分鐘，現場沒有其他適任代理人。你是現場指揮官，你怎麼決定？",
+            choices: [
+              { text: "請高空車上的人員自己多小心，繼續把這面玻璃洗完", ok: false, fb: "指揮監督不可有空窗！主責人員擅離未交接屬重大違規，一旦發生夾壓無人救援。" },
+              { text: "立即暫停作業，將平台降至安全位置，待主管返回或代理人交接完成再復工", ok: true, fb: "正確判斷！無適任代理人時必須立即暫停作業，確保現場監督不中斷。" }
+            ]
+          },
+          {
+            story: "剛復工時，承攬商派來一名新支援人員想直接上車操作高空車，但他只帶了普通汽車駕照。你該怎麼處理？",
+            choices: [
+              { text: "嚴正拒絕登車！確認具備「16 小時高空車操作結業證書」與桃機許可始可操作", ok: true, fb: "完美把關！普通汽車駕照不等於高空工作車資格，您成功守住第一道防線！" },
+              { text: "讓他先開看看，反正有老師傅在旁邊指導", ok: false, fb: "違規！未具法定資格者嚴禁操作，雇主最高可罰 300 萬元，操作員違規致災亦須受罰！" }
+            ]
+          }
+        ],
         quiz: {
           q: "高空作業進行中，主責指揮監督人員因故需暫時離開現場，下列何種作法正確？",
           options: ["A. 請高空車上的人員自己多小心，繼續把工作做完", "B. 暫離前須完成適任代理人交接；若無適任代理人，應暫停作業", "C. 只要已經填完工具箱會議表單，就可以先離開 15 分鐘"],
-          ans: 1, explain: "依設施規則第 128-1 條與現場管理原則，指揮監督不可有空窗，暫離前須完成交接，否則立即暫停作業。"
+          ans: 1, explain: "依設施規則第 128-1 條，指揮監督不可有空窗，暫離前須完成交接，否則立即暫停作業。"
         }
       },
       {
-        id: 2, shortTitle: "防護具檢查穿戴", shortSub: "🎮 幫同仁穿裝備",
+        id: 2, shortTitle: "防護具檢查穿戴", shortSub: "🎮 3D穿裝備 ＋ 指揮官劇情",
         title: "個人防護具 (PPE) 檢查與正確穿戴", color: "#0d9488", x: 84, y: 170,
         mythQ: "安全帶腿帶調鬆一點比較好蹲下工作，反正胸扣有扣好就不會掉出去？",
         mythA: "❌ 非常危險！腿帶過鬆在墜落瞬間會導致人員滑脫或鼠蹊部嚴重勒傷，正確鬆緊度應調整至「緊身可伸入兩指幅寬」。",
-        warning: "🚨 紅線提醒：「有穿戴 ≠ 有防護」！嚴禁以腰帶式安全帶取代全身背負式安全帶，安全帽也必須確實扣緊下顎頤帶。",
         keyPoints: [
           "<strong>高空必備四寶：</strong>安全帽（扣頤帶）、CNS 14253-1 全身背負式安全帶、反光背心、防滑安全鞋。",
           "<strong>安全帶穿戴 5 步：</strong>①展開檢查無破損 → ②穿入雙肩 → ③扣胸扣 → ④調緊臀腿扣（兩指幅寬）→ ⑤同伴互檢。",
-          "<strong>清洗與呼吸防護：</strong>接觸藥劑配護目鏡與丁腈手套（有捲入機械之虞嚴禁戴手套）；高粉塵消毒戴 N95 並做密合檢點。"
+          "<strong>清洗與呼吸防護：</strong>接觸藥劑配護目鏡與丁腈手套（有捲入機械之虞嚴禁戴手套）；消毒戴 N95 做密合檢點。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>示範檢查安全帶織帶、縫線、D環無磨損腐蝕；安全帽殼無裂痕；鞋底防滑紋未磨平。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>每人完成穿戴與同伴互檢，能指出破損或失能的防護具並立即停用更換。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>檢查織帶/縫線/D環無破損腐蝕、帽殼無裂痕、鞋底防滑紋未磨平。<br><strong>✅ 確認標準：</strong>每人完成穿戴與同伴互檢，指出應停用更換的防護具。`,
+        scenario: [
+          {
+            story: "班前同伴互檢時，你發現同事的全身背負式安全帶背部織帶有一道 2 公分磨損毛邊，且安全帽下顎頤帶鬆脫未扣。你怎麼做？",
+            choices: [
+              { text: "磨損不大，提醒他把安全帽帶扣好就可以先上工", ok: false, fb: "織帶一旦磨損或割傷，墜落瞬間承受數百公斤衝擊力將直接斷裂！絕對不可繼續使用！" },
+              { text: "立即停用並更換合格新品安全帶，同時協助確認安全帽頤帶扣緊、腿帶調至兩指幅寬", ok: true, fb: "果斷處置！破損防護具必須立即汰換，絕不妥協。" }
+            ]
+          },
+          {
+            story: "接下來要進行強效清潔劑噴灑與外牆高壓沖洗，同事只戴了一般棉紗手套。你該怎麼要求？",
+            choices: [
+              { text: "更換為耐化「丁腈手套」並加戴「防濺護目鏡」，防止藥劑噴濺眼睛與灼傷皮膚", ok: true, fb: "指揮成功！正確選用對應防護具，才能真正發揮防護效能。" },
+              { text: "棉紗手套吸水性好，繼續戴著沒關係", ok: false, fb: "棉紗手套會吸收化學藥劑緊貼皮膚，造成嚴重化學灼傷與接觸性皮膚炎！" }
+            ]
+          }
+        ],
         quiz: {
           q: "穿戴全身背負式安全帶完成調整後，腿帶與身體之間的建議鬆緊度為何？",
           options: ["A. 越鬆越好，方便蹲下與活動", "B. 緊身至約兩指幅寬，貼合且不影響血液循環", "C. 只要胸扣有扣上，腿帶不扣也沒關係"],
@@ -489,17 +670,32 @@
         }
       },
       {
-        id: 3, shortTitle: "安全帶與防墜", shortSub: "🎮 點擊找正確錨點",
+        id: 3, shortTitle: "安全帶與防墜", shortSub: "🎮 3D找錨點 ＋ 指揮官劇情",
         title: "安全帶繫掛與墜落／滾落預防", color: "#2563eb", x: 132, y: 100,
         mythQ: "高空車和吊籠四周都有護欄，安全帶直接掛在護欄上最順手又安全？",
         mythA: "❌ 絕對禁止！護欄受力可能變形斷裂，且吊籠若發生傾斜墜落會連人一起往下掉。高空車須掛「原廠指定錨點」，吊籠須掛「獨立救命母索」！",
-        warning: "🚨 職災數據：高空車重大職災中「墜落」高達 75%！松山百貨 8 樓吊籠曾鬆脫傾斜近 90 度，全靠獨立母索保命。",
         keyPoints: [
           "<strong>正確掛點鐵律：</strong>高空車／升降平台勾掛「原廠指定專用錨點」；吊籠透過防墜器連接「獨立救命母索」。",
           "<strong>三大致命行為：</strong>嚴禁攀爬跨越護欄、嚴禁在平台內架設梯子／箱子墊高、嚴禁身體過度探出護欄。",
           "<strong>電扶梯與合梯：</strong>禁止站運轉中電扶梯清潔；合梯須完全展開鎖定、三點接觸、不站最上層。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>依現場機型指認原廠錨點標示，示範雙掛鉤閉鎖與緩衝包配置。</li><li>示範手工具繫上防墜繩或收進工具袋。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>每人實際完成正確繫掛，並能指出錯誤掛點與危險墊高行為。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>指認原廠錨點標示、雙掛鉤閉鎖與手工具防墜繫繩。<br><strong>✅ 確認標準：</strong>每人完成正確繫掛，辨識錯誤掛點與墊高危險。`,
+        scenario: [
+          {
+            story: "在 8 樓高度從事可搬式吊籠外牆清潔時，你發現搭檔為了好移動，把安全帶直接掛在吊籠的欄杆上，沒有接上獨立母索。這時該怎麼辦？",
+            choices: [
+              { text: "吊籠有兩條主鋼索很穩，等這趟洗完下來再提醒他", ok: false, fb: "松山百貨曾發生 8 樓吊籠鬆脫傾斜近 90 度！若掛在吊籠欄杆上，吊籠傾斜瞬間會把人一起甩出！" },
+              { text: "立即停止動作，要求搭檔將安全帶透過防墜器確實連接至「獨立救命母索」才繼續作業", ok: true, fb: "正確指揮！獨立母索是吊籠作業最後的保命線。" }
+            ]
+          },
+          {
+            story: "擦到最上緣玻璃時高度還差 30 公分，搭檔想在工作台內踩在倒扣的水桶上增加高度。你怎麼處置？",
+            choices: [
+              { text: "嚴厲制止！禁止在平台內墊高或攀爬護欄，應調整設備高度或更換合適機型", ok: true, fb: "完美處置！高空車重大職災 75% 為墜落，堅守不墊高、不攀爬護欄原則！" },
+              { text: "你幫他扶住水桶，趕快擦完那 30 公分就好", ok: false, fb: "極度危險！平台內墊高會讓重心高於護欄，輕微晃動就會直接翻出工作台墜落！" }
+            ]
+          }
+        ],
         quiz: {
           q: "在「可搬式吊籠」工作台內從事外牆清潔時，全身背負式安全帶應如何繫掛？",
           options: ["A. 直接掛在吊籠的欄杆上最方便", "B. 透過防墜器連接至獨立固定於可靠構造物的「獨立救命母索」", "C. 吊籠有四面護欄，不需要掛安全帶"],
@@ -507,17 +703,32 @@
         }
       },
       {
-        id: 4, shortTitle: "設備檢點與通報", shortSub: "🎮 大家來找碴(3異常)",
+        id: 4, shortTitle: "設備檢點與通報", shortSub: "🎮 3D找碴 ＋ 指揮官劇情",
         title: "設備作業前檢點與異常通報", color: "#7c3aed", x: 225, y: 74,
         mythQ: "每天都有掃 QR Code 做作業前檢點，就不用再做每個月和每年的定期檢查了？",
         mythA: "❌ 觀念錯誤！每日 QR 檢點是確認「今天能不能用」，無法取代法定的每月定期檢查與每年九大系統深度檢查（紀錄保存 3 年）。",
-        warning: "🚨 常見違規：設備輕微漏油或有異音，卻覺得「還能動」就全勾正常繼續硬做，極易引發高空失壓墜落！",
         keyPoints: [
           "<strong>異常處置五步驟：</strong>「停（立即停止）→ 降（安全降下）→ 報（通報主管）→ 修（掛牌檢修）→ 驗（複檢正常始復用）」。",
           "<strong>吊籠三道關卡：</strong>每日檢點 ＋ 每月定期檢查 ＋ 1 年有效期限內的「檢查合格證」缺一不可。",
           "<strong>檢修防夾（第 128-5 條）：</strong>進入升起之伸臂或剪刀臂下方檢修，嚴禁僅靠液壓支撐，必須架設安全支柱或安全塊。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>實掃設備 QR Code 逐項實查（電量油位、輪胎、油壓無漏油、護欄門、急停與急降實測）。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>每人完成一次實際檢點，能找出預設異常並正確回報。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>實掃設備 QR Code 逐項實查與異常發報停用標示。<br><strong>✅ 確認標準：</strong>每人完成一次實際檢點並正確回報異常。`,
+        scenario: [
+          {
+            story: "早晨掃 QR Code 檢點剪刀車時，你發現油壓缸下方地板有新鮮油漬，且傾斜警報測試無聲。工班催促趕快進場，你怎麼決定？",
+            choices: [
+              { text: "先勾選正常把今天工作做完，收工再報修", ok: false, fb: "嚴重違規！油壓漏油與傾斜警報失效會導致高空失壓或翻覆，絕不可帶病作業！" },
+              { text: "系統勾選異常(X)自動發報、立即掛上「停用中」標示並通報檢修，換用其他合格設備", ok: true, fb: "正確落實「停・降・報・修・驗」！" }
+            ]
+          },
+          {
+            story: "維修廠商到場後，把剪刀臂升起準備直接鑽進剪刀結構下方檢查油管，沒有架設安全支柱。身為現場指揮官你該怎麼做？",
+            choices: [
+              { text: "立刻喝止！依設施規則第 128-5 條，要求確實架設「安全支柱／安全塊」防意外下降後才能進入下方", ok: true, fb: "救命一喊！嚴禁僅靠液壓系統支撐就進入伸臂或剪刀臂下方檢修！" },
+              { text: "維修廠商是專業的，不要干涉他們怎麼修", ok: false, fb: "承攬維修作業仍須共同監督管理，液壓一旦洩壓瞬間落下將造成致命夾壓！" }
+            ]
+          }
+        ],
         quiz: {
           q: "作業前檢點發現高空車油壓管路有輕微滲油，但操作升降功能仍可正常運作，此時應如何處理？",
           options: ["A. 先勾選正常把今天工作做完，下班再報修", "B. 立即停止使用、系統勾選異常通報並掛停用標示，待檢修複檢正常後方可使用", "C. 拿抹布擦乾淨繼續使用即可"],
@@ -525,17 +736,32 @@
         }
       },
       {
-        id: 5, shortTitle: "機型能力與防翻", shortSub: "🎮 載重爆表模擬器",
+        id: 5, shortTitle: "機型能力與防翻", shortSub: "🎮 3D載重模擬 ＋ 指揮官劇情",
         title: "機型差異、設備能力與翻覆預防", color: "#db2777", x: 332, y: 80,
         mythQ: "手推式升降平台（MPL-110DR）在大廳清潔時，平台降到一半慢慢推過去換位置應該沒關係？",
         mythA: "❌ 絕對禁止！手推式升降平台重心極高，升高狀態嚴禁推移設備！移動前必須「工作台降至最低 → 收妥支撐腳 → 確認動線再推移」。",
-        warning: "🚨 職災警示：曾發生「開剪刀車爬坡突倒退，油漆工遭輾不治」以及上下貨車道板滑移翻覆事故，坡道與移位同樣致命！",
         keyPoints: [
           "<strong>總荷重全計算：</strong>人員體重 ＋ 工具 ＋ 清潔劑全計入（MPL-110DR 限 130kg、吊籠 240kg、GS-3246 318kg、伸臂車不受限 227kg）。",
           "<strong>手推式平台口訣：</strong>升高前「地盤確認 → 4支腳架展開鎖定 → 水平儀確認(PL1~PL4)」；移動前「降到底、收腳架、看動線」。",
           "<strong>防翻三大禁忌：</strong>避開鬆軟地、人孔蓋、排水溝與超限斜坡；強風（≥10m/s）或大雨（≥50mm）停工；嚴禁當吊車使用。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>查讀各機型銘牌與作業範圍圖，實際加總人員與工具重量確認不超載。</li><li>示範 MPL-110DR 四支腳架展開鎖定與水平儀確認。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>能依現場高度與場地選用合適機型，說出該機型荷重、坡度與移位限制。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>查讀各機型銘牌計算總重，示範 MPL-110DR 四支腳架展開鎖定與水平確認。<br><strong>✅ 確認標準：</strong>能依場地選用設備並說出荷重與移位限制。`,
+        scenario: [
+          {
+            story: "在航廈戶外準備升空清洗玻璃，氣象儀顯示 10 分鐘平均風速已達 11.2 m/s，且地面正好有一個排水溝蓋。你如何下達指令？",
+            choices: [
+              { text: "風速已超過 10 m/s 停工基準，立即停止戶外高空作業並將平台降至最低收妥", ok: true, fb: "精準判斷！強風達 10 m/s 以上極易導致高空車翻覆，且作業前亦須避開水溝蓋與人孔。" },
+              { text: "把輪子壓在水溝蓋上增加摩擦力，趁風小一點趕快升上去", ok: false, fb: "雙重致命錯誤！水溝蓋承重不足會塌陷，且風速達 10 m/s 以上必須強制停工！" }
+            ]
+          },
+          {
+            story: "改回室內大廳使用 MPL-110DR 手推式升降平台，同仁問：「下一片玻璃就在 2 公尺旁，我不用降下來，你在下面慢慢推過去就好？」",
+            choices: [
+              { text: "大廳地板很平，慢慢推應該沒事", ok: false, fb: "絕對禁止！手推式平台升高後重心極高，推移時只要輪子卡到小縫隙就會整台翻倒！" },
+              { text: "不行！必須先將工作台降至最低、人員離開平台並收妥四支腳架，確認動線後再推移", ok: true, fb: "完美守住防翻紅線！「升高禁推移、移動先降底」！" }
+            ]
+          }
+        ],
         quiz: {
           q: "使用 MPL-110DR 手推式升降工作平台於大廳清潔時，若需移動至下一個作業點，應如何操作？",
           options: ["A. 平台維持在半空中，請地面人員慢慢推過去省時間", "B. 先將工作台降至最低、人員離開平台並收妥四支支撐腳，確認人車動線後再人工推移", "C. 只要降到 2 公尺以下就可以邊站人邊推移"],
@@ -543,17 +769,32 @@
         }
       },
       {
-        id: 6, shortTitle: "夏季熱危害預防", shortSub: "🎮 熱指數升級儀表板",
+        id: 6, shortTitle: "夏季熱危害預防", shortSub: "🎮 3D熱指數 ＋ 指揮官劇情",
         title: "夏季熱危害預防與健康確認", color: "#ea580c", x: 424, y: 132,
         mythQ: "同事在機坪中暑頭暈、意識模糊，趕快把他扶去陰涼處「獨自休息」並灌一大口冰水？",
         mythA: "❌ 兩大急救地雷！意識不清時強行灌水會嗆暈，且絕不可讓患者「獨自休息」。必須立即通報、脫衣物理降溫（敷頸/腋下/鼠蹊/後背）並送醫！",
-        warning: "🚨 生死案例：台中 47 歲工人中暑僅被安排獨自休息，傍晚口吐白沫不治；另一作業員體溫 40℃ 因及時物理降溫送醫而康復！",
         keyPoints: [
           "<strong>風險自動升一級：</strong>在機坪／道路陽光直射下作業，或穿反光背心／雨衣，HIOSHA 熱指數風險<strong>自動往上調升一級</strong>；氣溫 34℃ 以上停戶外高溫作業。",
           "<strong>防暑黃金鐵三角：</strong>涼爽遮陽 ＋ 每小時休 5–15 分鐘 ＋ <strong>每 15–20 分鐘補水 150–200 ml</strong>（尿液呈茶色／可樂色立即就醫）。",
           "<strong>急救五步驟：</strong>「1.蔭涼 → 2.脫衣 → 3.散熱（冰敷大動脈）→ 4.喝水（僅限意識清醒者）→ 5.送醫」。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>手機查詢 HIOSHA (hiosha.osha.gov.tw) 並分辨熱衰竭（濕冷狂流汗）與熱中暑（無汗乾熱）。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>落實「夥同作業（2人以上互看）」，能正確說出停工條件與急救五步驟。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>查詢 HIOSHA 並分辨熱衰竭（濕冷狂流汗）與致命熱中暑（無汗乾熱）。<br><strong>✅ 確認標準：</strong>落實夥同作業，能正確說出停工條件與急救五步驟。`,
+        scenario: [
+          {
+            story: "下午 2 點機坪氣溫 34.5℃，你的搭檔在 10 樓吊籃上突然動作停止、完全沒流汗、皮膚發紅乾燥且自言自語！降下吊籃需要 5 分鐘，你現在先做什麼？",
+            choices: [
+              { text: "先灌他喝一大口冰水降溫", ok: false, fb: "危險！搭檔已出現意識混亂（致命熱中暑），意識不清時強行灌水會直接嗆暈窒息！" },
+              { text: "立即通報主管並安全操作下降；下降途中解開他的外衣、用備用水澆濕身體並搧風散熱", ok: true, fb: "黃金救援！把握下降的 5 分鐘立即物理降溫，成功爭取搶救時間！" }
+            ]
+          },
+          {
+            story: "吊籃安全降回地面後，救護車還在路上，你應該把冰袋或濕毛巾優先敷在搭檔的哪些部位降溫最快？",
+            choices: [
+              { text: "敷在「頸部兩側、腋下、鼠蹊部（大腿內側）與後背」大動脈處，並全程陪伴不可獨留", ok: true, fb: "救援成功！大動脈降溫最能快速降低核心體溫，您成功救了搭檔一命！" },
+              { text: "把他扶到旁邊休息室吹電扇獨自睡一下就好", ok: false, fb: "致命錯誤！台中曾有工人中暑僅被安排獨自休息，結果傍晚口吐白沫不治！必須持續降溫並立即送醫！" }
+            ]
+          }
+        ],
         quiz: {
           q: "在停機坪戶外陽光直射下作業，若手機查得 HIOSHA 熱指數為「第二級（格外注意）」，實際現場應以哪一級防護標準執行？",
           options: ["A. 維持第二級即可", "B. 因陽光直射且穿反光背心，風險自動調升一級，應比照「第三級（危險）」強化管理", "C. 只要有喝水就可以降回第一級"],
@@ -561,35 +802,65 @@
         }
       },
       {
-        id: 7, shortTitle: "道路交維與機坪", shortSub: "🎮 交維設施排排看",
+        id: 7, shortTitle: "道路交維與機坪", shortSub: "🎮 3D交維排排看 ＋ 指揮官劇情",
         title: "道路交通維持與機坪移動安全", color: "#ca8a04", x: 422, y: 208,
         mythQ: "道路封閉一車道施工時，交通錐只要從施工點往外隨便擺一擺就好，誰站旁邊指揮都一樣？",
         mythA: "❌ 非常危險！佈設必須從起點「順行車方向」往施工點推進（撤除時逆順序收回），且交通引導人員絕不可背對來車或站在車輛死角內！",
-        warning: "🚨 職災警示：台積電嘉義廠曾發生高空車遭堆高機碰撞翻覆，工人自 5 米高處墜落骨折！人車未分流絕不可開工。",
         keyPoints: [
           "<strong>航站南／北路交維五區段（限速 50）：</strong>前置警示(100m) → 前漸變(50m) → 緩衝(15m) → 工作區(每10m一錐) → 後漸變(20m)。",
           "<strong>封閉一車道五大標配：</strong>①電動旗手 ②工程警示車（後方 30–100m 警戒並拉手煞）③監督人員 ④交通引導員 ⑤每 10m 交通錐連桿。",
           "<strong>引導人員安全站位：</strong>穿反光背心持指揮棒、面對來車、站於安全路肩，嚴禁站在倒車或高空車迴轉半徑內。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>實作「順行車方向佈設、逆順序撤除」流程，練習無線電與統一指揮手勢。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>人員能正確說出五區段距離與警示車位置，確認淨空後才引導機具移動。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>實作順行車方向佈設、逆順序撤除與無線電引導手勢。<br><strong>✅ 確認標準：</strong>說出五區段距離，確認淨空後才引導移動。`,
+        scenario: [
+          {
+            story: "夜間在航站南路封閉一車道清洗空橋外牆，你發現交通引導人員為了看高空車進度，竟「背對來車」站在車道線上指揮！你怎麼處置？",
+            choices: [
+              { text: "立刻喊停調整站位！要求引導人員穿著反光背心、手持指揮棒「面對來車」站於安全路肩，並確認後方 30–100m 工程警示車就位", ok: true, fb: "關鍵糾正！引導人員絕不能成為下一個被撞的人！" },
+              { text: "只要有放三角錐，車子自然會閃開，不用管他怎麼站", ok: false, fb: "危險！夜間視線不良，背對來車完全無法閃避突入車輛，極易發生重大撞擊事故！" }
+            ]
+          },
+          {
+            story: "清洗作業圓滿結束，準備撤除道路交通維持設施恢復通車，請問正確的撤除順序是？",
+            choices: [
+              { text: "先收最前面距離來車最近的電動旗手與警示車", ok: false, fb: "錯誤！最先移除前端預警，會讓後方收交通錐的同仁直接暴露在高速車流中！" },
+              { text: "依「逆順序」收回：先撤除工作區交通錐，最後才撤離最前端的警示車與電動旗手", ok: true, fb: "完美撤場！佈設順行車方向、撤除逆順序，全程保護夥伴安全！" }
+            ]
+          }
+        ],
         quiz: {
           q: "在機場周邊道路（限速 50 km/h）進行高空車外牆清洗，佈設交通安全設施與撤除設施的正確順序為何？",
           options: ["A. 佈設與撤除都由施工點往來車方向進行", "B. 佈設時由起點「順行車方向」向施工點推進；撤除時則「逆順序」收回", "C. 沒有規定，動作快就好"],
-          ans: 1, explain: "順行車方向佈設可讓後方來車第一時間看到警示設施，保護作業人員安全；撤除時反向收回同樣是為了最後才移除最前端的預警防線。"
+          ans: 1, explain: "順行車方向佈設可讓後方來車第一時間看到警示設施；撤除時反向收回以最後才移除最前端預警。"
         }
       },
       {
-        id: 8, shortTitle: "控制警報與呼喚", shortSub: "🎮 緊急救援模擬面板",
+        id: 8, shortTitle: "控制警報與呼喚", shortSub: "🎮 3D緊急救援 ＋ 指揮官劇情",
         title: "控制裝置、安全警報與指認呼喚", color: "#059669", x: 330, y: 274,
         mythQ: "高空車傾斜警報響起來只是「提醒你注意一下」，稍微慢一點還是可以繼續升高？",
         mythA: "❌ 絕對不行！警報響起代表已達危險臨界點，必須「立即停止操作」，確認安全後直接將平台降回地面，嚴禁短接或繞過安全裝置！",
-        warning: "🚨 地面救援關鍵：高空發生斷電或人員暈厥時，地面監視人員必須能立刻操作底座的「緊急下降拉環／輔助動力」安全降下平台。",
         keyPoints: [
           "<strong>警報＝立即停止：</strong>傾斜警報、過載燈、引擎低油壓或故障燈亮起，立即執行「停・降・報・修・驗」。",
           "<strong>A10 標準指差呼喚：</strong>開電源 → 掛安全帶 → 桿回中立測急停 → 確認上方無礙 → 確認下方淨空 → 停妥熄火拔鑰匙。",
           "<strong>低位試運轉與急降：</strong>作業前先低高度、低速測試動作與急停；地面人員須熟記底座緊急下降裝置位置。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>示範平台／地面鑰匙切換、低位試運轉及地面緊急下降操作程序。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>每位操作與地面人員皆能正確指認急停鈕、緊急下降裝置與主要警示燈號。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>平台／地面鑰匙切換、低位試運轉及地面緊急下降操作。<br><strong>✅ 確認標準：</strong>皆能指認急停鈕、緊急下降裝置與主要警示燈號。`,
+        scenario: [
+          {
+            story: "高空車升到 12 公尺高時，突然發出刺耳的「傾斜警報」且平台紅燈閃爍，但上方只剩最後一塊玻璃沒擦完。你是現場指揮官，你下令？",
+            choices: [
+              { text: "叫上面的人動作放慢，撐一下把最後一塊擦完再降", ok: false, fb: "極度危險！傾斜警報代表車身已逼近翻覆臨界角，繼續操作隨時會整台傾倒！" },
+              { text: "立即停止上升與作業！確認下方淨空後直接將平台降回地面，重新評估地盤與車位", ok: true, fb: "正確下令！警報就是停止命令，絕不為了把工作做完而冒險！" }
+            ]
+          },
+          {
+            story: "平台降到一半時引擎突然熄火失去主動力，受訓人員受困在 6 公尺半空中。地面人員該如何處理？",
+            choices: [
+              { text: "切至地面控制並使用底座「緊急下降裝置／輔助動力」緩慢將平台安全降下，並通報檢修", ok: true, fb: "救援成功！平時熟練地面緊急下降操作，關鍵時刻就能冷靜救人！" },
+              { text: "拿 A 字梯靠在高空車伸臂旁，叫上面的人自己爬下來", ok: false, fb: "致命行為！高空攀爬離開工作台是墜落主因，務必由地面操作緊急下降裝置！" }
+            ]
+          }
+        ],
         quiz: {
           q: "高空工作車在作業中突然發生主動力故障或平台人員身體不適無法操作時，地面監視人員應如何協助？",
           options: ["A. 爬上伸臂去把人背下來", "B. 立即通報主管，並依原廠程序使用地面控制台或「緊急下降裝置／輔助動力」將平台緩慢安全降下", "C. 直接把車開去維修廠"],
@@ -597,26 +868,41 @@
         }
       },
       {
-        id: 9, shortTitle: "夾壓碰撞與感電", shortSub: "🎮 3大危險死角找碴",
+        id: 9, shortTitle: "夾壓碰撞與感電", shortSub: "🎮 3D死角找碴 ＋ 指揮官劇情",
         title: "夾壓、碰撞與感電危害預防", color: "#dc2626", x: 208, y: 276,
         mythQ: "高空工作車裝有四顆厚重的橡膠輪胎，具有絕緣效果，靠近電線或電車軌道不會感電？",
         mythA: "❌ 致命迷思！高空車與升降平台「絕非絕緣設備」！金屬平台與長柄工具接近帶電體（尤其潮濕雨天）極易感電，電車軌道 20 公尺內必須事前申請斷電！",
-        warning: "🚨 重大職災警示：2026 年 9 月台船高雄廠發生高空車抬升時頭部遭夾擠不治；國道風管與桃機升降機皆曾發生夾傷事故！",
         keyPoints: [
           "<strong>防範上方夾壓：</strong>接近天花板、鋼樑、空橋、風管時切換「低速微動」，手腳不伸出護欄，空間不足即重新移車。",
           "<strong>電車軌道 20m 管制：</strong>跨越或鄰近電車軌道 20 公尺內，提前 2～4 週申請「斷電申請單＋PSM 工作登錄表」，確認停駛公告始可作業。",
           "<strong>外牆用電安全（B32）：</strong>延長線須為屋外防水型並接「漏電斷路器」，身體潮濕嚴禁碰電源，拔插頭手握插頭本體。"
         ],
-        demoAndCheck: `<strong>👷 現場示範要領：</strong><ul><li>實地指認作業點上方、側方及迴轉半徑之夾壓點，演練接近構造物之減速與地面指揮。</li></ul><strong>✅ 操作確認標準：</strong><ul><li>人員能指出現場夾壓點、退避空間、帶電設施位置及須申請斷電協調的區域。</li></ul>`,
+        demoAndCheck: `<strong>👷 現場示範：</strong>指認上方、側方與迴轉半徑夾壓點，演練低速微動與地面指揮。<br><strong>✅ 確認標準：</strong>指出夾壓點、退避空間與須斷電協調區域。`,
+        scenario: [
+          {
+            story: "在二航電車月台旁 15 公尺處準備進行外牆玻璃清洗，現場人員說：「我們沒碰到軌道，而且輪胎是橡膠的會絕緣，直接升上去洗就好！」你怎麼處置？",
+            choices: [
+              { text: "立即喊停！橡膠輪胎絕非絕緣體，軌道 20 公尺內必須先確認已核准「電車斷電申請與 PSM 登錄」並公告停駛才能作業", ok: true, fb: "果斷攔截！電車高壓電弧與碰撞風險極高，未斷電核可絕不可進場！" },
+              { text: "提醒他們伸臂不要伸太過去就好，準時開工", ok: false, fb: "嚴重違規！高空車非絕緣設備，且鄰近電車軌道 20 公尺內未斷電申請即屬重大工安違規！" }
+            ]
+          },
+          {
+            story: "室內大廳天花板清潔時，平台上升接近上方大型風管與鋼樑，空間變得非常狹窄。操作員頭已經快頂到風管，地面指揮官應立即下達什麼指令？",
+            choices: [
+              { text: "叫他彎下腰硬升上去，差一點點就擦到了", ok: false, fb: "致命夾壓！台船高雄廠與國道三號皆發生過人員遭上方構造物與籃架夾擠重傷不治的重大職災！" },
+              { text: "立即喊停並切換低速微動下降！重新調整車輛停放位置，確保上方有足夠退避淨空才可作業", ok: true, fb: "全數通關！您已具備頂尖的桃機高風險現場指揮判斷力！" }
+            ]
+          }
+        ],
         quiz: {
           q: "關於高空工作車在鄰近帶電設施與桃園機場電車軌道周邊作業的安全觀念，何者正確？",
           options: ["A. 高空工作車裝有厚橡膠輪胎，因此具有完全絕緣效果，靠近電線沒關係", "B. 橡膠輪胎不能視為絕緣；鄰近電車軌道 20 公尺內須事前申請斷電與 PSM 登錄，確認核可停駛後方可作業", "C. 只要沒碰到電線，下雨天也可以靠近高壓設備作業"],
-          ans: 1, explain: "不可誤認橡膠輪胎可絕緣！接近帶電體須保持安全距離或優先斷電上鎖；桃機電車軌道 20m 內務必依規定完成斷電與行控中心申請。"
+          ans: 1, explain: "不可誤認橡膠輪胎可絕緣！接近帶電體須保持安全距離或優先斷電上鎖；桃機電車軌道 20m 內務必完成斷電申請。"
         }
       }
     ];
 
-    const STORAGE_KEY = 'sincere_airport_adventure_stamps_v3';
+    const STORAGE_KEY = 'sincere_airport_adventure_stamps_v4';
     let completedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
     let freeMode = urlParams.get('mode') === 'free';
     let activeTopicId = null;
@@ -624,13 +910,12 @@
     let currentQuizPassed = false;
     let isFlipped = false;
 
-    // 遊戲暫存狀態
+    // 遊戲與指揮官劇情狀態
     let gState = {};
+    let cmdState = { hp: 3, idx: 0, done: false, fb: null, fbType: '' };
     let rescueTimer = null;
 
-    function clearRescueTimer() {
-      if (rescueTimer) { clearInterval(rescueTimer); rescueTimer = null; }
-    }
+    function clearRescueTimer() { if (rescueTimer) { clearInterval(rescueTimer); rescueTimer = null; } }
 
     // ========================================================
     // 3. 語音朗讀引擎 (Web Speech API)
@@ -640,23 +925,20 @@
       const btn = document.getElementById('ttsBtn');
       if (btn) { btn.classList.remove('speaking'); btn.innerHTML = '🔊 念給我聽'; }
     }
-
     function toggleSpeech(text) {
       if (!('speechSynthesis' in window)) { alert('您的瀏覽器暫不支援語音朗讀功能。'); return; }
       const btn = document.getElementById('ttsBtn');
       if (window.speechSynthesis.speaking) { stopSpeech(); return; }
       const cleanText = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       const utter = new SpeechSynthesisUtterance(cleanText);
-      utter.lang = 'zh-TW';
-      utter.rate = 0.96;
+      utter.lang = 'zh-TW'; utter.rate = 0.96;
       utter.onstart = () => { if (btn) { btn.classList.add('speaking'); btn.innerHTML = '⏹️ 停止朗讀'; } };
-      utter.onend = stopSpeech;
-      utter.onerror = stopSpeech;
+      utter.onend = stopSpeech; utter.onerror = stopSpeech;
       window.speechSynthesis.speak(utter);
     }
 
     // ========================================================
-    // 4. 9 大專屬互動小遊戲渲染與邏輯
+    // 4. 9 大專屬 3D 立體互動小遊戲
     // ========================================================
     function initGameState(id) {
       clearRescueTimer();
@@ -664,7 +946,7 @@
       else if (id === 2) gState = { items: new Set() };
       else if (id === 3) gState = { hooked: false };
       else if (id === 4) gState = { found: new Set(), tagged: false };
-      else if (id === 5) gState = { person: 1, bucket: 0, washer: 0, everOver: false };
+      else if (id === 5) gState = { person: 1, bucket: 0, washer: 0 };
       else if (id === 6) gState = { sun: false, vest: false };
       else if (id === 7) gState = { seq: [] };
       else if (id === 8) gState = { step: 0, timeLeft: 10, finished: false, failed: false };
@@ -672,106 +954,95 @@
     }
 
     function renderMiniGame(id) {
-      if (id === 1) return renderGame1();
-      if (id === 2) return renderGame2();
-      if (id === 3) return renderGame3();
-      if (id === 4) return renderGame4();
-      if (id === 5) return renderGame5();
-      if (id === 6) return renderGame6();
-      if (id === 7) return renderGame7();
-      if (id === 8) return renderGame8();
-      if (id === 9) return renderGame9();
-      return '';
+      const fns = [null, renderGame1, renderGame2, renderGame3, renderGame4, renderGame5, renderGame6, renderGame7, renderGame8, renderGame9];
+      return fns[id] ? fns[id]() : '';
     }
 
-    /* --- 第 1 關：開工前五問通行證 --- */
+    /* 第 1 關：3D 開工通行證 */
     function renderGame1() {
       const items = [
-        { k: 'who', label: '① 確認資格與健康' },
-        { k: 'what', label: '② 確認機型與荷重' },
-        { k: 'where', label: '③ 確認地盤與障礙' },
-        { k: 'how', label: '④ 確認SOP與警戒' },
-        { k: 'emerg', label: '⑤ 確認急停與通報' },
-        { k: 'trap', label: '⚡ 趕時間跳過代理交接', trap: true }
+        { k: 'who', label: '① 資格與健康' }, { k: 'what', label: '② 機型與荷重' },
+        { k: 'where', label: '③ 地盤與障礙' }, { k: 'how', label: '④ SOP與警戒' },
+        { k: 'emerg', label: '⑤ 急停與通報' }, { k: 'trap', label: '⚡ 跳過代理交接', trap: true }
       ];
       const count = gState.picked.size;
+      const pct = Math.round((count / 5) * 100);
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 開工前五問：點亮安全通行證</span><span style="color:var(--primary);">${count} / 5</span></div>
-          <div class="game-desc">請點選所有「開工前必確認項目」，避開違規陷阱，集滿 5 項即可亮起開工綠燈！</div>
+          <div class="game-title"><span>🎮 3D 開工前五問通行證</span><span style="color:var(--primary);">${count} / 5</span></div>
+          <div class="game-desc">點亮 5 項開工必確認項目（避開違規陷阱），啟動 3D 安全閘門綠燈！</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner">
+            <svg viewBox="0 0 340 120">
+              <defs><linearGradient id="g1Bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>
+              <rect width="340" height="120" fill="url(#g1Bg)"/>
+              <polygon points="30,110 70,70 270,70 310,110" fill="#475569"/>
+              <rect x="115" y="18" width="110" height="58" rx="10" fill="${count === 5 ? '#16a34a' : '#0f172a'}" stroke="${count === 5 ? '#86efac' : '#64748b'}" stroke-width="3"/>
+              <text x="170" y="46" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">${count === 5 ? '🟢 准予開工' : '🔴 檢核未完成'}</text>
+              <text x="170" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="#cbd5e1">安全確認進度 ${pct}%</text>
+            </svg>
+          </div></div>
           <div class="game-btn-grid">
             ${items.map(it => {
               const picked = gState.picked.has(it.k);
               return `<button type="button" class="g-btn ${picked ? 'picked' : ''}" onclick="g1Click('${it.k}', ${!!it.trap}, this)">${picked ? '✅ ' : ''}${it.label}</button>`;
             }).join('')}
           </div>
-          <div id="gameFb" class="game-feedback ${count === 5 ? 'ok' : ''}">
-            ${count === 5 ? '🎉 恭喜！開工前五問全部確認完成，准予安全開工！' : ''}
-          </div>
+          <div id="gameFb" class="game-feedback ${count === 5 ? 'ok' : ''}">${count === 5 ? '🎉 開工前五問全部點亮，安全閘門已開啟！' : ''}</div>
         </div>`;
     }
     function g1Click(k, isTrap, btn) {
       const fb = document.getElementById('gameFb');
       if (isTrap) {
-        btn.classList.add('wrong-btn');
-        setTimeout(() => btn.classList.remove('wrong-btn'), 500);
-        fb.className = 'game-feedback err';
-        fb.textContent = '❌ 陷阱警告！主責指揮監督人員暫離前必須完成適任代理人交接，絕不可因趕時間跳過！';
-        return;
+        playSound('err'); btn.classList.add('wrong-btn'); setTimeout(() => btn.classList.remove('wrong-btn'), 450);
+        fb.className = 'game-feedback err'; fb.textContent = '❌ 陷阱警告！主責指揮監督人員暫離前必須完成適任代理人交接！'; return;
       }
-      gState.picked.add(k);
-      document.getElementById('gameHost').innerHTML = renderGame1();
+      playSound('ok'); gState.picked.add(k); document.getElementById('gameHost').innerHTML = renderGame1();
     }
 
-    /* --- 第 2 關：幫同仁穿裝備 (SVG) --- */
+    /* 第 2 關：3D 立體幫同仁穿裝備 */
     function renderGame2() {
-      const has = k => gState.items.has(k);
-      const done = gState.items.size === 4;
+      const has = k => gState.items.has(k), done = gState.items.size === 4;
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 幫同仁穿裝備</span><span style="color:var(--primary);">${gState.items.size} / 4 件</span></div>
-          <div class="game-desc">點選下方正確的高空作業防護具幫同仁穿戴（小心藏有陷阱裝備！）。</div>
-          <div class="game-svg-box">
-            <svg viewBox="0 0 320 200">
-              <rect width="320" height="200" fill="#f0f9ff"/>
-              <ellipse cx="160" cy="182" rx="52" ry="8" fill="#cbd5e1"/>
-              <!-- 清潔人員基礎人偶 -->
-              <circle cx="160" cy="52" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
-              <circle cx="153" cy="50" r="2" fill="#1e293b"/><circle cx="167" cy="50" r="2" fill="#1e293b"/>
-              <path d="M154,59 Q160,64 166,59" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
-              <rect x="136" y="74" width="48" height="54" rx="10" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
-              <rect x="120" y="78" width="14" height="42" rx="6" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
-              <rect x="186" y="78" width="14" height="42" rx="6" fill="#3b82f6" stroke="#1e3a8a" stroke-width="2"/>
-              <rect x="142" y="128" width="15" height="42" rx="5" fill="#334155"/>
-              <rect x="163" y="128" width="15" height="42" rx="5" fill="#334155"/>
-              <!-- 1. 反光背心 -->
+          <div class="game-title"><span>🎮 3D 裝備試穿間：幫同仁穿裝備</span><span style="color:var(--primary);">${gState.items.size} / 4 件</span></div>
+          <div class="game-desc">點選下方正確的高空防護具幫同仁穿戴（小心藏有陷阱裝備！）。</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner">
+            <svg viewBox="0 0 320 195">
+              <defs>
+                <radialGradient id="floor3d" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#94a3b8" stop-opacity="0.55"/><stop offset="100%" stop-color="#94a3b8" stop-opacity="0"/></radialGradient>
+                <linearGradient id="body3d" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2563eb"/><stop offset="50%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+              </defs>
+              <rect width="320" height="195" fill="#f0f9ff"/>
+              <polygon points="20,185 80,145 240,145 300,185" fill="#e2e8f0"/>
+              <ellipse cx="160" cy="174" rx="58" ry="12" fill="url(#floor3d)"/>
+              <circle cx="160" cy="48" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+              <circle cx="153" cy="46" r="2" fill="#1e293b"/><circle cx="167" cy="46" r="2" fill="#1e293b"/>
+              <path d="M154,55 Q160,60 166,55" fill="none" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/>
+              <rect x="136" y="70" width="48" height="54" rx="10" fill="url(#body3d)" stroke="#1e3a8a" stroke-width="2"/>
+              <rect x="120" y="74" width="14" height="42" rx="6" fill="url(#body3d)" stroke="#1e3a8a" stroke-width="2"/>
+              <rect x="186" y="74" width="14" height="42" rx="6" fill="url(#body3d)" stroke="#1e3a8a" stroke-width="2"/>
+              <rect x="142" y="124" width="15" height="42" rx="5" fill="#334155"/><rect x="163" y="124" width="15" height="42" rx="5" fill="#334155"/>
               <g style="opacity:${has('vest') ? 1 : 0}; transition:opacity 0.25s;">
-                <rect x="136" y="74" width="48" height="50" rx="8" fill="#bef264" stroke="#4d7c0f" stroke-width="2"/>
-                <rect x="136" y="92" width="48" height="6" fill="#f8fafc"/>
-                <rect x="136" y="106" width="48" height="6" fill="#f8fafc"/>
+                <rect x="136" y="70" width="48" height="50" rx="8" fill="#bef264" stroke="#4d7c0f" stroke-width="2"/>
+                <rect x="136" y="88" width="48" height="6" fill="#f8fafc"/><rect x="136" y="102" width="48" height="6" fill="#f8fafc"/>
               </g>
-              <!-- 2. 全身背負式安全帶 -->
               <g style="opacity:${has('harness') ? 1 : 0}; transition:opacity 0.25s;">
-                <line x1="145" y1="74" x2="145" y2="128" stroke="#ea580c" stroke-width="5"/>
-                <line x1="175" y1="74" x2="175" y2="128" stroke="#ea580c" stroke-width="5"/>
-                <line x1="143" y1="90" x2="177" y2="90" stroke="#c2410c" stroke-width="5"/>
-                <ellipse cx="149" cy="134" rx="10" ry="4" fill="none" stroke="#ea580c" stroke-width="4"/>
-                <ellipse cx="171" cy="134" rx="10" ry="4" fill="none" stroke="#ea580c" stroke-width="4"/>
+                <line x1="145" y1="70" x2="145" y2="124" stroke="#ea580c" stroke-width="5"/><line x1="175" y1="70" x2="175" y2="124" stroke="#ea580c" stroke-width="5"/>
+                <line x1="143" y1="86" x2="177" y2="86" stroke="#c2410c" stroke-width="5"/>
+                <ellipse cx="149" cy="130" rx="10" ry="4" fill="none" stroke="#ea580c" stroke-width="4"/><ellipse cx="171" cy="130" rx="10" ry="4" fill="none" stroke="#ea580c" stroke-width="4"/>
               </g>
-              <!-- 3. 安全帽＋頤帶 -->
               <g style="opacity:${has('helmet') ? 1 : 0}; transition:opacity 0.25s;">
-                <path d="M137,46 C137,26 183,26 183,46 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
-                <rect x="132" y="43" width="56" height="6" rx="3" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
-                <path d="M144,49 Q160,76 176,49" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <path d="M137,42 C137,22 183,22 183,42 Z" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+                <rect x="132" y="39" width="56" height="6" rx="3" fill="#eab308" stroke="#a16207" stroke-width="1.5"/>
+                <path d="M144,45 Q160,72 176,45" fill="none" stroke="#1e293b" stroke-width="2"/>
               </g>
-              <!-- 4. 防滑安全鞋 -->
               <g style="opacity:${has('shoes') ? 1 : 0}; transition:opacity 0.25s;">
-                <rect x="136" y="166" width="23" height="12" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-                <rect x="161" y="166" width="23" height="12" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                <rect x="136" y="162" width="23" height="12" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                <rect x="161" y="162" width="23" height="12" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
               </g>
-              <text x="160" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${done ? '✨ 全副武裝完成！同伴互檢 OK！' : '點擊下方裝備穿到同仁身上'}</text>
+              <text x="160" y="190" text-anchor="middle" font-size="11" font-weight="800" fill="${done ? '#15803d' : '#475569'}">${done ? '✨ 全副武裝完成！同伴互檢 OK！' : '點擊下方裝備穿到 3D 同仁身上'}</text>
             </svg>
-          </div>
+          </div></div>
           <div class="game-btn-grid">
             <button type="button" class="g-btn ${has('helmet') ? 'picked' : ''}" onclick="g2Click('helmet', false, this)">⛑️ 安全帽(扣頤帶)</button>
             <button type="button" class="g-btn ${has('harness') ? 'picked' : ''}" onclick="g2Click('harness', false, this)">🦺 全身背負式安全帶</button>
@@ -779,459 +1050,370 @@
             <button type="button" class="g-btn ${has('shoes') ? 'picked' : ''}" onclick="g2Click('shoes', false, this)">🥾 防滑安全鞋</button>
             <button type="button" class="g-btn full" onclick="g2Click('belt', true, this)">🪢 腰帶式安全帶</button>
           </div>
-          <div id="gameFb" class="game-feedback ${done ? 'ok' : ''}">
-            ${done ? '🎉 太棒了！4 項高空作業防護具全部穿戴正確（記得安全帶腿帶調至兩指幅寬）！' : ''}
-          </div>
+          <div id="gameFb" class="game-feedback ${done ? 'ok' : ''}">${done ? '🎉 太棒了！4 項高空作業防護具全部穿戴正確（腿帶調至兩指幅寬）！' : ''}</div>
         </div>`;
     }
     function g2Click(k, isTrap, btn) {
       const fb = document.getElementById('gameFb');
       if (isTrap) {
-        btn.classList.add('wrong-btn');
-        setTimeout(() => btn.classList.remove('wrong-btn'), 500);
-        fb.className = 'game-feedback err';
-        fb.textContent = '❌ 陷阱裝備！腰帶式安全帶在墜落時容易造成脊椎重傷或滑脫，法規規定必須使用「CNS 14253-1 全身背負式安全帶」！';
-        return;
+        playSound('err'); btn.classList.add('wrong-btn'); setTimeout(() => btn.classList.remove('wrong-btn'), 450);
+        fb.className = 'game-feedback err'; fb.textContent = '❌ 陷阱裝備！腰帶式安全帶在墜落時易造成脊椎重傷或滑脫，依法須用「全身背負式安全帶」！'; return;
       }
-      gState.items.add(k);
-      document.getElementById('gameHost').innerHTML = renderGame2();
+      playSound('ok'); gState.items.add(k); document.getElementById('gameHost').innerHTML = renderGame2();
     }
 
-    /* --- 第 3 關：哪裡可以掛？點擊找錨點 (SVG) --- */
+    /* 第 3 關：3D 等角工作台找錨點 */
     function renderGame3() {
       const ok = gState.hooked;
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 哪裡可以掛？點擊找錨點</span><span>${ok ? '✅ 已正確勾掛' : '🎯 請點擊圖中圓點'}</span></div>
-          <div class="game-desc">你在高空工作車工作台內準備作業，請直接點擊圖中<strong>唯一正確的安全帶掛點</strong>！</div>
-          <div class="game-svg-box" id="g3SvgBox">
-            <svg viewBox="0 0 340 200">
-              <rect width="340" height="200" fill="#f8fafc"/>
-              <!-- 外部建築牆面 -->
-              <rect x="275" y="10" width="55" height="180" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
-              <text x="302" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">外部牆面</text>
-              <!-- 工作台護欄與底板 -->
-              <rect x="45" y="150" width="190" height="16" rx="3" fill="#475569"/>
-              <rect x="45" y="65" width="190" height="85" fill="none" stroke="#f97316" stroke-width="6" rx="4"/>
-              <line x1="45" y1="108" x2="235" y2="108" stroke="#f97316" stroke-width="4"/>
+          <div class="game-title"><span>🎮 3D 工作台：哪裡可以掛？</span><span>${ok ? '✅ 已勾掛' : '🎯 點擊圓點'}</span></div>
+          <div class="game-desc">請在立體高空工作台示意圖中，點擊<strong>唯一正確的安全帶掛點</strong>！</div>
+          <div class="stage-3d-wrap" id="g3SvgBox"><div class="stage-3d-inner">
+            <svg viewBox="0 0 340 195">
+              <rect width="340" height="195" fill="#f8fafc"/>
+              <!-- 3D 外部牆面 -->
+              <polygon points="270,15 330,0 330,195 270,180" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+              <text x="300" y="34" text-anchor="middle" font-size="10.5" font-weight="800" fill="#334155">外部結構</text>
+              <!-- 3D 工作台底板 (等角) -->
+              <polygon points="40,145 210,145 238,165 68,165" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+              <!-- 後護欄與前護欄 -->
+              <rect x="40" y="65" width="170" height="80" fill="none" stroke="#ea580c" stroke-width="5"/>
+              <polygon points="68,85 238,85 238,165 68,165" fill="rgba(255,255,255,0.25)" stroke="#f97316" stroke-width="5"/>
+              <line x1="40" y1="65" x2="68" y2="85" stroke="#ea580c" stroke-width="4"/>
+              <line x1="210" y1="65" x2="238" y2="85" stroke="#ea580c" stroke-width="4"/>
               <!-- 控制箱 -->
-              <rect x="175" y="52" width="42" height="24" rx="4" fill="#1e293b"/>
-              <circle cx="188" cy="64" r="4" fill="#ef4444"/><circle cx="204" cy="64" r="4" fill="#22c55e"/>
-              <!-- 原廠專用錨點 (底部鋼環) -->
-              <rect x="122" y="138" width="36" height="12" rx="2" fill="#eab308" stroke="#854d0e" stroke-width="1.5"/>
-              <circle cx="140" cy="136" r="7" fill="none" stroke="#854d0e" stroke-width="3"/>
-              <!-- 熱點 1：護欄 (錯) -->
-              <g class="hotspot" onclick="g3Pick('rail')">
-                <circle class="hotspot-ring" cx="80" cy="65" r="14" fill="#ef4444" opacity="0.35"/>
-                <circle cx="80" cy="65" r="11" fill="#0056b3" stroke="#fff" stroke-width="2"/>
-                <text x="80" y="69" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A</text>
-                <text x="80" y="46" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">工作台護欄</text>
-              </g>
-              <!-- 熱點 2：控制箱 (錯) -->
-              <g class="hotspot" onclick="g3Pick('box')">
-                <circle class="hotspot-ring" cx="196" cy="52" r="14" fill="#ef4444" opacity="0.35"/>
-                <circle cx="196" cy="52" r="11" fill="#0056b3" stroke="#fff" stroke-width="2"/>
-                <text x="196" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">B</text>
-                <text x="196" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">控制箱</text>
-              </g>
-              <!-- 熱點 3：外部構造物 (錯) -->
-              <g class="hotspot" onclick="g3Pick('wall')">
-                <circle class="hotspot-ring" cx="278" cy="100" r="14" fill="#ef4444" opacity="0.35"/>
-                <circle cx="278" cy="100" r="11" fill="#0056b3" stroke="#fff" stroke-width="2"/>
-                <text x="278" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">C</text>
-                <text x="304" y="124" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">外部管線</text>
-              </g>
-              <!-- 熱點 4：原廠專用錨點 (對) -->
-              <g class="hotspot" onclick="g3Pick('anchor')">
-                <circle class="hotspot-ring" cx="140" cy="136" r="15" fill="${ok ? '#16a34a' : '#eab308'}" opacity="0.45"/>
-                <circle cx="140" cy="136" r="12" fill="${ok ? '#16a34a' : '#0056b3'}" stroke="#fff" stroke-width="2"/>
-                <text x="140" y="140" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${ok ? '✓' : 'D'}</text>
-                <text x="140" y="185" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">原廠指定專用錨點</text>
-              </g>
+              <rect x="180" y="62" width="42" height="24" rx="4" fill="#1e293b"/>
+              <circle cx="193" cy="74" r="3.5" fill="#ef4444"/><circle cx="209" cy="74" r="3.5" fill="#22c55e"/>
+              <!-- 原廠專用錨點 -->
+              <rect x="122" y="140" width="36" height="12" rx="2" fill="#eab308" stroke="#854d0e" stroke-width="1.5"/>
+              <circle cx="140" cy="138" r="7" fill="none" stroke="#854d0e" stroke-width="3"/>
+              <!-- 熱點 A~D -->
+              <g class="hotspot" onclick="g3Pick('rail')"><circle class="hotspot-ring" cx="95" cy="85" r="14" fill="#ef4444" opacity="0.35"/><circle cx="95" cy="85" r="11" fill="#0056b3" stroke="#fff" stroke-width="2"/><text x="95" y="89" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">A</text><text x="95" y="54" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">護欄</text></g>
+              <g class="hotspot" onclick="g3Pick('box')"><circle class="hotspot-ring" cx="201" cy="64" r="14" fill="#ef4444" opacity="0.35"/><circle cx="201" cy="64" r="11" fill="#0056b3" stroke="#fff" stroke-width="2"/><text x="201" y="68" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">B</text><text x="201" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">控制箱</text></g>
+              <g class="hotspot" onclick="g3Pick('wall')"><circle class="hotspot-ring" cx="282" cy="100" r="14" fill="#ef4444" opacity="0.35"/><circle cx="282" cy="100" r="11" fill="#0056b3" stroke="#fff" stroke-width="2"/><text x="282" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">C</text></g>
+              <g class="hotspot" onclick="g3Pick('anchor')"><circle class="hotspot-ring" cx="140" cy="138" r="15" fill="${ok ? '#16a34a' : '#eab308'}" opacity="0.45"/><circle cx="140" cy="138" r="12" fill="${ok ? '#16a34a' : '#0056b3'}" stroke="#fff" stroke-width="2"/><text x="140" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${ok ? '✓' : 'D'}</text><text x="140" y="185" text-anchor="middle" font-size="11.5" font-weight="800" fill="#854d0e">原廠指定專用錨點</text></g>
             </svg>
-          </div>
-          <div id="gameFb" class="game-feedback ${ok ? 'ok' : ''}">
-            ${ok ? '🎉 答對了！安全帶必須確實扣掛在「原廠指定專用錨點」（若是吊籠作業，則須連接獨立救命母索）！' : ''}
-          </div>
+          </div></div>
+          <div id="gameFb" class="game-feedback ${ok ? 'ok' : ''}">${ok ? '🎉 答對了！安全帶必須扣掛於「原廠指定專用錨點」（吊籠則須連接獨立救命母索）！' : ''}</div>
         </div>`;
     }
     function g3Pick(target) {
-      const box = document.getElementById('g3SvgBox');
-      const fb = document.getElementById('gameFb');
-      if (target === 'anchor') {
-        gState.hooked = true;
-        document.getElementById('gameHost').innerHTML = renderGame3();
-        return;
-      }
-      box.classList.remove('shake');
-      void box.offsetWidth;
-      box.classList.add('shake');
+      const box = document.getElementById('g3SvgBox'), fb = document.getElementById('gameFb');
+      if (target === 'anchor') { playSound('ok'); gState.hooked = true; document.getElementById('gameHost').innerHTML = renderGame3(); return; }
+      playSound('err'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
       fb.className = 'game-feedback err';
-      if (target === 'rail') fb.textContent = '❌ 警告！護欄受力可能變形斷裂，嚴禁將安全帶直接掛在護欄上！';
+      if (target === 'rail') fb.textContent = '❌ 警告！護欄受力會變形斷裂，嚴禁將安全帶掛在護欄上！';
       else if (target === 'box') fb.textContent = '❌ 警告！控制箱非承重結構，且可能誤觸操作桿造成暴衝！';
-      else fb.textContent = '❌ 警告！掛在外部構造物，當高空車移動時會直接把人扯出工作台！';
+      else fb.textContent = '❌ 警告！掛在外部構造物，機具移動時會把人直接扯出工作台！';
     }
 
-    /* --- 第 4 關：大家來找碴：抓出 3 個異常 (SVG) --- */
+    /* 第 4 關：3D 大家來找碴 (3 處異常) */
     function renderGame4() {
-      const f = k => gState.found.has(k);
-      const allFound = gState.found.size === 3;
-      const done = gState.tagged;
+      const f = k => gState.found.has(k), allFound = gState.found.size === 3, done = gState.tagged;
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 大家來找碴：抓出 3 個異常</span><span style="color:var(--red);">已找到 ${gState.found.size} / 3</span></div>
-          <div class="game-desc">這台高空車藏著 3 處故障（油壓滴油、輪胎龜裂、傾斜紅燈），請在圖上點擊抓出後掛上停用牌！</div>
-          <div class="game-svg-box">
-            <svg viewBox="0 0 340 190">
-              <rect width="340" height="190" fill="#f8fafc"/>
-              <line x1="15" y1="165" x2="325" y2="165" stroke="#94a3b8" stroke-width="3"/>
-              <!-- 高空車底座與伸臂 -->
-              <rect x="70" y="115" width="150" height="36" rx="6" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
-              <line x1="130" y1="115" x2="235" y2="48" stroke="#ea580c" stroke-width="10" stroke-linecap="round"/>
-              <rect x="225" y="25" width="60" height="32" rx="3" fill="none" stroke="#ea580c" stroke-width="4"/>
-              <!-- 輪胎左（正常）與右（龜裂異常） -->
-              <circle cx="105" cy="152" r="16" fill="#1e293b"/><circle cx="105" cy="152" r="6" fill="#94a3b8"/>
+          <div class="game-title"><span>🎮 3D 大家來找碴：抓出 3 個異常</span><span style="color:var(--red);">${gState.found.size} / 3</span></div>
+          <div class="game-desc">點擊找出高空車上的 3 處故障（油壓滴油、輪胎龜裂、傾斜紅燈），再掛上停用牌！</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner">
+            <svg viewBox="0 0 340 185">
+              <rect width="340" height="185" fill="#f8fafc"/>
+              <polygon points="10,175 50,150 290,150 330,175" fill="#cbd5e1"/>
+              <!-- 3D 陰影底座 -->
+              <polygon points="65,115 215,115 225,125 225,152 75,152 65,142" fill="#ea580c" stroke="#9a3412" stroke-width="2"/>
+              <rect x="65" y="115" width="150" height="32" rx="4" fill="#f97316" stroke="#9a3412" stroke-width="2"/>
+              <line x1="130" y1="115" x2="235" y2="45" stroke="#ea580c" stroke-width="11" stroke-linecap="round"/>
+              <rect x="225" y="22" width="60" height="32" rx="3" fill="none" stroke="#ea580c" stroke-width="4"/>
+              <circle cx="105" cy="150" r="16" fill="#1e293b"/><circle cx="105" cy="150" r="6" fill="#94a3b8"/>
               <g class="hotspot" onclick="g4Found('tire')">
-                <circle cx="185" cy="152" r="16" fill="#1e293b"/>
-                <path d="M176,144 L184,152 L178,160 M190,142 L187,154" stroke="#facc15" stroke-width="2" fill="none"/>
-                <circle cx="185" cy="152" r="22" fill="${f('tire') ? 'rgba(220,38,38,0.22)' : 'transparent'}" stroke="${f('tire') ? '#dc2626' : '#facc15'}" stroke-width="2.5" stroke-dasharray="${f('tire') ? '' : '4 3'}"/>
-                ${f('tire') ? '<text x="185" y="183" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">✓ 輪胎龜裂</text>' : ''}
+                <circle cx="185" cy="150" r="16" fill="#1e293b"/>
+                <path d="M176,142 L184,150 L178,158 M190,140 L187,152" stroke="#facc15" stroke-width="2" fill="none"/>
+                <circle cx="185" cy="150" r="22" fill="${f('tire') ? 'rgba(220,38,38,0.22)' : 'transparent'}" stroke="${f('tire') ? '#dc2626' : '#facc15'}" stroke-width="2.5" stroke-dasharray="${f('tire') ? '' : '4 3'}"/>
+                ${f('tire') ? '<text x="185" y="180" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">✓ 輪胎龜裂</text>' : ''}
               </g>
-              <!-- 異常 2：油壓管滴油 -->
               <g class="hotspot" onclick="g4Found('oil')">
-                <path d="M165,92 Q170,104 165,108 Q160,104 165,92 Z" fill="#1e293b"/>
-                <circle cx="165" cy="118" r="3" fill="#1e293b"/>
-                <circle cx="165" cy="100" r="18" fill="${f('oil') ? 'rgba(220,38,38,0.22)' : 'transparent'}" stroke="${f('oil') ? '#dc2626' : '#facc15'}" stroke-width="2.5" stroke-dasharray="${f('oil') ? '' : '4 3'}"/>
-                ${f('oil') ? '<text x="165" y="76" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">✓ 油壓漏油</text>' : ''}
+                <path d="M165,90 Q170,102 165,106 Q160,102 165,90 Z" fill="#1e293b"/><circle cx="165" cy="116" r="3" fill="#1e293b"/>
+                <circle cx="165" cy="98" r="18" fill="${f('oil') ? 'rgba(220,38,38,0.22)' : 'transparent'}" stroke="${f('oil') ? '#dc2626' : '#facc15'}" stroke-width="2.5" stroke-dasharray="${f('oil') ? '' : '4 3'}"/>
+                ${f('oil') ? '<text x="165" y="74" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">✓ 油壓漏油</text>' : ''}
               </g>
-              <!-- 異常 3：傾斜警報紅燈 -->
               <g class="hotspot" onclick="g4Found('tilt')">
-                <rect x="78" y="100" width="16" height="15" rx="3" fill="#ef4444"/>
-                <circle class="hotspot-ring" cx="86" cy="106" r="13" fill="#ef4444" opacity="0.45"/>
-                <circle cx="86" cy="106" r="18" fill="${f('tilt') ? 'rgba(220,38,38,0.22)' : 'transparent'}" stroke="${f('tilt') ? '#dc2626' : '#facc15'}" stroke-width="2.5" stroke-dasharray="${f('tilt') ? '' : '4 3'}"/>
-                ${f('tilt') ? '<text x="86" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">✓ 傾斜紅燈</text>' : ''}
+                <rect x="78" y="98" width="16" height="15" rx="3" fill="#ef4444"/>
+                <circle class="hotspot-ring" cx="86" cy="104" r="13" fill="#ef4444" opacity="0.45"/>
+                <circle cx="86" cy="104" r="18" fill="${f('tilt') ? 'rgba(220,38,38,0.22)' : 'transparent'}" stroke="${f('tilt') ? '#dc2626' : '#facc15'}" stroke-width="2.5" stroke-dasharray="${f('tilt') ? '' : '4 3'}"/>
+                ${f('tilt') ? '<text x="86" y="80" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">✓ 傾斜紅燈</text>' : ''}
               </g>
-              ${done ? `<g transform="translate(105, 55)"><rect width="130" height="44" rx="8" fill="#dc2626" stroke="#fff" stroke-width="3"/><text x="65" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">🚫 停用中・待修</text></g>` : ''}
+              ${done ? `<g transform="translate(105, 52)"><rect width="130" height="44" rx="8" fill="#dc2626" stroke="#fff" stroke-width="3"/><text x="65" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">🚫 停用中・待修</text></g>` : ''}
             </svg>
-          </div>
+          </div></div>
           <button type="button" class="g-btn full danger" ${allFound && !done ? '' : 'disabled'} onclick="g4Tag()">
-            ${done ? '✅ 已掛上停用牌並完成通報！' : (allFound ? '🚫 點擊掛上「停用牌」並通報檢修' : '請先在上方圖中找出全部 3 個異常')}
+            ${done ? '✅ 已掛上停用牌並通報！' : (allFound ? '🚫 點擊掛上「停用牌」並通報檢修' : '請先找出全部 3 個異常')}
           </button>
-          <div id="gameFb" class="game-feedback ${done ? 'ok' : ''}">
-            ${done ? '🎉 處置完美！落實「停・降・報・修・驗」，複檢正常前嚴禁恢復使用！' : ''}
-          </div>
+          <div id="gameFb" class="game-feedback ${done ? 'ok' : ''}">${done ? '🎉 落實「停・降・報・修・驗」，複檢正常前嚴禁恢復使用！' : ''}</div>
         </div>`;
     }
-    function g4Found(k) {
-      gState.found.add(k);
-      document.getElementById('gameHost').innerHTML = renderGame4();
-    }
-    function g4Tag() {
-      gState.tagged = true;
-      document.getElementById('gameHost').innerHTML = renderGame4();
-    }
+    function g4Found(k) { playSound('ok'); gState.found.add(k); document.getElementById('gameHost').innerHTML = renderGame4(); }
+    function g4Tag() { playSound('ok'); gState.tagged = true; document.getElementById('gameHost').innerHTML = renderGame4(); }
 
-    /* --- 第 5 關：載重爆表模擬器 (MPL-110DR 限重 130kg) --- */
+    /* 第 5 關：3D 載重爆表模擬器 */
     function renderGame5() {
-      const total = gState.person * 75 + gState.bucket * 25 + gState.washer * 40;
-      const limit = 130;
-      const over = total > limit;
-      if (over) gState.everOver = true;
-      const pct = Math.min(total / 160, 1);
-      const angle = -90 + pct * 180; // -90deg (0kg) to +90deg (160kg)
+      const total = gState.person * 75 + gState.bucket * 25 + gState.washer * 40, over = total > 130;
+      const angle = -90 + Math.min(total / 160, 1) * 180;
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 載重爆表模擬器 (MPL-110DR)</span><span style="color:${over ? '#dc2626' : '#16a34a'};">限重 130 kg</span></div>
-          <div class="game-desc">加減人員與設備，觀察上方指針！試著把總重控制在安全範圍（130 kg 以內）。</div>
-          <div class="game-svg-box ${over ? 'shake' : ''}">
-            <svg viewBox="0 0 320 135">
-              <rect width="320" height="135" fill="${over ? '#fef2f2' : '#f8fafc'}"/>
-              <!-- 半圓儀表板 -->
-              <path d="M70,110 A90,90 0 0,1 215,38" fill="none" stroke="#22c55e" stroke-width="18"/>
-              <path d="M215,38 A90,90 0 0,1 250,110" fill="none" stroke="#ef4444" stroke-width="18"/>
-              <!-- 指針 -->
-              <g transform="translate(160, 110) rotate(${angle})">
-                <line x1="0" y1="0" x2="0" y2="-76" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="0" cy="0" r="8" fill="#0f172a"/>
+          <div class="game-title"><span>🎮 3D 載重爆表模擬器 (MPL-110DR)</span><span style="color:${over ? '#dc2626' : '#16a34a'};">限重 130 kg</span></div>
+          <div class="game-desc">加減人員與設備，觀察 3D 指針儀表！超過 130 kg 立即鳴笛紅燈！</div>
+          <div class="stage-3d-wrap ${over ? 'shake' : ''}"><div class="stage-3d-inner">
+            <svg viewBox="0 0 320 130">
+              <rect width="320" height="130" fill="${over ? '#fef2f2' : '#f8fafc'}"/>
+              <path d="M70,106 A90,90 0 0,1 215,34" fill="none" stroke="#22c55e" stroke-width="18"/>
+              <path d="M215,34 A90,90 0 0,1 250,106" fill="none" stroke="#ef4444" stroke-width="18"/>
+              <g transform="translate(160, 106) rotate(${angle})" style="transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <line x1="0" y1="0" x2="0" y2="-74" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/><circle cx="0" cy="0" r="8" fill="#0f172a"/>
               </g>
-              <text x="160" y="92" text-anchor="middle" font-size="22" font-weight="900" fill="${over ? '#dc2626' : '#0f172a'}">${total} kg</text>
-              <text x="160" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="${over ? '#dc2626' : '#15803d'}">
-                ${over ? '🚨 嚴重超載警報！禁止升空！' : (total > 0 ? '✅ 安全載重範圍內' : '請加入作業人員與工具')}
-              </text>
+              <text x="160" y="88" text-anchor="middle" font-size="22" font-weight="900" fill="${over ? '#dc2626' : '#0f172a'}">${total} kg</text>
+              <text x="160" y="124" text-anchor="middle" font-size="12" font-weight="800" fill="${over ? '#dc2626' : '#15803d'}">${over ? '🚨 嚴重超載警報！禁止升空！' : (total > 0 ? '✅ 安全載重範圍內' : '請加入作業人員與工具')}</text>
             </svg>
-          </div>
-          <div class="load-row">
-            <div><strong>👷 作業人員</strong> <span style="color:#64748b; font-size:12px;">(75 kg/人)</span></div>
-            <div class="load-ctrl">
-              <button type="button" class="load-btn" onclick="g5Adj('person', -1)">－</button>
-              <span class="load-cnt">${gState.person}</span>
-              <button type="button" class="load-btn" onclick="g5Adj('person', 1)">＋</button>
-            </div>
-          </div>
-          <div class="load-row">
-            <div><strong>🪣 清潔水桶與藥劑</strong> <span style="color:#64748b; font-size:12px;">(25 kg/組)</span></div>
-            <div class="load-ctrl">
-              <button type="button" class="load-btn" onclick="g5Adj('bucket', -1)">－</button>
-              <span class="load-cnt">${gState.bucket}</span>
-              <button type="button" class="load-btn" onclick="g5Adj('bucket', 1)">＋</button>
-            </div>
-          </div>
-          <div class="load-row">
-            <div><strong>⚙️ 高壓清洗機</strong> <span style="color:#64748b; font-size:12px;">(40 kg/台)</span></div>
-            <div class="load-ctrl">
-              <button type="button" class="load-btn" onclick="g5Adj('washer', -1)">－</button>
-              <span class="load-cnt">${gState.washer}</span>
-              <button type="button" class="load-btn" onclick="g5Adj('washer', 1)">＋</button>
-            </div>
-          </div>
-          <div class="game-feedback ${over ? 'err' : (total > 0 ? 'ok' : 'info')}">
-            ${over ? '❌ 已超過 MPL-110DR 最大載重 130 kg！人員、工具、清潔劑都必須計入總重，請減重！' : '✅ 記住：所有裝備重量都算在平台載重內，升高前還要確認 4 支腳架鎖定與水平！'}
-          </div>
+          </div></div>
+          <div class="load-row"><div><strong>👷 作業人員</strong> <span style="color:#64748b;font-size:12px;">(75kg)</span></div><div class="load-ctrl"><button type="button" class="load-btn" onclick="g5Adj('person',-1)">－</button><span class="load-cnt">${gState.person}</span><button type="button" class="load-btn" onclick="g5Adj('person',1)">＋</button></div></div>
+          <div class="load-row"><div><strong>🪣 水桶與藥劑</strong> <span style="color:#64748b;font-size:12px;">(25kg)</span></div><div class="load-ctrl"><button type="button" class="load-btn" onclick="g5Adj('bucket',-1)">－</button><span class="load-cnt">${gState.bucket}</span><button type="button" class="load-btn" onclick="g5Adj('bucket',1)">＋</button></div></div>
+          <div class="load-row"><div><strong>⚙️ 高壓清洗機</strong> <span style="color:#64748b;font-size:12px;">(40kg)</span></div><div class="load-ctrl"><button type="button" class="load-btn" onclick="g5Adj('washer',-1)">－</button><span class="load-cnt">${gState.washer}</span><button type="button" class="load-btn" onclick="g5Adj('washer',1)">＋</button></div></div>
+          <div class="game-feedback ${over ? 'err' : 'ok'}">${over ? '❌ 已超過 130 kg 上限！人員與裝備全計入總重，請立即減重！' : '✅ 安全範圍內！記得升高前確認 4 支腳架完全伸出鎖定與水平！'}</div>
         </div>`;
     }
     function g5Adj(key, delta) {
       gState[key] = Math.max(0, Math.min(3, gState[key] + delta));
+      const total = gState.person * 75 + gState.bucket * 25 + gState.washer * 40;
+      playSound(total > 130 ? 'err' : 'ok');
       document.getElementById('gameHost').innerHTML = renderGame5();
     }
 
-    /* --- 第 6 關：熱指數自動升級儀表板 (SVG) --- */
+    /* 第 6 關：3D 熱指數自動升級儀表板 */
     function renderGame6() {
-      const baseLv = 2;
-      const upgraded = (gState.sun || gState.vest);
-      const lv = upgraded ? 3 : baseLv;
-      const angle = lv === 2 ? -28 : 28; // Lv2 yellow, Lv3 orange/red
+      const upgraded = (gState.sun || gState.vest), lv = upgraded ? 3 : 2, angle = lv === 2 ? -28 : 28;
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 熱指數自動升級儀表板</span><span style="color:${upgraded ? '#dc2626' : '#ca8a04'};">目前：第 ${lv} 級</span></div>
-          <div class="game-desc">今日氣象預報為「第二級（格外注意）」。請勾選以下現場作業條件，觀察風險變化！</div>
-          <div class="game-svg-box">
-            <svg viewBox="0 0 320 140">
-              <rect width="320" height="140" fill="${upgraded ? '#fff7ed' : '#f8fafc'}"/>
-              <path d="M55,115 A105,105 0 0,1 108,24" fill="none" stroke="#10b981" stroke-width="20"/>
-              <path d="M108,24 A105,105 0 0,1 160,10" fill="none" stroke="#eab308" stroke-width="20"/>
-              <path d="M160,10 A105,105 0 0,1 212,24" fill="none" stroke="#f97316" stroke-width="20"/>
-              <path d="M212,24 A105,105 0 0,1 265,115" fill="none" stroke="#ef4444" stroke-width="20"/>
-              <g transform="translate(160, 115) rotate(${angle})" style="transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);">
-                <line x1="0" y1="0" x2="0" y2="-84" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>
-                <circle cx="0" cy="0" r="9" fill="#0f172a"/>
+          <div class="game-title"><span>🎮 3D 熱指數自動升級儀表板</span><span style="color:${upgraded ? '#dc2626' : '#ca8a04'};">目前：第 ${lv} 級</span></div>
+          <div class="game-desc">今日氣象預報為「第二級」。勾選現場環境條件，觀察指針如何瞬間升級！</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner">
+            <svg viewBox="0 0 320 135">
+              <rect width="320" height="135" fill="${upgraded ? '#fff7ed' : '#f8fafc'}"/>
+              <path d="M55,112 A105,105 0 0,1 108,21" fill="none" stroke="#10b981" stroke-width="20"/>
+              <path d="M108,21 A105,105 0 0,1 160,7" fill="none" stroke="#eab308" stroke-width="20"/>
+              <path d="M160,7 A105,105 0 0,1 212,21" fill="none" stroke="#f97316" stroke-width="20"/>
+              <path d="M212,21 A105,105 0 0,1 265,112" fill="none" stroke="#ef4444" stroke-width="20"/>
+              <g transform="translate(160, 112) rotate(${angle})" style="transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                <line x1="0" y1="0" x2="0" y2="-82" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/><circle cx="0" cy="0" r="9" fill="#0f172a"/>
               </g>
-              <text x="160" y="96" text-anchor="middle" font-size="16" font-weight="900" fill="${upgraded ? '#ea580c' : '#a16207'}">
-                ${upgraded ? '🔥 自動升級：第三級（危險）' : '⚠️ 基準：第二級（格外注意）'}
-              </text>
-              <text x="160" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">
-                ${upgraded ? '11:00–14:00 避免戶外作業・每15分補水' : '請勾選下方現場環境條件測試'}
-              </text>
+              <text x="160" y="92" text-anchor="middle" font-size="16" font-weight="900" fill="${upgraded ? '#ea580c' : '#a16207'}">${upgraded ? '🔥 自動升級：第三級（危險）' : '⚠️ 基準：第二級（格外注意）'}</text>
+              <text x="160" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${upgraded ? '11:00–14:00 避免戶外作業・每15分補水' : '請勾選下方現場環境條件測試'}</text>
             </svg>
-          </div>
-          <label class="heat-check-item">
-            <input type="checkbox" ${gState.sun ? 'checked' : ''} onchange="g6Toggle('sun', this.checked)">
-            <span>☀️ 在停機坪／道路「陽光直射下」作業</span>
-          </label>
-          <label class="heat-check-item">
-            <input type="checkbox" ${gState.vest ? 'checked' : ''} onchange="g6Toggle('vest', this.checked)">
-            <span>🦺 穿著「反光背心／雨衣」等不透氣裝備</span>
-          </label>
-          <div class="game-feedback ${upgraded ? 'err' : 'info'}">
-            ${upgraded ? '🚨 風險自動往上調升一級！切勿只看手機數字，現場氣溫達 34℃ 以上更應停止戶外高溫作業！' : '💡 試著勾選上方任一條件，看看儀表板指針的變化。'}
-          </div>
+          </div></div>
+          <label class="heat-check-item"><input type="checkbox" ${gState.sun ? 'checked' : ''} onchange="g6Toggle('sun', this.checked)"><span>☀️ 在停機坪／道路「陽光直射下」作業</span></label>
+          <label class="heat-check-item"><input type="checkbox" ${gState.vest ? 'checked' : ''} onchange="g6Toggle('vest', this.checked)"><span>🦺 穿著「反光背心／雨衣」等不透氣裝備</span></label>
+          <div class="game-feedback ${upgraded ? 'err' : 'info'}">${upgraded ? '🚨 風險自動調升一級！現場氣溫達 34℃ 以上更應停止戶外高溫作業！' : '💡 試著勾選上方任一條件，觀察儀表板指針變化。'}</div>
         </div>`;
     }
-    function g6Toggle(k, val) {
-      gState[k] = val;
-      document.getElementById('gameHost').innerHTML = renderGame6();
-    }
+    function g6Toggle(k, val) { gState[k] = val; playSound(val ? 'err' : 'ok'); document.getElementById('gameHost').innerHTML = renderGame6(); }
 
-    /* --- 第 7 關：交維設施排排看 (順行車方向) --- */
+    /* 第 7 關：3D 交維設施排排看 */
     function renderGame7() {
-      const s = gState.seq;
-      const done = s.length === 3;
+      const s = gState.seq, done = s.length === 3;
       const slotIcon = idx => s[idx] === 'flag' ? '🚧旗手' : (s[idx] === 'truck' ? '🚚警示車' : (s[idx] === 'cone' ? '🔺交通錐' : `位置 ${idx + 1}`));
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 交維設施排排看</span><span style="color:var(--primary);">${s.length} / 3</span></div>
-          <div class="game-desc">請依「<strong>順行車方向</strong>（由來車端往施工點推進）」依序點擊擺放設施！</div>
-          <div class="game-svg-box">
-            <svg viewBox="0 0 340 130">
-              <rect width="340" height="130" fill="#334155"/>
-              <line x1="10" y1="65" x2="330" y2="65" stroke="#facc15" stroke-width="3" stroke-dasharray="12 10"/>
-              <!-- 來車方向箭頭 -->
-              <text x="42" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">🚗 來車方向 ➔</text>
-              <text x="295" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">🏗️ 施工點</text>
-              <!-- 3 個擺放槽位 -->
-              <rect x="24" y="42" width="76" height="44" rx="8" fill="${s[0] ? '#dcfce7' : '#475569'}" stroke="#fff" stroke-width="2" stroke-dasharray="${s[0] ? '' : '4 3'}"/>
-              <text x="62" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="${s[0] ? '#14532d' : '#cbd5e1'}">${slotIcon(0)}</text>
-              <rect x="126" y="42" width="76" height="44" rx="8" fill="${s[1] ? '#dcfce7' : '#475569'}" stroke="#fff" stroke-width="2" stroke-dasharray="${s[1] ? '' : '4 3'}"/>
-              <text x="164" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="${s[1] ? '#14532d' : '#cbd5e1'}">${slotIcon(1)}</text>
-              <rect x="228" y="42" width="82" height="44" rx="8" fill="${s[2] ? '#dcfce7' : '#475569'}" stroke="#fff" stroke-width="2" stroke-dasharray="${s[2] ? '' : '4 3'}"/>
-              <text x="269" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="${s[2] ? '#14532d' : '#cbd5e1'}">${slotIcon(2)}</text>
-              <text x="170" y="114" text-anchor="middle" font-size="11" fill="#e2e8f0">佈設：由起點順行車方向推進 ｜ 撤除：逆順序收回</text>
+          <div class="game-title"><span>🎮 3D 交維設施排排看</span><span style="color:var(--primary);">${s.length} / 3</span></div>
+          <div class="game-desc">依「<strong>順行車方向</strong>（由來車端往施工點推進）」依序點擊擺放設施！</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner">
+            <svg viewBox="0 0 340 125">
+              <rect width="340" height="125" fill="#334155"/>
+              <line x1="10" y1="62" x2="330" y2="62" stroke="#facc15" stroke-width="3" stroke-dasharray="12 10"/>
+              <text x="48" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#f8fafc">🚗 來車方向 ➔</text>
+              <text x="295" y="22" text-anchor="middle" font-size="11" font-weight="800" fill="#fde047">🏗️ 施工點</text>
+              <rect x="24" y="40" width="76" height="44" rx="8" fill="${s[0] ? '#dcfce7' : '#475569'}" stroke="#fff" stroke-width="2" stroke-dasharray="${s[0] ? '' : '4 3'}"/><text x="62" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="${s[0] ? '#14532d' : '#cbd5e1'}">${slotIcon(0)}</text>
+              <rect x="126" y="40" width="76" height="44" rx="8" fill="${s[1] ? '#dcfce7' : '#475569'}" stroke="#fff" stroke-width="2" stroke-dasharray="${s[1] ? '' : '4 3'}"/><text x="164" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="${s[1] ? '#14532d' : '#cbd5e1'}">${slotIcon(1)}</text>
+              <rect x="228" y="40" width="82" height="44" rx="8" fill="${s[2] ? '#dcfce7' : '#475569'}" stroke="#fff" stroke-width="2" stroke-dasharray="${s[2] ? '' : '4 3'}"/><text x="269" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="${s[2] ? '#14532d' : '#cbd5e1'}">${slotIcon(2)}</text>
+              <text x="170" y="110" text-anchor="middle" font-size="11" fill="#e2e8f0">佈設：順行車方向推進 ｜ 撤除：逆順序收回</text>
             </svg>
-          </div>
+          </div></div>
           <div class="game-btn-grid">
             <button type="button" class="g-btn ${s.includes('flag') ? 'picked' : ''}" onclick="g7Click('flag', this)">🚧 電動旗手</button>
             <button type="button" class="g-btn ${s.includes('truck') ? 'picked' : ''}" onclick="g7Click('truck', this)">🚚 工程警示車</button>
             <button type="button" class="g-btn full ${s.includes('cone') ? 'picked' : ''}" onclick="g7Click('cone', this)">🔺 交通錐 (每 10m 一個)</button>
           </div>
-          <div id="gameFb" class="game-feedback ${done ? 'ok' : ''}">
-            ${done ? '🎉 排列完全正確！先設前置電動旗手 → 工程警示車(後方30–100m) → 工作區交通錐，撤除時再反向收回！' : ''}
-          </div>
+          <div id="gameFb" class="game-feedback ${done ? 'ok' : ''}">${done ? '🎉 排列完全正確！先設前置電動旗手 → 警示車(30–100m) → 交通錐！' : ''}</div>
         </div>`;
     }
     function g7Click(item, btn) {
       if (gState.seq.includes(item)) return;
-      const expected = ['flag', 'truck', 'cone'][gState.seq.length];
-      const fb = document.getElementById('gameFb');
+      const expected = ['flag', 'truck', 'cone'][gState.seq.length], fb = document.getElementById('gameFb');
       if (item !== expected) {
-        btn.classList.add('wrong-btn');
-        setTimeout(() => btn.classList.remove('wrong-btn'), 500);
-        fb.className = 'game-feedback err';
-        fb.textContent = '❌ 順序錯誤！若未先從最前端設置預警（電動旗手 → 工程警示車），後方來車將無法提前減速，容易撞入工作區！';
-        return;
+        playSound('err'); btn.classList.add('wrong-btn'); setTimeout(() => btn.classList.remove('wrong-btn'), 450);
+        fb.className = 'game-feedback err'; fb.textContent = '❌ 順序錯誤！未先從前端設置預警，後方來車將無法提前減速！'; return;
       }
-      gState.seq.push(item);
-      document.getElementById('gameHost').innerHTML = renderGame7();
+      playSound('ok'); gState.seq.push(item); document.getElementById('gameHost').innerHTML = renderGame7();
     }
 
-    /* --- 第 8 關：緊急救援模擬面板 (10 秒倒數) --- */
+    /* 第 8 關：3D 緊急救援模擬面板 (10秒倒數) */
     function renderGame8() {
-      const st = gState.step;
-      const done = gState.finished;
-      const fail = gState.failed;
+      const st = gState.step, done = gState.finished, fail = gState.failed;
       return `
         <div class="game-wrap">
-          <div class="game-title">
-            <span>🎮 緊急救援模擬面板</span>
-            <span class="timer-pill ${done ? 'safe' : ''}" id="g8Timer">${done ? '✅ 救援成功' : (fail ? '⏰ 時間到' : `⏱️ 剩餘 ${gState.timeLeft} 秒`)}</span>
-          </div>
-          <div class="game-desc">🚨 <strong>高空斷電、人員受困！</strong>請在 10 秒內依序操作底座控制盤完成救援：</div>
-          <div class="game-svg-box" style="padding:12px; background:#1e293b; color:#fff;">
-            <div style="font-size:12px; color:#94a3b8; margin-bottom:8px; text-align:center;">底座地面控制盤（請依正確順序點擊 1 → 2 → 3）</div>
+          <div class="game-title"><span>🎮 3D 緊急救援模擬面板</span><span class="timer-pill ${done ? 'safe' : ''}" id="g8Timer">${done ? '✅ 救援成功' : (fail ? '⏰ 時間到' : `⏱️ 剩餘 ${gState.timeLeft} 秒`)}</span></div>
+          <div class="game-desc">🚨 <strong>高空斷電、人員受困！</strong>10 秒內依序操作底座控制盤完成救援：</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner" style="padding:12px; background:linear-gradient(145deg,#1e293b,#0f172a); color:#fff;">
+            <div style="font-size:11.5px; color:#94a3b8; margin-bottom:8px; text-align:center;">底座地面控制盤（依序點擊 1 → 2 → 3）</div>
             <div class="game-btn-grid">
               <button type="button" class="g-btn ${st >= 1 ? 'picked' : ''}" onclick="g8Act(1, this)">🔑 鑰匙切至「地面控制」</button>
-              <button type="button" class="g-btn ${st >= 2 ? 'picked' : ''}" onclick="g8Act(2, this)">📢 通報主管＋確認下方淨空</button>
+              <button type="button" class="g-btn ${st >= 2 ? 'picked' : ''}" onclick="g8Act(2, this)">📢 通報＋確認下方淨空</button>
               <button type="button" class="g-btn ${st >= 3 ? 'picked' : ''}" onclick="g8Act(3, this)">⬇️ 拉動「緊急下降拉環」</button>
               <button type="button" class="g-btn" style="background:#fee2e2; color:#991b1b; border-color:#f87171;" onclick="g8Act(99, this)">🔴 拍下緊急停止鈕</button>
             </div>
-          </div>
+          </div></div>
           ${fail ? `<button type="button" class="g-btn full" onclick="g8Restart()">🔄 重新挑戰 10 秒救援</button>` : ''}
-          <div id="gameFb" class="game-feedback ${done ? 'ok' : (fail ? 'err' : '')}">
-            ${done ? '🎉 救援成功！您已熟練地面緊急下降程序，安全將受困夥伴降回地面！' : (fail ? '⏰ 時間到！現場救援分秒必爭，請點上方按鈕再練習一次。' : '')}
-          </div>
+          <div id="gameFb" class="game-feedback ${done ? 'ok' : (fail ? 'err' : '')}">${done ? '🎉 救援成功！安全將受困夥伴降回地面！' : (fail ? '⏰ 時間到！請點上方按鈕再練習一次。' : '')}</div>
         </div>`;
     }
     function startG8Timer() {
       clearRescueTimer();
       rescueTimer = setInterval(() => {
-        if (gState.finished || gState.failed || currentStep !== 2 || activeTopicId !== 8) {
-          clearRescueTimer(); return;
-        }
+        if (gState.finished || gState.failed || currentStep !== 2 || activeTopicId !== 8) { clearRescueTimer(); return; }
         gState.timeLeft--;
         const el = document.getElementById('g8Timer');
         if (el) el.textContent = `⏱️ 剩餘 ${gState.timeLeft} 秒`;
-        if (gState.timeLeft <= 0) {
-          gState.failed = true;
-          clearRescueTimer();
-          document.getElementById('gameHost').innerHTML = renderGame8();
-        }
+        if (gState.timeLeft <= 0) { gState.failed = true; clearRescueTimer(); playSound('err'); document.getElementById('gameHost').innerHTML = renderGame8(); }
       }, 1000);
     }
-    function g8Restart() {
-      initGameState(8);
-      document.getElementById('gameHost').innerHTML = renderGame8();
-      startG8Timer();
-    }
+    function g8Restart() { initGameState(8); document.getElementById('gameHost').innerHTML = renderGame8(); startG8Timer(); }
     function g8Act(stepNum, btn) {
       if (gState.finished || gState.failed) return;
       const fb = document.getElementById('gameFb');
       if (stepNum === 99) {
-        btn.classList.add('wrong-btn');
-        setTimeout(() => btn.classList.remove('wrong-btn'), 500);
-        fb.className = 'game-feedback err';
-        fb.textContent = '⚠️ 急停鈕用於暴衝或夾壓瞬間！救援下降時須確認急停鈕處於拉起狀態，先切地面控制再操作緊急下降！';
-        return;
+        playSound('err'); btn.classList.add('wrong-btn'); setTimeout(() => btn.classList.remove('wrong-btn'), 450);
+        fb.className = 'game-feedback err'; fb.textContent = '⚠️ 救援下降時須確認急停鈕處於拉起狀態，請先切地面控制再拉緊急下降！'; return;
       }
       if (stepNum !== gState.step + 1) {
-        btn.classList.add('wrong-btn');
-        setTimeout(() => btn.classList.remove('wrong-btn'), 500);
-        fb.className = 'game-feedback err';
-        fb.textContent = '❌ 步驟順序不對！請依序：1.鑰匙切至地面控制 → 2.通報並確認下方淨空 → 3.拉動緊急下降拉環。';
-        return;
+        playSound('err'); btn.classList.add('wrong-btn'); setTimeout(() => btn.classList.remove('wrong-btn'), 450);
+        fb.className = 'game-feedback err'; fb.textContent = '❌ 順序不對！請依序：1.切地面控制 → 2.通報並確認淨空 → 3.拉緊急下降拉環。'; return;
       }
-      gState.step = stepNum;
-      if (gState.step === 3) {
-        gState.finished = true;
-        clearRescueTimer();
-      }
+      playSound('ok'); gState.step = stepNum;
+      if (gState.step === 3) { gState.finished = true; clearRescueTimer(); }
       document.getElementById('gameHost').innerHTML = renderGame8();
     }
 
-    /* --- 第 9 關：3 大危險死角找碴 (SVG) --- */
+    /* 第 9 關：3D 危險死角找碴 */
     function renderGame9() {
-      const f = k => gState.found.has(k);
-      const done = gState.found.size === 3;
+      const f = k => gState.found.has(k), done = gState.found.size === 3;
       return `
         <div class="game-wrap">
-          <div class="game-title"><span>🎮 危險熱區找碴：避開 3 大死角</span><span style="color:var(--red);">已辨識 ${gState.found.size} / 3</span></div>
-          <div class="game-desc">請點擊圖中 3 處致命危害（上方夾壓點、電車軌道 20m、潮濕電源線）！</div>
-          <div class="game-svg-box">
-            <svg viewBox="0 0 340 190">
-              <rect width="340" height="190" fill="#f8fafc"/>
-              <!-- 上方鋼樑/風管 -->
-              <rect x="20" y="10" width="200" height="22" fill="#475569"/>
-              <text x="120" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">上方鋼樑 / 風管</text>
-              <!-- 高空車 -->
-              <rect x="85" y="50" width="60" height="30" fill="none" stroke="#f97316" stroke-width="4"/>
-              <line x1="115" y1="80" x2="90" y2="150" stroke="#ea580c" stroke-width="7"/>
-              <rect x="55" y="145" width="70" height="22" rx="4" fill="#f97316"/>
-              <!-- 電車軌道 -->
-              <rect x="245" y="45" width="80" height="70" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-              <text x="285" y="75" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">🚆 電車軌道</text>
-              <text x="285" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">20公尺內</text>
-              <!-- 潮濕積水與延長線 -->
-              <ellipse cx="220" cy="166" rx="48" ry="12" fill="#bae6fd"/>
-              <path d="M175,165 Q205,155 245,168" fill="none" stroke="#1e293b" stroke-width="3"/>
-              <!-- 熱點 1：夾壓點 -->
-              <g class="hotspot" onclick="g9Found('crush')">
-                <circle class="hotspot-ring" cx="115" cy="40" r="14" fill="#ef4444" opacity="0.4"/>
-                <circle cx="115" cy="40" r="11" fill="${f('crush') ? '#16a34a' : '#dc2626'}" stroke="#fff" stroke-width="2"/>
-                <text x="115" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${f('crush') ? '✓' : '1'}</text>
-              </g>
-              <!-- 熱點 2：電車軌道 20m -->
-              <g class="hotspot" onclick="g9Found('rail')">
-                <circle class="hotspot-ring" cx="248" cy="80" r="14" fill="#ef4444" opacity="0.4"/>
-                <circle cx="248" cy="80" r="11" fill="${f('rail') ? '#16a34a' : '#dc2626'}" stroke="#fff" stroke-width="2"/>
-                <text x="248" y="84" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${f('rail') ? '✓' : '2'}</text>
-              </g>
-              <!-- 熱點 3：潮濕電線 -->
-              <g class="hotspot" onclick="g9Found('elec')">
-                <circle class="hotspot-ring" cx="215" cy="162" r="14" fill="#ef4444" opacity="0.4"/>
-                <circle cx="215" cy="162" r="11" fill="${f('elec') ? '#16a34a' : '#dc2626'}" stroke="#fff" stroke-width="2"/>
-                <text x="215" y="166" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${f('elec') ? '✓' : '3'}</text>
-              </g>
+          <div class="game-title"><span>🎮 3D 危險熱區找碴：3 大死角</span><span style="color:var(--red);">${gState.found.size} / 3</span></div>
+          <div class="game-desc">點擊圖中 3 處致命危害（上方夾壓點、電車軌道 20m、潮濕電源線）！</div>
+          <div class="stage-3d-wrap"><div class="stage-3d-inner">
+            <svg viewBox="0 0 340 185">
+              <rect width="340" height="185" fill="#f8fafc"/>
+              <rect x="20" y="10" width="200" height="22" fill="#475569"/><text x="120" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">上方鋼樑 / 風管</text>
+              <rect x="85" y="48" width="60" height="30" fill="none" stroke="#f97316" stroke-width="4"/><line x1="115" y1="78" x2="90" y2="148" stroke="#ea580c" stroke-width="7"/><rect x="55" y="143" width="70" height="22" rx="4" fill="#f97316"/>
+              <rect x="245" y="42" width="80" height="70" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><text x="285" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">🚆 電車軌道</text><text x="285" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">20公尺內</text>
+              <ellipse cx="220" cy="162" rx="48" ry="12" fill="#bae6fd"/><path d="M175,161 Q205,151 245,164" fill="none" stroke="#1e293b" stroke-width="3"/>
+              <g class="hotspot" onclick="g9Found('crush')"><circle class="hotspot-ring" cx="115" cy="38" r="14" fill="#ef4444" opacity="0.4"/><circle cx="115" cy="38" r="11" fill="${f('crush') ? '#16a34a' : '#dc2626'}" stroke="#fff" stroke-width="2"/><text x="115" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${f('crush') ? '✓' : '1'}</text></g>
+              <g class="hotspot" onclick="g9Found('rail')"><circle class="hotspot-ring" cx="248" cy="78" r="14" fill="#ef4444" opacity="0.4"/><circle cx="248" cy="78" r="11" fill="${f('rail') ? '#16a34a' : '#dc2626'}" stroke="#fff" stroke-width="2"/><text x="248" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${f('rail') ? '✓' : '2'}</text></g>
+              <g class="hotspot" onclick="g9Found('elec')"><circle class="hotspot-ring" cx="215" cy="158" r="14" fill="#ef4444" opacity="0.4"/><circle cx="215" cy="158" r="11" fill="${f('elec') ? '#16a34a' : '#dc2626'}" stroke="#fff" stroke-width="2"/><text x="215" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${f('elec') ? '✓' : '3'}</text></g>
             </svg>
-          </div>
-          <div id="gameFb" class="game-feedback ${done ? 'ok' : (gState.found.size > 0 ? 'info' : '')}">
-            ${done ? '🎉 3 大致命死角全數辨識完成！記住：低速微動防夾壓、軌道 20m 申請斷電、延長線接漏電斷路器！' : (gState.found.size > 0 ? `已辨識 ${gState.found.size} 處，請繼續點擊其餘閃爍紅點！` : '')}
-          </div>
+          </div></div>
+          <div id="gameFb" class="game-feedback ${done ? 'ok' : (gState.found.size > 0 ? 'info' : '')}">${done ? '🎉 3 大死角全數辨識完成！低速微動防夾壓、軌道 20m 斷電、延長線接漏電斷路器！' : (gState.found.size > 0 ? `已辨識 ${gState.found.size} 處，請繼續點擊其餘紅點！` : '')}</div>
         </div>`;
     }
-    function g9Found(k) {
-      gState.found.add(k);
-      document.getElementById('gameHost').innerHTML = renderGame9();
+    function g9Found(k) { playSound('ok'); gState.found.add(k); document.getElementById('gameHost').innerHTML = renderGame9(); }
+
+    // ========================================================
+    // 5. Step 3：現場突發劇情（「我是現場指揮官」＋ 安全血條 ❤️❤️❤️）
+    // ========================================================
+    function initCmdState() {
+      cmdState = { hp: 3, idx: 0, done: false, fb: '', fbType: '' };
+    }
+
+    function renderCommanderStep(t) {
+      const hearts = '❤️'.repeat(cmdState.hp) + '🖤'.repeat(3 - cmdState.hp);
+      if (cmdState.hp <= 0) {
+        return `
+          <div class="cmd-header"><div class="cmd-title">🚨 我是現場指揮官</div><div class="hp-bar">${hearts}</div></div>
+          <div class="cmd-body" style="text-align:center;">
+            <div style="font-size:36px; margin-bottom:6px;">💥</div>
+            <div style="font-size:16px; font-weight:800; color:#dc2626; margin-bottom:6px;">安全防線已失守！</div>
+            <div style="font-size:13.5px; color:#475569; margin-bottom:14px;">現場容不得僥倖，請重新檢視正確處置並再次挑戰！</div>
+            <button type="button" class="g-btn full" onclick="initCmdState(); renderStep();">🔄 重新挑戰指揮官劇情</button>
+          </div>`;
+      }
+
+      if (cmdState.done) {
+        return `
+          <div class="cmd-header" style="background:linear-gradient(135deg,#166534,#15803d);"><div class="cmd-title">🏆 指揮官任務達成</div><div class="hp-bar">${hearts}</div></div>
+          <div class="cmd-body" style="text-align:center;">
+            <div style="font-size:36px; margin-bottom:6px;">🫡</div>
+            <div style="font-size:16px; font-weight:800; color:#15803d; margin-bottom:6px;">成功化解現場突發危機！</div>
+            <div class="cmd-fb ok" style="text-align:left; margin-bottom:12px;">${cmdState.fb}</div>
+            <button type="button" class="g-btn full" onclick="goStep(4)">前往 Step 4：隨堂測驗領取印章 →</button>
+          </div>`;
+      }
+
+      const sc = t.scenario[cmdState.idx];
+      const speechText = `現場突發劇情第${cmdState.idx + 1}階段：${sc.story}`;
+      return `
+        <div class="tts-bar">
+          <span class="step-badge">STEP 3 / 4・我是現場指揮官</span>
+          <button type="button" class="btn-tts" id="ttsBtn" onclick='toggleSpeech(${JSON.stringify(speechText)})'>🔊 朗讀劇情</button>
+        </div>
+        <div class="cmd-header">
+          <div class="cmd-title">🚨 突發狀況 (${cmdState.idx + 1}/${t.scenario.length})</div>
+          <div class="hp-bar" title="安全血條">${hearts}</div>
+        </div>
+        <div class="cmd-body">
+          <div class="cmd-phase">現場指揮官決策</div>
+          <div class="cmd-story">${sc.story}</div>
+          <div class="cmd-choices">
+            ${sc.choices.map((c, i) => `<button type="button" class="cmd-btn" onclick="pickCmdChoice(${i}, this)">${c.text}</button>`).join('')}
+          </div>
+          ${cmdState.fb ? `<div class="cmd-fb ${cmdState.fbType}">${cmdState.fb}</div>` : ''}
+        </div>`;
+    }
+
+    function pickCmdChoice(choiceIdx, btn) {
+      const t = TOPICS.find(item => item.id === activeTopicId);
+      const sc = t.scenario[cmdState.idx];
+      const chosen = sc.choices[choiceIdx];
+
+      if (chosen.ok) {
+        playSound('ok');
+        btn.classList.add('ok');
+        cmdState.fb = '✅ ' + chosen.fb;
+        cmdState.fbType = 'ok';
+        if (cmdState.idx + 1 < t.scenario.length) {
+          setTimeout(() => {
+            cmdState.idx++;
+            cmdState.fb = '';
+            renderStep();
+          }, 950);
+        } else {
+          cmdState.done = true;
+          renderStep();
+        }
+      } else {
+        playSound('err');
+        cmdState.hp = Math.max(0, cmdState.hp - 1);
+        cmdState.fb = '❌ 扣一顆心！' + chosen.fb;
+        cmdState.fbType = 'err';
+        renderStep();
+      }
     }
 
     // ========================================================
-    // 5. 關卡狀態與地圖渲染
+    // 6. 關卡狀態、地圖與 4 步驟 Modal 流程
     // ========================================================
     function isStageUnlocked(id) { return freeMode || id === 1 || completedIds.has(id) || completedIds.has(id - 1); }
-    function getCurrentNextStageId() {
-      for (let i = 1; i <= TOPICS.length; i++) { if (!completedIds.has(i)) return i; }
-      return null;
-    }
+    function getCurrentNextStageId() { for (let i = 1; i <= TOPICS.length; i++) { if (!completedIds.has(i)) return i; } return null; }
     function toggleFreeMode() { freeMode = !freeMode; updateFreeModeBtn(); renderAll(); }
     function updateFreeModeBtn() {
       const btn = document.getElementById('freeModeBtn');
-      btn.textContent = freeMode ? '🔓 自由閱覽' : '🔒 闖關模式';
+      btn.textContent = freeMode ? '🔓 自由' : '🔒 闖關';
       btn.classList.toggle('free-on', freeMode);
     }
     function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedIds])); }
@@ -1276,24 +1458,19 @@
 
     function handleStageClick(id) {
       if (!isStageUnlocked(id)) {
-        alert(`🔒 請先完成「第 ${id - 1} 關」並答對隨堂測驗取得印章，即可解鎖本關！\n（若為幹部現場教學，可點右上角切換「🔓 自由閱覽」）`);
+        playSound('err');
+        alert(`🔒 請先完成「第 ${id - 1} 關」並取得印章，即可解鎖本關！\n（幹部帶訓可點右上角切換「🔓 自由」）`);
         return;
       }
       openTopic(id);
     }
 
-    // ========================================================
-    // 6. 4 步驟互動 Modal 流程
-    // ========================================================
     function openTopic(id) {
       const t = TOPICS.find(item => item.id === id);
       if (!t) return;
-      activeTopicId = id;
-      currentStep = 1;
-      isFlipped = false;
+      activeTopicId = id; currentStep = 1; isFlipped = false;
       currentQuizPassed = completedIds.has(id);
-      initGameState(id);
-
+      initGameState(id); initCmdState();
       document.getElementById('modalHeader').style.background = t.color;
       document.getElementById('modalTitle').textContent = `第 ${t.id} 關｜${t.shortTitle}`;
       document.getElementById('detailModal').classList.add('active');
@@ -1301,17 +1478,15 @@
     }
 
     function goStep(stepNum) {
-      stopSpeech();
-      clearRescueTimer();
+      stopSpeech(); clearRescueTimer();
       currentStep = stepNum;
-      if (stepNum === 2 && activeTopicId === 8 && !gState.finished && !gState.failed) {
-        initGameState(8);
-      }
+      if (stepNum === 2 && activeTopicId === 8 && !gState.finished && !gState.failed) initGameState(8);
       renderStep();
       if (stepNum === 2 && activeTopicId === 8) startG8Timer();
     }
 
     function flipMythCard() {
+      playSound('flip');
       isFlipped = !isFlipped;
       const card = document.getElementById('mythFlipCard');
       if (card) card.classList.toggle('is-flipped', isFlipped);
@@ -1326,10 +1501,10 @@
       const footer = document.getElementById('modalFooter');
 
       if (currentStep === 1) {
-        const speechText = `第${t.id}關，${t.shortTitle}。先來破解常見迷思：${t.mythQ}。正確解答：${t.mythA}。${t.warning}`;
+        const speechText = `第${t.id}關，${t.shortTitle}。先看迷思：${t.mythQ}。真相：${t.mythA}。三大口訣：` + t.keyPoints.join('。');
         body.innerHTML = `
           <div class="tts-bar">
-            <span class="step-badge">STEP 1 / 4・迷思翻翻卡</span>
+            <span class="step-badge">STEP 1 / 4・迷思翻牌 ＋ 口訣</span>
             <button type="button" class="btn-tts" id="ttsBtn" onclick='toggleSpeech(${JSON.stringify(speechText)})'>🔊 念給我聽</button>
           </div>
           <div class="flip-scene">
@@ -1337,50 +1512,38 @@
               <div class="flip-face flip-front">
                 <span class="myth-tag">🤔 現場迷思大考驗</span>
                 <div class="myth-q">「${t.mythQ}」</div>
-                <span class="flip-hint">👆 點擊卡片翻面看真相</span>
+                <span class="flip-hint">👆 點擊卡片 3D 翻面看真相</span>
               </div>
               <div class="flip-face flip-back">
                 <span class="myth-tag">💡 真相大公開</span>
                 <div class="myth-a">${t.mythA}</div>
-                <span class="flip-hint" style="color:#991b1b;">👆 再點一次可翻回題目</span>
+                <span class="flip-hint" style="color:#991b1b;">👆 再點一次翻回</span>
               </div>
             </div>
           </div>
-          <div class="case-callout">${t.warning}</div>`;
+          <div class="key-cards">${t.keyPoints.map(pt => `<div class="key-card" style="border-left-color:${t.color};">${pt}</div>`).join('')}</div>
+          <details class="sop-accordion"><summary>👷 展開「現場示範與操作確認」明細</summary><div class="sop-detail-body">${t.demoAndCheck}</div></details>`;
         footer.innerHTML = `
           <button type="button" class="btn-nav" onclick="closeDetailModal()">關閉</button>
-          <button type="button" class="btn-nav primary" onclick="goStep(2)">下一步：🎮 互動小遊戲 →</button>`;
+          <button type="button" class="btn-nav primary" onclick="goStep(2)">下一步：🎮 3D 互動實作 →</button>`;
       } else if (currentStep === 2) {
         body.innerHTML = `
           <div class="tts-bar">
-            <span class="step-badge">STEP 2 / 4・互動實作小遊戲</span>
+            <span class="step-badge">STEP 2 / 4・3D 互動實作</span>
             <button type="button" class="btn-tts" onclick="initGameState(${t.id}); document.getElementById('gameHost').innerHTML=renderMiniGame(${t.id}); if(${t.id}===8) startG8Timer();">🔄 重玩本關</button>
           </div>
           <div id="gameHost">${renderMiniGame(t.id)}</div>`;
         footer.innerHTML = `
           <button type="button" class="btn-nav" onclick="goStep(1)">← 上一步</button>
-          <button type="button" class="btn-nav primary" onclick="goStep(3)">下一步：核心口訣 →</button>`;
+          <button type="button" class="btn-nav primary" onclick="goStep(3)">下一步：🚨 突發劇情 →</button>`;
       } else if (currentStep === 3) {
-        const speechText = `第${t.id}關，${t.shortTitle}三大核心口訣。` + t.keyPoints.join('。');
-        body.innerHTML = `
-          <div class="tts-bar">
-            <span class="step-badge">STEP 3 / 4・3 句核心口訣</span>
-            <button type="button" class="btn-tts" id="ttsBtn" onclick='toggleSpeech(${JSON.stringify(speechText)})'>🔊 念給我聽</button>
-          </div>
-          <div class="key-cards">
-            ${t.keyPoints.map(pt => `<div class="key-card" style="border-left-color:${t.color};">${pt}</div>`).join('')}
-          </div>
-          <details class="sop-accordion">
-            <summary>👷 展開完整「現場示範與操作確認」明細（幹部帶訓用）</summary>
-            <div class="sop-detail-body">${t.demoAndCheck}</div>
-          </details>`;
+        body.innerHTML = renderCommanderStep(t);
         footer.innerHTML = `
           <button type="button" class="btn-nav" onclick="goStep(2)">← 上一步</button>
-          <button type="button" class="btn-nav primary" onclick="goStep(4)">下一步：闖關測驗 →</button>`;
+          <button type="button" class="btn-nav primary" onclick="goStep(4)">下一步：🎯 測驗蓋章 →</button>`;
       } else {
         const speechText = `第${t.id}關隨堂測驗：${t.quiz.q}。選項：` + t.quiz.options.join('。');
-        const isDone = completedIds.has(activeTopicId);
-        const canClaim = isDone || currentQuizPassed || freeMode;
+        const isDone = completedIds.has(activeTopicId), canClaim = isDone || currentQuizPassed || freeMode;
         body.innerHTML = `
           <div class="tts-bar">
             <span class="step-badge">STEP 4 / 4・隨堂測驗蓋章</span>
@@ -1388,15 +1551,13 @@
           </div>
           <div class="quiz-box">
             <div class="quiz-q">${t.quiz.q}</div>
-            <div class="quiz-opts" id="quizOpts">
-              ${t.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuiz(${idx}, ${t.quiz.ans})">${opt}</button>`).join('')}
-            </div>
+            <div class="quiz-opts" id="quizOpts">${t.quiz.options.map((opt, idx) => `<button type="button" class="quiz-opt" onclick="checkQuiz(${idx}, ${t.quiz.ans})">${opt}</button>`).join('')}</div>
             <div class="quiz-feedback" id="quizFeedback"></div>
           </div>`;
         footer.innerHTML = `
           <button type="button" class="btn-nav" onclick="goStep(3)">← 上一步</button>
           <button type="button" class="btn-nav stamp" id="stampBtn" ${canClaim ? '' : 'disabled'} onclick="claimStageStamp()">
-            ${isDone ? '🏅 本關已蓋章（關閉）' : (canClaim ? '🏅 領取安全印章並解鎖下一關' : '🎯 請先答對題目領取印章')}
+            ${isDone ? '🏅 本關已蓋章（關閉）' : (canClaim ? '🏅 蓋章領取安全印章！' : '🎯 請先答對題目領取印章')}
           </button>`;
       }
       body.scrollTop = 0;
@@ -1412,47 +1573,50 @@
       const fb = document.getElementById('quizFeedback');
       fb.style.display = 'block';
       if (selectedIdx === correctIdx) {
-        currentQuizPassed = true;
+        playSound('ok'); currentQuizPassed = true;
         fb.style.background = '#dcfce7'; fb.style.color = '#14532d';
         fb.innerHTML = `<strong>✅ 答對了！</strong>${t.quiz.explain}`;
       } else {
+        playSound('err');
         fb.style.background = '#fee2e2'; fb.style.color = '#7f1d1d';
         fb.innerHTML = `<strong>❌ 再試一次喔！</strong>${t.quiz.explain}`;
       }
       const btn = document.getElementById('stampBtn');
       if (btn && (currentQuizPassed || freeMode)) {
         btn.disabled = false;
-        btn.textContent = completedIds.has(activeTopicId) ? '🏅 本關已蓋章（關閉）' : '🏅 領取安全印章並解鎖下一關';
+        btn.textContent = completedIds.has(activeTopicId) ? '🏅 本關已蓋章（關閉）' : '🏅 蓋章領取安全印章！';
       }
     }
 
-    function showStampToast(stageId) {
-      const toast = document.getElementById('stampToast');
-      document.getElementById('stampToastTitle').textContent = `🏅 獲得第 ${stageId} 關安全印章！`;
-      document.getElementById('stampToastSub').textContent =
-        completedIds.size === TOPICS.length ? '🎉 恭喜集滿全部 9 枚印章！' : `已解鎖第 ${Math.min(stageId + 1, TOPICS.length)} 關冒險`;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1800);
+    function triggerStampAnimation(stageId) {
+      playSound('stamp');
+      fireConfetti();
+      const ov = document.getElementById('stampOverlay');
+      document.getElementById('stampSealStage').textContent = `第 ${stageId} 關 PASS`;
+      document.getElementById('stampSealSub').textContent =
+        completedIds.size === TOPICS.length ? '🏆 全部 9 關完訓！' : `安全印章 ${completedIds.size} / 9`;
+      ov.classList.add('show');
+      setTimeout(() => ov.classList.remove('show'), 1450);
     }
 
     function claimStageStamp() {
       stopSpeech(); clearRescueTimer();
-      if (!completedIds.has(activeTopicId)) {
+      const isNew = !completedIds.has(activeTopicId);
+      if (isNew) {
         completedIds.add(activeTopicId);
-        saveProgress(); renderAll(); showStampToast(activeTopicId);
+        saveProgress(); renderAll();
+        triggerStampAnimation(activeTopicId);
       }
       closeDetailModal();
     }
 
-    function closeDetailModal() {
-      stopSpeech(); clearRescueTimer();
-      document.getElementById('detailModal').classList.remove('active');
-    }
+    function closeDetailModal() { stopSpeech(); clearRescueTimer(); document.getElementById('detailModal').classList.remove('active'); }
 
     // ========================================================
     // 7. 數位學習平台串接與速查工具
     // ========================================================
     function syncToLearningPlatform() {
+      playSound('stamp'); fireConfetti();
       const payload = {
         type: 'TRAINING_COMPLETED', courseCode: LEARNER_INFO.courseCode,
         empId: LEARNER_INFO.empId, name: LEARNER_INFO.name,
@@ -1471,8 +1635,7 @@
     }
 
     function openToolModal(type) {
-      const titleEl = document.getElementById('toolModalTitle');
-      const bodyEl = document.getElementById('toolModalBody');
+      const titleEl = document.getElementById('toolModalTitle'), bodyEl = document.getElementById('toolModalBody');
       if (type === 'equip') {
         titleEl.textContent = '🏗️ 設備規格與高風險十大禁止';
         bodyEl.innerHTML = `
@@ -1538,9 +1701,9 @@
         bodyEl.innerHTML = `
           <div style="font-size:14px; line-height:1.7;">
             <ul style="padding-left:18px; margin:0;">
-              <li><strong>4 步驟互動闖關</strong>：每關包含「1. 迷思翻牌 → 2. 🎮 專屬互動小遊戲 → 3. 核心口訣 → 4. 隨堂測驗蓋章」，並內建中文語音朗讀。</li>
-              <li><strong>講師自由閱覽</strong>：現場帶訓時可點右上角切換「🔓 自由閱覽」，直接跳選任意關卡。</li>
-              <li><strong>數位學習平台串接</strong>：支援網址參數 <code>?empId=工號&amp;name=姓名&amp;returnUrl=回傳網址</code> 與 <code>postMessage</code> 完訓回傳。</li>
+              <li><strong>4 步驟深度互動</strong>：「1.迷思翻牌＋口訣 → 2.🎮 3D 互動實作 → 3.🚨 我是現場指揮官（❤️❤️❤️血條）→ 4.🎯 測驗＋實體蓋章撒花」。</li>
+              <li><strong>輕量音效與語音</strong>：內建 Web Audio 提示音效（右上角可切換靜音）與中文語音朗讀。</li>
+              <li><strong>數位學習平台串接</strong>：支援網址參數 <code>?empId=工號&amp;name=姓名&amp;returnUrl=回傳網址</code> 與 <code>postMessage</code> 完訓自動回傳。</li>
             </ul>
           </div>`;
       }
